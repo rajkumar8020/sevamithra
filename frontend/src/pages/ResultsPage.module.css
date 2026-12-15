@@ -5,7 +5,7 @@
 }
 
 .headerCard {
-  background-color: var(--mist);
+  background-color: var(--bg-sage);
   border: 1px solid var(--border-warm-soft);
   border-radius: var(--radius-card);
   padding: var(--sp-3);
@@ -46,7 +46,7 @@
   font-size: var(--fs-body);
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-control);
-  background-color: var(--bg);
+  background-color: var(--bg-sage-deep);
   color: var(--ink);
 }
 

@@ -15,7 +15,7 @@
   border-right: none;
   border-top: none;
   border-bottom: 1px solid var(--sand);
-  background-color: var(--peach);
+  background-color: var(--bg-peach-tint);
   padding: 10px var(--sp-3);
 }
 
@@ -31,12 +31,12 @@
 }
 
 .info {
-  background-color: var(--mist);
+  background-color: var(--bg-sage);
   border-color: var(--teal);
 }
 
 .warm {
-  background-color: var(--peach-tint);
+  background-color: var(--bg-peach-tint);
   border-color: var(--sand);
 }
 

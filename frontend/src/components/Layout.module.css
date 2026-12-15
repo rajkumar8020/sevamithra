@@ -2,7 +2,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--surface);
+  background-color: var(--bg-page);
   overflow-x: clip;
 }
 

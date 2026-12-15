@@ -38,6 +38,7 @@ export default function Hero({
   return (
     <section className={styles.heroBand} aria-labelledby="hero-heading">
       <div className={styles.dotTexture} aria-hidden="true" />
+      <div className={styles.peachGlow} aria-hidden="true" />
       <svg
         className={styles.organicBlob}
         viewBox="0 0 420 420"
@@ -290,6 +291,18 @@ export default function Hero({
           </svg>
         </div>
       </div>
+
+      <svg
+        className={styles.curveDivider}
+        aria-hidden="true"
+        viewBox="0 0 1440 56"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,18 C360,64 1080,-12 1440,34 L1440,56 L0,56 Z"
+          fill="var(--bg-page)"
+        />
+      </svg>
     </section>
   );
 }

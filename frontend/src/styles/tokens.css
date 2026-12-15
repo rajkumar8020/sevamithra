@@ -9,9 +9,18 @@
   --sand: #d9b08c;
   --sand-tint: #f8efe6;
   --peach: #ffcb9a;
-  --peach-tint: #fff3e6;
+  --peach-tint: #fff1e0;
   --mist: #d1e8e2;
-  --bg: #eef6f4;
+
+  /* Background System (Surfaces Only) */
+  --bg-page: #fbf7f1;
+  --bg-cream: #f3ebdd;
+  --bg-sage: #eaf3f0;
+  --bg-sage-deep: #dcebe6;
+  --bg-peach-tint: #fff1e0;
+  --bg-deep-teal: #0b3b3d;
+  --bg-deep-ink: #1f2926;
+  --bg: var(--bg-page);
   --surface: #ffffff;
 
   /* Gradients (Subtle top-light teal for primary buttons) */
@@ -27,31 +36,42 @@
   /* Eligibility Status Surfaces */
   --status-eligible-bg: #e2f2ef;
   --status-eligible-border: #116466;
-  --status-info-bg: #fff1e2;
+  --status-info-bg: #fff1e0;
   --status-info-border: #d9b08c;
   --status-unmet-bg: #f6ebe1;
   --status-unmet-border: #d9b08c;
 
-  /* Typography */
-  --font-heading: 'Poppins', 'Noto Sans Telugu', 'Noto Sans Devanagari',
-    system-ui, -apple-system, sans-serif;
-  --font-body: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari',
-    system-ui, -apple-system, sans-serif;
+  /* Typography V2 */
+  --font-heading: 'Plus Jakarta Sans', 'Noto Sans Telugu',
+    'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui,
+    -apple-system, sans-serif;
 
-  --fs-hero: clamp(2.25rem, 4vw, 3.25rem);
-  --fs-h1: 2.25rem;
-  --fs-h2: 1.75rem;
+  --fs-display: clamp(2.5rem, 4.5vw, 3.5rem);
+  --fs-hero: var(--fs-display);
+  --fs-h1: clamp(2rem, 3.4vw, 2.5rem);
+  --fs-h2: clamp(1.625rem, 2.6vw, 2rem);
   --fs-h3: 1.375rem;
-  --fs-lead: 1.2rem;
-  --fs-body: 1.0625rem;
-  --fs-label: 1.0625rem;
-  --fs-sm: 1rem;
-  --fs-eyebrow: 0.875rem;
+  --fs-lead: 1.3125rem;
+  --fs-body: 1.125rem;
+  --fs-ui: 1.0625rem;
+  --fs-label: var(--fs-ui);
+  --fs-small: 1rem;
+  --fs-sm: var(--fs-small);
+  --fs-eyebrow: 0.9375rem;
 
-  --lh-tight: 1.15;
-  --lh-heading: 1.25;
-  --lh-body: 1.6;
-  --lh-indic: 1.75;
+  --lh-display: 1.1;
+  --lh-h1: 1.2;
+  --lh-h2: 1.25;
+  --lh-h3: 1.3;
+  --lh-lead: 1.6;
+  --lh-body: 1.65;
+  --lh-ui: 1.4;
+  --lh-small: 1.55;
+  --lh-eyebrow: 1.3;
+  --lh-tight: var(--lh-display);
+  --lh-heading: var(--lh-h1);
+  --lh-indic: 1.8;
 
   /* 8px Spacing Grid */
   --sp-1: 8px;
@@ -68,7 +88,7 @@
   --radius-control: 14px;
   --radius-pill: 999px;
 
-  /* Layered Soft Ink Shadows (6–12% alpha) */
+  /* Layered Soft Ink Shadows (6-12% alpha) */
   --shadow-sm: 0 1px 2px rgba(44, 53, 49, 0.06),
     0 4px 12px rgba(44, 53, 49, 0.05);
   --shadow-md: 0 2px 6px rgba(44, 53, 49, 0.06),

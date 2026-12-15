@@ -1,5 +1,5 @@
 .footer {
-  background-color: var(--ink);
+  background-color: var(--bg-deep-ink);
   color: var(--mist);
   border-top: 1px solid rgba(217, 176, 140, 0.35);
   padding: var(--sp-6) var(--sp-3) var(--sp-4);

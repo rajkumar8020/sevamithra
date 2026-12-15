@@ -17,7 +17,7 @@
   font-size: var(--fs-body);
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-control);
-  background-color: var(--bg);
+  background-color: var(--bg-sage-deep);
   color: var(--ink);
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
@@ -45,7 +45,7 @@
   gap: 6px;
   padding: 6px var(--sp-2);
   border-radius: var(--radius-control);
-  background-color: var(--peach-tint);
+  background-color: var(--bg-peach-tint);
   border: 1px solid var(--sand);
   color: var(--ink);
   font-size: var(--fs-sm);

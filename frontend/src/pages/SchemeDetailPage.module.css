@@ -35,7 +35,7 @@
 }
 
 .summaryCard {
-  background-color: var(--mist);
+  background-color: var(--bg-sage);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-card);
   padding: var(--sp-3);
@@ -76,7 +76,7 @@
 .levelBadge {
   padding: 5px 14px;
   border-radius: var(--radius-pill);
-  background-color: var(--mist);
+  background-color: var(--bg-sage);
   color: var(--ink);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -116,7 +116,7 @@
   padding: var(--sp-2);
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-control);
-  background-color: var(--bg);
+  background-color: var(--bg-sage-deep);
 }
 
 .missingForm {

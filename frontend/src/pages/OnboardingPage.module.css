@@ -40,7 +40,7 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  background-color: var(--bg);
+  background-color: var(--bg-sage-deep);
   border: 1.5px solid var(--border-subtle);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -48,7 +48,7 @@
 }
 
 .progressDone {
-  background-color: var(--mist);
+  background-color: var(--bg-sage);
   border-color: var(--teal);
 }
 
@@ -91,7 +91,7 @@
   padding: var(--sp-2);
   border-radius: var(--radius-control);
   border: 1.5px solid var(--border-subtle);
-  background-color: var(--bg);
+  background-color: var(--bg-sage-deep);
   cursor: pointer;
   color: var(--ink);
 }
