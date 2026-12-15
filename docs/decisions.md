@@ -15,3 +15,12 @@
 ## D004 — Vite Proxy + Configurable API Base URL (Phase 0)
 - **Decision:** Use `VITE_API_BASE_URL` (default `http://127.0.0.1:8000`) in Axios while keeping CORS origins configurable via `.env`.
 - **Reason:** Keeps development straightforward on Windows (`localhost:5173` -> `127.0.0.1:8000`) and allows environment-specific origins in deployment.
+
+## D005 — Offline Mock Embedder Alongside E5 HuggingFace Embedder (Phase 1)
+- **Decision:** Provide `MockHashEmbedder` (`EMBEDDING_PROVIDER=mock`) alongside `HuggingFaceE5Embedder` (`intfloat/multilingual-e5-base`), both enforcing E5 `passage: ` and `query: ` prefixes and normalized vectors in Chroma.
+- **Reason:** Keeps `pytest` and GitHub Actions CI fast and 100% offline without downloading a 1 GB model, while preserving exact Chroma retrieval behavior and supporting `intfloat/multilingual-e5-base` via `.env`.
+
+## D006 — In-Memory Sliding-Window Rate Limiter (Phase 1)
+- **Decision:** Implement a lightweight thread-safe `InMemoryRateLimiter` in `app/core/rate_limit.py` for `/api/chat` (and later `/api/admin/login`).
+- **Reason:** Avoids external Redis infrastructure for local B.Tech team setups while enforcing configurable per-minute rate limits (`RATE_LIMIT_CHAT=20/minute`).
+

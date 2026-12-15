@@ -24,7 +24,9 @@ class Settings(BaseSettings):
     llm_timeout_seconds: int = 15
 
     chroma_dir: str = "./data/chroma"
+    embedding_provider: str = "mock"
     embedding_model: str = "intfloat/multilingual-e5-base"
+    checkpoint_db_path: str = "./data/checkpoints.sqlite"
 
     admin_jwt_secret: str = "change-me-in-env"
     admin_token_expire_minutes: int = 60

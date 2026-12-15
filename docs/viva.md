@@ -16,3 +16,23 @@
 
 ### Q5. Why is `pydantic-settings` used in the FastAPI backend, and why is `.env` excluded from Git?
 **Answer:** `pydantic-settings` loads typed configuration from environment variables and `.env` while validating types at startup. Keeping `.env` out of Git (via `.gitignore`) prevents leaking API keys or JWT secrets, while committing `.env.example` documents every required configuration key for teammates.
+
+---
+
+## Phase 1: Data and First Slice
+
+### Q6. Why does `intfloat/multilingual-e5-base` require `"passage: "` and `"query: "` prefixes?
+**Answer:** The E5 embedding family was trained asymmetrically: indexed documents use the `"passage: "` prefix while search inputs use `"query: "`. Adding these prefixes in `rag/embeddings.py` aligns the vector space and prevents retrieval accuracy degradation.
+
+### Q7. How does SevaMitra AI prevent prompt injection from user messages or retrieved documents?
+**Answer:** User queries and retrieved scheme records are wrapped inside explicit XML-style boundaries (`<untrusted_user_query>` and `<retrieved_scheme_data>`) with closing tags escaped, and system prompts instruct the LLM to treat their contents strictly as data rather than instructions.
+
+### Q8. How are LLM timeouts or invalid JSON outputs handled in the agent layer?
+**Answer:** `LLMClient` wraps model calls with a configurable timeout (`LLM_TIMEOUT_SECONDS`), retries once on timeout or Pydantic/JSON validation failure, and falls back to a deterministic template or keyword fallback so the citizen still receives a safe response.
+
+### Q9. Why does LangGraph use `SqliteSaver` (`langgraph-checkpoint-sqlite`)?
+**Answer:** `SqliteSaver` persists conversation graph state keyed by `thread_id` (`session_id`) in a local SQLite file, enabling multi-turn continuity and interrupt/resume workflows (implemented in Phase 2 for missing profile fields) with zero external database setup.
+
+### Q10. Why are all Phase 1 schemes named `SAMPLE ...` with `"is_sample": true` and `example.gov.in` URLs?
+**Answer:** To uphold the non-negotiable anti-hallucination rule: government benefits, eligibility thresholds, and URLs must never be invented from memory. Placeholder records are explicitly flagged as `SAMPLE` in both JSON data and the UI badge until verified records are added.
+

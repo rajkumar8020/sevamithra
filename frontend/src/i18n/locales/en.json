@@ -33,14 +33,37 @@
     "heroSubtitle": "Describe your situation in English, Telugu, or Hindi to receive a personalised, source-backed action plan.",
     "searchLabel": "Describe your need",
     "searchPlaceholder": "Example: I am a farmer and my crop failed",
-    "searchHint": "Natural-language search and multi-agent chat will be enabled in Phase 1.",
+    "searchButton": "Find Schemes",
+    "searchingButton": "Searching...",
+    "searchHint": "Enter your situation in plain language or select a category below to prefill an example query.",
+    "emptyQueryError": "Please describe your need before searching.",
+    "chatError": "Could not fetch scheme recommendations. Please check your connection and try again.",
+    "advisoryReplyTitle": "Advisory Answer",
+    "resultsTitle": "Ranked Matching Schemes",
+    "noResults": "No matching schemes were found in our knowledge base for this query.",
     "categoriesTitle": "Target Citizen Categories",
     "categories": {
       "farmers": "Farmers",
       "students": "Students",
       "women": "Women",
       "seniorCitizens": "Senior Citizens"
+    },
+    "categoryPrompts": {
+      "farmers": "I am a farmer and my crop failed",
+      "students": "I am a student looking for a scholarship",
+      "women": "I am a woman seeking self-help enterprise support",
+      "seniorCitizens": "I am a senior citizen looking for pension support"
     }
+  },
+  "scheme": {
+    "level": {
+      "state": "State Scheme",
+      "central": "Central Scheme"
+    },
+    "score": "Relevance: {{score}}%",
+    "reasonLabel": "Why it matched:",
+    "sourceLabel": "Official source:",
+    "verifiedLabel": "Last verified:"
   },
   "pages": {
     "onboarding": {
@@ -49,7 +72,7 @@
     },
     "results": {
       "title": "Matching Schemes",
-      "description": "Ranked scheme discovery with relevance scores and source links will be implemented in Phase 1–2."
+      "description": "Detailed ranked scheme discovery view will be expanded in Phase 2."
     },
     "schemeDetail": {
       "title": "Scheme Details & Eligibility",

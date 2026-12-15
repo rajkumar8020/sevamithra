@@ -1,0 +1,40 @@
+{
+  "id": "sample-farmer-input-support",
+  "name": "SAMPLE Farmer Seasonal Input Support Scheme",
+  "is_sample": true,
+  "level": "state",
+  "category": "agriculture",
+  "benefit": "Sample advisory benefit: seasonal agricultural input assistance for seeds and cultivation expenses.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "Applicant is a farmer"
+    },
+    {
+      "field": "state",
+      "op": "equals",
+      "value": "Telangana",
+      "label": "Cultivates agricultural land in Telangana"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Applicant is 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land ownership or cultivation record",
+    "Bank passbook front page copy"
+  ],
+  "steps": [
+    "Check land record entry at your Gram Panchayat or Mandal office.",
+    "Confirm bank linkage details at the agriculture extension counter.",
+    "Retain the acknowledgement reference for seasonal disbursement tracking."
+  ],
+  "source_url": "https://example.gov.in/sample-farmer-input-support",
+  "last_verified": "2026-12-01"
+}

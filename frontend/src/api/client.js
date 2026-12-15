@@ -5,7 +5,7 @@ const API_BASE_URL =
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -13,5 +13,25 @@ export const apiClient = axios.create({
 
 export async function fetchHealth() {
   const response = await apiClient.get('/health');
+  return response.data;
+}
+
+export async function postChat({ sessionId, message, language }) {
+  const response = await apiClient.post('/api/chat', {
+    session_id: sessionId,
+    message,
+    language,
+  });
+  return response.data;
+}
+
+export async function fetchSchemes(category) {
+  const params = category ? { category } : undefined;
+  const response = await apiClient.get('/api/schemes', { params });
+  return response.data;
+}
+
+export async function fetchSchemeById(schemeId) {
+  const response = await apiClient.get(`/api/schemes/${schemeId}`);
   return response.data;
 }
