@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import axe from 'axe-core';
 import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../App';
 import { AppProvider } from '../context/AppContext';
@@ -55,15 +56,14 @@ describe('SevaMitra AI shell and Phase 1 chat', () => {
       await screen.findByText(/unable to reach backend api/i)
     ).toBeInTheDocument();
 
-    const selector = screen.getByRole('combobox', { name: /language/i });
-    await user.selectOptions(selector, 'te');
+    await user.click(screen.getByRole('button', { name: /తెలుగు/i }));
     expect(
       await screen.findByRole('heading', {
         name: /సాధారణ భాషలో ప్రభుత్వ పథకాలను కనుగొనండి/i,
       })
     ).toBeInTheDocument();
 
-    await user.selectOptions(selector, 'hi');
+    await user.click(screen.getByRole('button', { name: /हिन्दी/i }));
     expect(
       await screen.findByRole('heading', {
         name: /सरल भाषा में सरकारी योजनाएँ खोजें/i,
@@ -297,15 +297,15 @@ describe('SevaMitra AI shell and Phase 1 chat', () => {
         name: /SAMPLE Farmer Crop Loss Relief Scheme/i,
       })
     ).toBeInTheDocument();
-    expect(screen.getByText(/✓ Met/)).toBeInTheDocument();
-    expect(screen.getByText(/\? Unknown/)).toBeInTheDocument();
+    expect(screen.getByText(/^Met$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Unknown$/)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/age \(years\)/i), '30');
     await user.click(screen.getByRole('button', { name: /re-check eligibility/i }));
 
     expect(eligSpy).toHaveBeenCalledTimes(2);
     expect(
-      await screen.findByText(/✓ Likely eligible/)
+      await screen.findByText(/Likely eligible/i)
     ).toBeInTheDocument();
   });
 
@@ -405,10 +405,7 @@ describe('SevaMitra AI shell and Phase 1 chat', () => {
     const genBtn = await screen.findByRole('button', {
       name: /generate action plan/i,
     });
-    await user.selectOptions(
-      screen.getByRole('combobox', { name: /language/i }),
-      'te'
-    );
+    await user.click(screen.getByRole('button', { name: /తెలుగు/i }));
     await user.click(genBtn);
 
     expect(planSpy).toHaveBeenCalledWith(
@@ -462,5 +459,40 @@ describe('SevaMitra AI shell and Phase 1 chat', () => {
     expect(
       await screen.findByText(/SAMPLE Farmer Crop Loss Relief Scheme/i)
     ).toBeInTheDocument();
+  });
+
+  it('passes axe-core accessibility checks on key pages', async () => {
+    vi.spyOn(apiClient, 'fetchHealth').mockResolvedValue({
+      status: 'ok',
+      llm_provider: 'mock',
+      version: '0.1.0',
+    });
+    vi.spyOn(apiClient, 'fetchSchemes').mockResolvedValue([
+      {
+        id: 'sample-farmer-crop-loss-relief',
+        name: 'SAMPLE Farmer Crop Loss Relief Scheme',
+        is_sample: true,
+        level: 'state',
+        category: 'agriculture',
+        benefit: 'Sample relief',
+        source_url: 'https://example.gov.in/sample-farmer-crop-loss-relief',
+        last_verified: '2026-12-01',
+      },
+    ]);
+    vi.spyOn(apiClient, 'fetchProfile').mockRejectedValue(new Error('not found'));
+
+    for (const route of ['/', '/onboarding', '/results', '/feedback', '/admin']) {
+      const { container, unmount } = renderWithRouter([route]);
+      await screen.findByRole('main');
+      const results = await axe.run(container, {
+        rules: {
+          // jsdom has no computed canvas/CSS layout for color-contrast; contrast
+          // is verified in design tokens and checked separately.
+          'color-contrast': { enabled: false },
+        },
+      });
+      expect(results.violations).toEqual([]);
+      unmount();
+    }
   });
 });

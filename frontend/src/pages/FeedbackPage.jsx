@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchSchemes, submitFeedback } from '../api/client';
+import Button from '../components/Button';
+import FormField from '../components/FormField';
+import Notice from '../components/Notice';
 import { getOrCreateSessionId } from '../utils/session';
 import styles from './FeedbackPage.module.css';
 
@@ -22,7 +25,7 @@ export default function FeedbackPage() {
         if (active) setSchemes(list);
       })
       .catch(() => {
-        // Optional dropdown; ignore load error.
+        // Optional scheme list
       });
     return () => {
       active = false;
@@ -58,21 +61,22 @@ export default function FeedbackPage() {
   }
 
   return (
-    <section className={styles.card} aria-labelledby="feedback-title">
-      <h1 id="feedback-title" className={styles.title}>
-        {t('feedback.title')}
-      </h1>
-      <p className={styles.subtitle}>{t('feedback.subtitle')}</p>
+    <div className={styles.container}>
+      <section className={styles.card} aria-labelledby="feedback-title">
+        <h1 id="feedback-title" className={styles.title}>
+          {t('feedback.title')}
+        </h1>
+        <p className={styles.subtitle}>{t('feedback.subtitle')}</p>
 
-      <div role="note" className={styles.privacyBanner}>
-        {t('feedback.privacyNote')}
-      </div>
+        <Notice variant="warm" icon="shield" role="note">
+          {t('feedback.privacyNote')}
+        </Notice>
 
-      <form className={styles.form} onSubmit={handleSubmit}>
-        <label className={styles.field}>
-          <span className={styles.label}>{t('feedback.categoryLabel')}</span>
-          <select
-            className={styles.select}
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <FormField
+            id="feedback-category"
+            as="select"
+            label={t('feedback.categoryLabel')}
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >
@@ -80,13 +84,12 @@ export default function FeedbackPage() {
             <option value="scheme_data">{t('feedback.categories.scheme_data')}</option>
             <option value="eligibility">{t('feedback.categories.eligibility')}</option>
             <option value="escalation">{t('feedback.categories.escalation')}</option>
-          </select>
-        </label>
+          </FormField>
 
-        <label className={styles.field}>
-          <span className={styles.label}>{t('feedback.schemeLabel')}</span>
-          <select
-            className={styles.select}
+          <FormField
+            id="feedback-scheme"
+            as="select"
+            label={t('feedback.schemeLabel')}
             value={schemeId}
             onChange={(e) => setSchemeId(e.target.value)}
           >
@@ -96,13 +99,12 @@ export default function FeedbackPage() {
                 {scheme.name}
               </option>
             ))}
-          </select>
-        </label>
+          </FormField>
 
-        <label className={styles.field}>
-          <span className={styles.label}>{t('feedback.ratingLabel')}</span>
-          <select
-            className={styles.select}
+          <FormField
+            id="feedback-rating"
+            as="select"
+            label={t('feedback.ratingLabel')}
             value={rating}
             onChange={(e) => setRating(e.target.value)}
           >
@@ -111,39 +113,38 @@ export default function FeedbackPage() {
             <option value="3">3</option>
             <option value="2">2</option>
             <option value="1">1</option>
-          </select>
-        </label>
+          </FormField>
 
-        <label className={styles.field}>
-          <span className={styles.label}>{t('feedback.messageLabel')}</span>
-          <textarea
-            className={styles.textarea}
+          <FormField
+            id="feedback-message"
+            as="textarea"
+            label={t('feedback.messageLabel')}
             placeholder={t('feedback.messagePlaceholder')}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
           />
-        </label>
 
-        {successId !== null && (
-          <div role="status" className={styles.successBox}>
-            {t('feedback.success', { id: successId })}
+          {successId !== null && (
+            <Notice variant="success" icon="check" role="status">
+              {t('feedback.success', { id: successId })}
+            </Notice>
+          )}
+
+          {errorMsg && (
+            <Notice variant="warm" icon="alert" role="alert">
+              {errorMsg}
+            </Notice>
+          )}
+
+          <div>
+            <Button type="submit" variant="primary" disabled={submitting}>
+              {submitting
+                ? t('feedback.submittingButton')
+                : t('feedback.submitButton')}
+            </Button>
           </div>
-        )}
-
-        {errorMsg && (
-          <div role="alert" className={styles.errorBox}>
-            {errorMsg}
-          </div>
-        )}
-
-        <button
-          type="submit"
-          className={styles.primaryBtn}
-          disabled={submitting}
-        >
-          {submitting ? t('feedback.submittingButton') : t('feedback.submitButton')}
-        </button>
-      </form>
-    </section>
+        </form>
+      </section>
+    </div>
   );
 }

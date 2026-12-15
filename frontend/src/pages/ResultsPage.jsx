@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchSchemes } from '../api/client';
-import RankedSchemeCard from '../components/RankedSchemeCard';
+import Notice from '../components/Notice';
+import SchemeCard from '../components/SchemeCard';
 import { useAppContext } from '../hooks/useAppContext';
 import styles from './ResultsPage.module.css';
 
@@ -73,7 +74,7 @@ export default function ResultsPage() {
             {t('results.matchedSection')}
           </h2>
           {lastChatResult.schemes.map((item) => (
-            <RankedSchemeCard key={item.id} scheme={item} />
+            <SchemeCard key={item.id} scheme={item} />
           ))}
         </section>
       )}
@@ -83,19 +84,28 @@ export default function ResultsPage() {
           {t('results.catalogSection')}
         </h2>
 
-        {loading && <div className={styles.infoCard}>{t('results.loading')}</div>}
-        {errorMsg && (
-          <div role="alert" className={styles.errorBox}>
-            {errorMsg}
+        {loading && (
+          <div aria-busy="true" className={styles.list}>
+            <span className="sr-only">{t('results.loading')}</span>
+            <div className={styles.skeletonCard} />
+            <div className={styles.skeletonCard} />
           </div>
         )}
-        {!loading && !errorMsg && schemes.length === 0 && (
-          <div className={styles.infoCard}>{t('results.empty')}</div>
+
+        {errorMsg && (
+          <Notice variant="warm" icon="alert" role="alert">
+            {errorMsg}
+          </Notice>
         )}
+
+        {!loading && !errorMsg && schemes.length === 0 && (
+          <div className={styles.emptyCard}>{t('results.empty')}</div>
+        )}
+
         {!loading &&
           !errorMsg &&
           schemes.map((scheme) => (
-            <RankedSchemeCard key={scheme.id} scheme={scheme} />
+            <SchemeCard key={scheme.id} scheme={scheme} />
           ))}
       </section>
     </div>

@@ -1,109 +1,109 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--sp-6);
 }
 
-.hero {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-}
-
-.heroTitle {
-  margin: 0 0 0.5rem;
-  font-size: 1.6rem;
-  line-height: 1.3;
-}
-
-.heroSubtitle {
-  margin: 0 0 1.25rem;
-  color: var(--color-text-muted);
-}
-
-.searchForm {
+.section {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: var(--sp-3);
 }
 
-.searchLabel {
-  font-weight: 600;
+.sectionTitle {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--ink);
 }
 
-.searchRow {
+.categoryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-2);
+}
+
+.stepsGrid,
+.trustGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-2);
+}
+
+.stepCard,
+.trustCard {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--sp-3);
+  box-shadow: var(--shadow-sm);
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: var(--sp-1);
 }
 
-.searchInput {
-  flex: 1 1 260px;
-  padding: 0.85rem 1rem;
-  font-size: 1.05rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
-  color: var(--color-text);
+.stepNumber {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--teal);
+  color: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-body);
 }
 
-.searchButton {
-  padding: 0.85rem 1.4rem;
-  font-size: 1.05rem;
+.trustIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  background-color: var(--mist);
+  color: var(--teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--fs-h3);
   font-weight: 600;
-  color: #ffffff;
-  background-color: var(--color-primary);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
+  color: var(--ink);
 }
 
-.searchButton:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
-}
-
-.searchButton:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-.searchHint {
+.cardBody {
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-
-.errorBox {
-  background-color: var(--color-error-bg);
-  color: var(--color-error-text);
-  border: 1px solid #fecaca;
-  border-radius: var(--radius-md);
-  padding: 0.9rem 1.1rem;
-  font-weight: 500;
-}
-
-.replyCard {
-  background-color: var(--color-success-bg);
-  color: var(--color-success-text);
-  border: 1px solid #a7f3d0;
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
-}
-
-.replyTitle {
-  margin: 0 0 0.35rem;
-  font-size: 1.1rem;
-}
-
-.replyText {
-  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
 }
 
 .resultsSection {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: var(--sp-3);
+  animation: cardRise 220ms ease-out;
+}
+
+.replyCard {
+  background-color: var(--surface);
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-card);
+  padding: var(--sp-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.replyTitle {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-h3);
+  color: var(--ink);
+}
+
+.replyText {
+  margin: 0;
+  color: var(--ink);
 }
 
 .resultsHeader {
@@ -111,98 +111,59 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--sp-2);
 }
 
 .actionLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.secondaryLink {
-  display: inline-block;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
+  gap: var(--sp-2);
 }
 
 .schemeList {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--sp-2);
+}
+
+.skeletonCard {
+  height: 150px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(90deg, var(--mist) 25%, #e5f3ef 50%, var(--mist) 75%);
+  background-size: 200% 100%;
+  animation: mistShimmer 1.4s infinite linear;
+  border: 1px solid var(--border-subtle);
 }
 
 .emptyCard {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.15rem;
-  color: var(--color-text-muted);
-}
-
-.categoriesSection {
+  background-color: var(--surface);
+  border: 1.5px solid var(--sand);
+  border-radius: var(--radius-card);
+  padding: var(--sp-4);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-}
-
-.sectionTitle {
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-.categoryGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.85rem;
-}
-
-.categoryCard {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.25rem;
-  font-size: 1rem;
-  font-weight: 600;
+  align-items: center;
   text-align: center;
-  color: var(--color-text);
-  cursor: pointer;
+  gap: var(--sp-2);
 }
 
-.categoryCard:hover {
-  border-color: var(--color-primary);
-  background-color: var(--color-surface-alt);
+.errorActions {
+  margin-top: var(--sp-1);
 }
 
-.statusCard {
-  border-radius: var(--radius-md);
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+@media (min-width: 768px) {
+  .categoryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stepsGrid,
+  .trustGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.statusConnected {
-  background-color: var(--color-success-bg);
-  color: var(--color-success-text);
-  border-color: #a7f3d0;
-}
-
-.statusError {
-  background-color: var(--color-error-bg);
-  color: var(--color-error-text);
-  border-color: #fecaca;
-}
-
-.statusTitle {
-  margin: 0 0 0.25rem;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.statusText {
-  margin: 0;
+@media (min-width: 1024px) {
+  .categoryGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

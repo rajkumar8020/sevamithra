@@ -1,0 +1,73 @@
+:root {
+  /* Brand Palette */
+  --ink: #2c3531;
+  --ink-muted: rgba(44, 53, 49, 0.78);
+  --ink-soft: rgba(44, 53, 49, 0.62);
+  --teal: #116466;
+  --teal-dark: #0c4b4d;
+  --teal-tint: #e4f1ee;
+  --sand: #d9b08c;
+  --sand-tint: #f8efe6;
+  --peach: #ffcb9a;
+  --peach-tint: #fff3e6;
+  --mist: #d1e8e2;
+  --bg: #eef6f4;
+  --surface: #ffffff;
+
+  /* Semantic Borders & Status Surfaces */
+  --border-subtle: rgba(44, 53, 49, 0.14);
+  --border-warm: #d9b08c;
+  --status-eligible-bg: #e2f2ef;
+  --status-eligible-border: #116466;
+  --status-info-bg: #fff1e2;
+  --status-info-border: #d9b08c;
+  --status-unmet-bg: #f6ebe1;
+  --status-unmet-border: #d9b08c;
+
+  /* Typography */
+  --font-heading: 'Poppins', 'Noto Sans Telugu', 'Noto Sans Devanagari',
+    system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari',
+    system-ui, -apple-system, sans-serif;
+
+  --fs-hero: clamp(2.25rem, 5vw, 3.75rem);
+  --fs-h1: 2.25rem;
+  --fs-h2: 1.75rem;
+  --fs-h3: 1.375rem;
+  --fs-lead: 1.25rem;
+  --fs-body: 1.125rem;
+  --fs-label: 1.0625rem;
+  --fs-sm: 1rem;
+
+  --lh-tight: 1.2;
+  --lh-heading: 1.3;
+  --lh-body: 1.6;
+  --lh-indic: 1.75;
+
+  /* 8px Spacing Grid */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-6: 48px;
+  --sp-8: 64px;
+  --sp-12: 96px;
+
+  /* Radii & Layout */
+  --container-max: 1200px;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  /* Layered Shadows (Ink only, never pure black) */
+  --shadow-sm: 0 2px 6px rgba(44, 53, 49, 0.06),
+    0 1px 2px rgba(44, 53, 49, 0.04);
+  --shadow-md: 0 8px 20px rgba(44, 53, 49, 0.08),
+    0 2px 6px rgba(44, 53, 49, 0.05);
+  --shadow-lg: 0 16px 36px rgba(44, 53, 49, 0.12),
+    0 4px 12px rgba(44, 53, 49, 0.06);
+
+  /* Focus Ring */
+  --focus-shadow: 0 0 0 3px var(--peach);
+  --transition-fast: 180ms ease-out;
+}

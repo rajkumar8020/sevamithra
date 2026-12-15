@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { deleteProfile, fetchProfile, saveProfile } from '../api/client';
+import Button from '../components/Button';
+import FormField from '../components/FormField';
+import Icon from '../components/Icon';
+import Notice from '../components/Notice';
 import { getOrCreateSessionId } from '../utils/session';
 import styles from './OnboardingPage.module.css';
 
@@ -47,7 +51,7 @@ export default function OnboardingPage() {
         });
       })
       .catch(() => {
-        // No saved profile yet; start with empty defaults.
+        // No saved profile yet; keep defaults.
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -110,58 +114,95 @@ export default function OnboardingPage() {
     }
   }
 
-  return (
-    <section className={styles.container} aria-labelledby="onboarding-title">
-      <h1 id="onboarding-title" className={styles.title}>
-        {t('onboarding.title')}
-      </h1>
-      <p className={styles.subtitle}>{t('onboarding.subtitle')}</p>
+  const step1Done = Boolean(form.occupation || form.age || form.gender);
+  const step2Done = Boolean(form.state && (form.district || form.mandal));
+  const step3Done = Boolean(form.consent_given);
 
-      <div role="note" className={styles.privacyBanner}>
-        {t('onboarding.privacyNote')}
-      </div>
+  return (
+    <div className={styles.container}>
+      <section className={styles.headerCard} aria-labelledby="onboarding-title">
+        <h1 id="onboarding-title" className={styles.title}>
+          {t('onboarding.title')}
+        </h1>
+        <p className={styles.subtitle}>{t('onboarding.subtitle')}</p>
+
+        <Notice variant="warm" icon="shield" role="note">
+          {t('onboarding.privacyNote')}
+        </Notice>
+
+        <ol
+          aria-label={t('onboarding.progress.label')}
+          className={styles.progressList}
+        >
+          <li
+            className={
+              step1Done
+                ? `${styles.progressStep} ${styles.progressDone}`
+                : styles.progressStep
+            }
+          >
+            {step1Done && <Icon name="check" size={16} />}
+            <span>{t('onboarding.progress.step1')}</span>
+          </li>
+          <li
+            className={
+              step2Done
+                ? `${styles.progressStep} ${styles.progressDone}`
+                : styles.progressStep
+            }
+          >
+            {step2Done && <Icon name="check" size={16} />}
+            <span>{t('onboarding.progress.step2')}</span>
+          </li>
+          <li
+            className={
+              step3Done
+                ? `${styles.progressStep} ${styles.progressDone}`
+                : styles.progressStep
+            }
+          >
+            {step3Done && <Icon name="check" size={16} />}
+            <span>{t('onboarding.progress.step3')}</span>
+          </li>
+        </ol>
+      </section>
 
       {loading ? (
-        <p>{t('onboarding.loading')}</p>
+        <section className={styles.groupCard}>
+          <p style={{ margin: 0 }}>{t('onboarding.loading')}</p>
+        </section>
       ) : (
         <form className={styles.form} onSubmit={handleSave}>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label htmlFor="profile-occupation" className={styles.label}>
-                {t('onboarding.fields.occupation')}
-              </label>
-              <input
+          <section className={styles.groupCard}>
+            <h2 className={styles.groupTitle}>
+              <Icon name="farmer" size={22} />
+              <span>{t('onboarding.groups.personal')}</span>
+            </h2>
+
+            <div className={styles.grid}>
+              <FormField
                 id="profile-occupation"
+                label={t('onboarding.fields.occupation')}
                 type="text"
-                className={styles.input}
                 placeholder={t('onboarding.fields.occupationPlaceholder')}
                 value={form.occupation}
                 onChange={(e) => updateField('occupation', e.target.value)}
               />
-            </div>
 
-            <div className={styles.field}>
-              <label htmlFor="profile-age" className={styles.label}>
-                {t('onboarding.fields.age')}
-              </label>
-              <input
+              <FormField
                 id="profile-age"
+                label={t('onboarding.fields.age')}
                 type="number"
                 min="0"
                 max="120"
-                className={styles.input}
                 value={form.age}
                 onChange={(e) => updateField('age', e.target.value)}
               />
-            </div>
 
-            <div className={styles.field}>
-              <label htmlFor="profile-gender" className={styles.label}>
-                {t('onboarding.fields.gender')}
-              </label>
-              <select
+              <FormField
                 id="profile-gender"
-                className={styles.select}
+                as="select"
+                label={t('onboarding.fields.gender')}
                 value={form.gender}
                 onChange={(e) => updateField('gender', e.target.value)}
               >
@@ -169,16 +210,12 @@ export default function OnboardingPage() {
                 <option value="female">{t('onboarding.options.gender.female')}</option>
                 <option value="male">{t('onboarding.options.gender.male')}</option>
                 <option value="other">{t('onboarding.options.gender.other')}</option>
-              </select>
-            </div>
+              </FormField>
 
-            <div className={styles.field}>
-              <label htmlFor="profile-social-category" className={styles.label}>
-                {t('onboarding.fields.socialCategory')}
-              </label>
-              <select
+              <FormField
                 id="profile-social-category"
-                className={styles.select}
+                as="select"
+                label={t('onboarding.fields.socialCategory')}
                 value={form.social_category}
                 onChange={(e) => updateField('social_category', e.target.value)}
               >
@@ -190,16 +227,12 @@ export default function OnboardingPage() {
                 <option value="st">{t('onboarding.options.socialCategory.st')}</option>
                 <option value="ews">{t('onboarding.options.socialCategory.ews')}</option>
                 <option value="other">{t('onboarding.options.socialCategory.other')}</option>
-              </select>
-            </div>
+              </FormField>
 
-            <div className={styles.field}>
-              <label htmlFor="profile-income-band" className={styles.label}>
-                {t('onboarding.fields.incomeBand')}
-              </label>
-              <select
+              <FormField
                 id="profile-income-band"
-                className={styles.select}
+                as="select"
+                label={t('onboarding.fields.incomeBand')}
                 value={form.income_band}
                 onChange={(e) => updateField('income_band', e.target.value)}
               >
@@ -208,100 +241,99 @@ export default function OnboardingPage() {
                 <option value="1l_to_2_5l">{t('onboarding.options.incomeBand.1l_to_2_5l')}</option>
                 <option value="2_5l_to_8l">{t('onboarding.options.incomeBand.2_5l_to_8l')}</option>
                 <option value="above_8l">{t('onboarding.options.incomeBand.above_8l')}</option>
-              </select>
+              </FormField>
             </div>
 
-            <div className={styles.field}>
-              <label htmlFor="profile-state" className={styles.label}>
-                {t('onboarding.fields.state')}
-              </label>
+            <label className={styles.checkboxLabel}>
               <input
+                type="checkbox"
+                checked={form.crop_damaged}
+                onChange={(e) => updateField('crop_damaged', e.target.checked)}
+              />
+              <span>{t('onboarding.fields.cropDamaged')}</span>
+            </label>
+          </section>
+
+          <section className={styles.groupCard}>
+            <h2 className={styles.groupTitle}>
+              <Icon name="book" size={22} />
+              <span>{t('onboarding.groups.location')}</span>
+            </h2>
+
+            <div className={styles.grid}>
+              <FormField
                 id="profile-state"
+                label={t('onboarding.fields.state')}
                 type="text"
-                className={styles.input}
                 value={form.state}
                 onChange={(e) => updateField('state', e.target.value)}
               />
-            </div>
 
-            <div className={styles.field}>
-              <label htmlFor="profile-district" className={styles.label}>
-                {t('onboarding.fields.district')}
-              </label>
-              <input
+              <FormField
                 id="profile-district"
+                label={t('onboarding.fields.district')}
                 type="text"
-                className={styles.input}
                 placeholder={t('onboarding.fields.districtPlaceholder')}
                 value={form.district}
                 onChange={(e) => updateField('district', e.target.value)}
               />
-            </div>
 
-            <div className={styles.field}>
-              <label htmlFor="profile-mandal" className={styles.label}>
-                {t('onboarding.fields.mandal')}
-              </label>
-              <input
+              <FormField
                 id="profile-mandal"
+                label={t('onboarding.fields.mandal')}
                 type="text"
-                className={styles.input}
                 placeholder={t('onboarding.fields.mandalPlaceholder')}
                 value={form.mandal}
                 onChange={(e) => updateField('mandal', e.target.value)}
               />
             </div>
-          </div>
+          </section>
 
-          <label className={styles.checkboxRow}>
-            <input
-              type="checkbox"
-              checked={form.crop_damaged}
-              onChange={(e) => updateField('crop_damaged', e.target.checked)}
-            />
-            <span>{t('onboarding.fields.cropDamaged')}</span>
-          </label>
+          <section className={styles.groupCard}>
+            <h2 className={styles.groupTitle}>
+              <Icon name="shield" size={22} />
+              <span>{t('onboarding.groups.consent')}</span>
+            </h2>
 
-          <label className={styles.checkboxRow}>
-            <input
-              type="checkbox"
-              checked={form.consent_given}
-              onChange={(e) => updateField('consent_given', e.target.checked)}
-            />
-            <span>{t('onboarding.consentLabel')}</span>
-          </label>
+            <label className={styles.checkboxLabel}>
+              <input
+                type="checkbox"
+                checked={form.consent_given}
+                onChange={(e) => updateField('consent_given', e.target.checked)}
+              />
+              <span>{t('onboarding.consentLabel')}</span>
+            </label>
 
-          {statusMsg && (
-            <div role="status" className={styles.successBox}>
-              {statusMsg}
+            {statusMsg && (
+              <Notice variant="success" icon="check" role="status">
+                {statusMsg}
+              </Notice>
+            )}
+
+            {errorMsg && (
+              <Notice variant="warm" icon="alert" role="alert">
+                {errorMsg}
+              </Notice>
+            )}
+
+            <div className={styles.actions}>
+              <Button type="submit" variant="primary" disabled={saving}>
+                {saving ? t('onboarding.savingButton') : t('onboarding.saveButton')}
+              </Button>
+              <Button
+                type="button"
+                variant="warmDanger"
+                onClick={handleDelete}
+                disabled={deleting}
+              >
+                {deleting
+                  ? t('onboarding.deletingButton')
+                  : t('onboarding.deleteButton')}
+              </Button>
             </div>
-          )}
-
-          {errorMsg && (
-            <div role="alert" className={styles.errorBox}>
-              {errorMsg}
-            </div>
-          )}
-
-          <div className={styles.actions}>
-            <button
-              type="submit"
-              className={styles.primaryBtn}
-              disabled={saving}
-            >
-              {saving ? t('onboarding.savingButton') : t('onboarding.saveButton')}
-            </button>
-            <button
-              type="button"
-              className={styles.dangerBtn}
-              onClick={handleDelete}
-              disabled={deleting}
-            >
-              {deleting ? t('onboarding.deletingButton') : t('onboarding.deleteButton')}
-            </button>
-          </div>
+          </section>
         </form>
       )}
-    </section>
+    </div>
   );
 }

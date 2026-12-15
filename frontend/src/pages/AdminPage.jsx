@@ -11,6 +11,9 @@ import {
   adminSaveScheme,
   adminUpdateFeedback,
 } from '../api/client';
+import Button from '../components/Button';
+import FormField from '../components/FormField';
+import Notice from '../components/Notice';
 import styles from './AdminPage.module.css';
 
 export default function AdminPage() {
@@ -33,24 +36,27 @@ export default function AdminPage() {
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  const loadAll = useCallback(async (authToken) => {
-    if (!authToken) return;
-    try {
-      const [sList, pList, fList] = await Promise.all([
-        adminListSchemes(authToken),
-        adminListPermissions(authToken),
-        adminListFeedback(authToken),
-      ]);
-      setSchemes(sList);
-      setPermissions(pList);
-      setFeedbackList(fList);
-      setErrorMsg('');
-    } catch {
-      setErrorMsg(t('admin.error'));
-    } finally {
-      setLoadingData(false);
-    }
-  }, [t]);
+  const loadAll = useCallback(
+    async (authToken) => {
+      if (!authToken) return;
+      try {
+        const [sList, pList, fList] = await Promise.all([
+          adminListSchemes(authToken),
+          adminListPermissions(authToken),
+          adminListFeedback(authToken),
+        ]);
+        setSchemes(sList);
+        setPermissions(pList);
+        setFeedbackList(fList);
+        setErrorMsg('');
+      } catch {
+        setErrorMsg(t('admin.error'));
+      } finally {
+        setLoadingData(false);
+      }
+    },
+    [t]
+  );
 
   useEffect(() => {
     if (!token) return undefined;
@@ -173,48 +179,44 @@ export default function AdminPage() {
 
   if (!token) {
     return (
-      <section className={styles.card} aria-labelledby="admin-login-title">
-        <h1 id="admin-login-title" className={styles.title}>
-          {t('admin.title')}
-        </h1>
-        <p className={styles.subtitle}>{t('admin.loginSubtitle')}</p>
+      <div className={styles.loginWrap}>
+        <section className={styles.card} aria-labelledby="admin-login-title">
+          <h1 id="admin-login-title" className={styles.title}>
+            {t('admin.title')}
+          </h1>
+          <p className={styles.subtitle}>{t('admin.loginSubtitle')}</p>
 
-        <form className={styles.form} onSubmit={handleLogin}>
-          <label className={styles.field}>
-            <span>{t('admin.usernameLabel')}</span>
-            <input
+          <form className={styles.form} onSubmit={handleLogin}>
+            <FormField
+              id="admin-username"
+              label={t('admin.usernameLabel')}
               type="text"
-              className={styles.input}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
-          </label>
 
-          <label className={styles.field}>
-            <span>{t('admin.passwordLabel')}</span>
-            <input
+            <FormField
+              id="admin-password"
+              label={t('admin.passwordLabel')}
               type="password"
-              className={styles.input}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-          </label>
 
-          {errorMsg && (
-            <div role="alert" className={styles.errorBox}>
-              {errorMsg}
+            {errorMsg && (
+              <Notice variant="warm" icon="alert" role="alert">
+                {errorMsg}
+              </Notice>
+            )}
+
+            <div>
+              <Button type="submit" variant="primary" disabled={loggingIn}>
+                {loggingIn ? t('admin.loggingInButton') : t('admin.loginButton')}
+              </Button>
             </div>
-          )}
-
-          <button
-            type="submit"
-            className={styles.primaryBtn}
-            disabled={loggingIn}
-          >
-            {loggingIn ? t('admin.loggingInButton') : t('admin.loginButton')}
-          </button>
-        </form>
-      </section>
+          </form>
+        </section>
+      </div>
     );
   }
 
@@ -223,13 +225,9 @@ export default function AdminPage() {
       <section className={styles.card}>
         <div className={styles.headerRow}>
           <h1 className={styles.title}>{t('admin.title')}</h1>
-          <button
-            type="button"
-            className={styles.dangerBtn}
-            onClick={handleLogout}
-          >
+          <Button variant="warmDanger" onClick={handleLogout}>
             {t('admin.logoutButton')}
-          </button>
+          </Button>
         </div>
 
         <div className={styles.tabs}>
@@ -270,88 +268,96 @@ export default function AdminPage() {
       </section>
 
       {statusMsg && (
-        <div role="status" className={styles.successBox}>
+        <Notice variant="success" icon="check" role="status">
           {statusMsg}
-        </div>
+        </Notice>
       )}
       {errorMsg && (
-        <div role="alert" className={styles.errorBox}>
+        <Notice variant="warm" icon="alert" role="alert">
           {errorMsg}
-        </div>
+        </Notice>
       )}
 
       {loadingData ? (
-        <div className={styles.card}>{t('admin.loading')}</div>
+        <section className={styles.card}>
+          <p style={{ margin: 0 }}>{t('admin.loading')}</p>
+        </section>
       ) : activeTab === 'schemes' ? (
         <section className={styles.card}>
           <form className={styles.form} onSubmit={handleAddScheme}>
-            <textarea
-              aria-label={t('admin.createSchemeButton')}
-              className={styles.textarea}
+            <FormField
+              id="admin-scheme-json"
+              as="textarea"
+              label={t('admin.createSchemeButton')}
+              className={styles.jsonInput}
               placeholder={t('admin.jsonPlaceholder')}
               value={jsonInput}
               onChange={(e) => setJsonInput(e.target.value)}
             />
-            <button type="submit" className={styles.primaryBtn}>
-              {t('admin.createSchemeButton')}
-            </button>
+            <div>
+              <Button type="submit" variant="primary">
+                {t('admin.createSchemeButton')}
+              </Button>
+            </div>
           </form>
 
           {schemes.map((scheme) => (
             <div key={scheme.id} className={styles.rowCard}>
               <div className={styles.rowTop}>
                 <strong>{scheme.name}</strong>
-                <button
-                  type="button"
-                  className={styles.dangerBtn}
+                <Button
+                  variant="warmDanger"
                   onClick={() => handleDeleteScheme(scheme.id)}
                 >
                   {t('admin.deleteButton')}
-                </button>
+                </Button>
               </div>
-              <small>
+              <span className={styles.meta}>
                 {scheme.id} | {scheme.category} | {scheme.last_verified}
-              </small>
+              </span>
             </div>
           ))}
         </section>
       ) : activeTab === 'permissions' ? (
         <section className={styles.card}>
           <form className={styles.form} onSubmit={handleAddPermission}>
-            <textarea
-              aria-label={t('admin.createPermissionButton')}
-              className={styles.textarea}
+            <FormField
+              id="admin-permission-json"
+              as="textarea"
+              label={t('admin.createPermissionButton')}
+              className={styles.jsonInput}
               placeholder={t('admin.jsonPlaceholder')}
               value={jsonInput}
               onChange={(e) => setJsonInput(e.target.value)}
             />
-            <button type="submit" className={styles.primaryBtn}>
-              {t('admin.createPermissionButton')}
-            </button>
+            <div>
+              <Button type="submit" variant="primary">
+                {t('admin.createPermissionButton')}
+              </Button>
+            </div>
           </form>
 
           {permissions.map((perm) => (
             <div key={perm.id} className={styles.rowCard}>
               <div className={styles.rowTop}>
                 <strong>{perm.name}</strong>
-                <button
-                  type="button"
-                  className={styles.dangerBtn}
+                <Button
+                  variant="warmDanger"
                   onClick={() => handleDeletePermission(perm.id)}
                 >
                   {t('admin.deleteButton')}
-                </button>
+                </Button>
               </div>
-              <small>
+              <span className={styles.meta}>
                 {perm.id} | {perm.issuing_authority}
-              </small>
+              </span>
             </div>
           ))}
         </section>
       ) : (
         <section className={styles.card}>
           {feedbackList.length === 0 ? (
-            <p>{t('admin.feedbackEmpty')}</p>
+            <p style={{ margin: 0 }}>{t('admin.feedbackEmpty')}</p>
           ) : (
             feedbackList.map((item) => (
               <div key={item.id} className={styles.rowCard}>
@@ -374,7 +380,7 @@ export default function AdminPage() {
                     </option>
                   </select>
                 </div>
-                <p>{item.message}</p>
+                <p style={{ margin: 0 }}>{item.message}</p>
               </div>
             ))
           )}

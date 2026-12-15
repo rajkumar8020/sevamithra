@@ -5,15 +5,13 @@ import {
   fetchSchemes,
   getActionPlanPdfUrl,
 } from '../api/client';
+import Button from '../components/Button';
+import EligibilityChip from '../components/EligibilityChip';
+import Icon from '../components/Icon';
+import Notice from '../components/Notice';
 import { useAppContext } from '../hooks/useAppContext';
 import { getOrCreateSessionId } from '../utils/session';
 import styles from './ActionPlanPage.module.css';
-
-function formatEligibilityLabel(status, t) {
-  if (status === 'Likely eligible') return t('scheme.eligibilityBadge.likely');
-  if (status === 'Not eligible') return t('scheme.eligibilityBadge.notEligible');
-  return t('scheme.eligibilityBadge.moreInfo');
-}
 
 export default function ActionPlanPage() {
   const { t, i18n } = useTranslation();
@@ -88,151 +86,178 @@ export default function ActionPlanPage() {
       <section className={styles.card}>
         <h1 className={styles.title}>{t('actionPlan.title')}</h1>
         <p className={styles.subtitle}>{t('actionPlan.subtitle')}</p>
-
-        {loadingSchemes ? (
-          <p>{t('actionPlan.loading')}</p>
-        ) : (
-          <>
-            <h2>{t('actionPlan.selectSchemes')}</h2>
-            <div className={styles.schemeGrid}>
-              {schemes.map((scheme) => (
-                <label key={scheme.id} className={styles.schemeOption}>
-                  <input
-                    type="checkbox"
-                    checked={selectedIds.includes(scheme.id)}
-                    onChange={() => toggleScheme(scheme.id)}
-                  />
-                  <span>{scheme.name}</span>
-                </label>
-              ))}
-            </div>
-          </>
-        )}
-
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.primaryBtn}
-            onClick={handleGenerate}
-            disabled={generating || loadingSchemes}
-          >
-            {generating
-              ? t('actionPlan.generatingButton')
-              : t('actionPlan.generateButton')}
-          </button>
-
-          {plan && (
-            <a
-              href={getActionPlanPdfUrl(plan.id)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.secondaryBtn}
-            >
-              {t('actionPlan.downloadPdfButton')}
-            </a>
-          )}
-        </div>
       </section>
 
-      {errorMsg && (
-        <div role="alert" className={styles.errorBox}>
-          {errorMsg}
-        </div>
-      )}
-
-      {plan && (
-        <>
+      <div className={styles.layoutGrid}>
+        <div className={styles.mainCol}>
           <section className={styles.card}>
-            <h2>{t('actionPlan.sections.schemes')}</h2>
-            {plan.schemes.map((scheme) => (
-              <article key={scheme.id} className={styles.itemCard}>
-                <div className={styles.badgeRow}>
-                  <strong>{scheme.name}</strong>
-                  {scheme.is_sample && (
-                    <span className={styles.sampleBadge}>
-                      {t('app.sampleBadge')}
-                    </span>
-                  )}
-                  <span className={styles.statusBadge}>
-                    {formatEligibilityLabel(
-                      scheme.eligibility.overall_status,
-                      t
-                    )}
-                  </span>
-                </div>
-                <p>{scheme.benefit}</p>
-                <small>
-                  {t('scheme.sourceLabel')}{' '}
-                  <a
-                    href={scheme.source_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {scheme.source_url}
-                  </a>{' '}
-                  | {t('scheme.verifiedLabel')} {scheme.last_verified}
-                </small>
-              </article>
-            ))}
-          </section>
-
-          <section className={styles.card}>
-            <h2>{t('actionPlan.sections.documents')}</h2>
-            <ul>
-              {plan.documents.map((doc) => (
-                <li key={doc.document}>
-                  <strong>{doc.document}</strong> — {doc.required_by.join(', ')}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className={styles.card}>
-            <h2>{t('actionPlan.sections.permissions')}</h2>
-            {plan.permissions.length === 0 ? (
-              <p>{t('actionPlan.noPermissions')}</p>
+            {loadingSchemes ? (
+              <p style={{ margin: 0 }}>{t('actionPlan.loading')}</p>
             ) : (
-              plan.permissions.map((perm) => (
-                <article key={perm.id} className={styles.itemCard}>
-                  <div className={styles.badgeRow}>
-                    <strong>{perm.name}</strong>
-                    {perm.is_sample && (
-                      <span className={styles.sampleBadge}>
-                        {t('app.sampleBadge')}
-                      </span>
-                    )}
-                    <span className={styles.statusBadge}>{perm.status}</span>
-                  </div>
-                  <p>
-                    <strong>{t('actionPlan.authorityLabel')}</strong>{' '}
-                    {perm.issuing_authority}
-                  </p>
-                  <small>
-                    {t('scheme.sourceLabel')}{' '}
-                    <a
-                      href={perm.source_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {perm.source_url}
-                    </a>{' '}
-                    | {t('scheme.verifiedLabel')} {perm.last_verified}
-                  </small>
-                </article>
-              ))
+              <>
+                <h2 className={styles.subHeading}>
+                  <Icon name="book" size={22} />
+                  <span>{t('actionPlan.selectSchemes')}</span>
+                </h2>
+                <div className={styles.schemeGrid}>
+                  {schemes.map((scheme) => (
+                    <label key={scheme.id} className={styles.schemeOption}>
+                      <input
+                        type="checkbox"
+                        checked={selectedIds.includes(scheme.id)}
+                        onChange={() => toggleScheme(scheme.id)}
+                      />
+                      <span>{scheme.name}</span>
+                    </label>
+                  ))}
+                </div>
+              </>
             )}
           </section>
 
-          <section className={styles.card}>
-            <h2>{t('actionPlan.sections.steps')}</h2>
-            <ol>
-              {plan.steps.map((step, idx) => (
-                <li key={`${idx}-${step}`}>{step}</li>
-              ))}
-            </ol>
+          {errorMsg && (
+            <Notice variant="warm" icon="alert" role="alert">
+              {errorMsg}
+            </Notice>
+          )}
+
+          {plan && (
+            <>
+              <section className={styles.card}>
+                <h2 className={styles.subHeading}>
+                  <Icon name="shield" size={22} />
+                  <span>{t('actionPlan.sections.schemes')}</span>
+                </h2>
+                {plan.schemes.map((scheme) => (
+                  <article key={scheme.id} className={styles.itemCard}>
+                    <div className={styles.badgeRow}>
+                      <strong>{scheme.name}</strong>
+                      {scheme.is_sample && (
+                        <span className={styles.sampleBadge}>
+                          {t('app.sampleBadge')}
+                        </span>
+                      )}
+                      <EligibilityChip
+                        status={scheme.eligibility.overall_status}
+                        mode="overall"
+                      />
+                    </div>
+                    <p style={{ margin: 0 }}>{scheme.benefit}</p>
+                    <small style={{ fontSize: '1rem' }}>
+                      {t('scheme.sourceLabel')}{' '}
+                      <a
+                        href={scheme.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.sourceLink}
+                      >
+                        <span>{scheme.source_url}</span>
+                        <Icon name="external" size={16} />
+                      </a>{' '}
+                      | {t('scheme.verifiedLabel')} {scheme.last_verified}
+                    </small>
+                  </article>
+                ))}
+              </section>
+
+              <section className={styles.card}>
+                <h2 className={styles.subHeading}>
+                  <Icon name="document" size={22} />
+                  <span>{t('actionPlan.sections.documents')}</span>
+                </h2>
+                <ul className={styles.listItems}>
+                  {plan.documents.map((doc) => (
+                    <li key={doc.document}>
+                      <strong>{doc.document}</strong> —{' '}
+                      {doc.required_by.join(', ')}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className={styles.card}>
+                <h2 className={styles.subHeading}>
+                  <Icon name="info" size={22} />
+                  <span>{t('actionPlan.sections.permissions')}</span>
+                </h2>
+                {plan.permissions.length === 0 ? (
+                  <p style={{ margin: 0 }}>{t('actionPlan.noPermissions')}</p>
+                ) : (
+                  plan.permissions.map((perm) => (
+                    <article key={perm.id} className={styles.itemCard}>
+                      <div className={styles.badgeRow}>
+                        <strong>{perm.name}</strong>
+                        {perm.is_sample && (
+                          <span className={styles.sampleBadge}>
+                            {t('app.sampleBadge')}
+                          </span>
+                        )}
+                        <span className={styles.statusBadge}>{perm.status}</span>
+                      </div>
+                      <p style={{ margin: 0 }}>
+                        <strong>{t('actionPlan.authorityLabel')}</strong>{' '}
+                        {perm.issuing_authority}
+                      </p>
+                      <small style={{ fontSize: '1rem' }}>
+                        {t('scheme.sourceLabel')}{' '}
+                        <a
+                          href={perm.source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.sourceLink}
+                        >
+                          <span>{perm.source_url}</span>
+                          <Icon name="external" size={16} />
+                        </a>{' '}
+                        | {t('scheme.verifiedLabel')} {perm.last_verified}
+                      </small>
+                    </article>
+                  ))
+                )}
+              </section>
+
+              <section className={styles.card}>
+                <h2 className={styles.subHeading}>
+                  <Icon name="check" size={22} />
+                  <span>{t('actionPlan.sections.steps')}</span>
+                </h2>
+                <ol className={styles.listItems}>
+                  {plan.steps.map((step, idx) => (
+                    <li key={`${idx}-${step}`}>{step}</li>
+                  ))}
+                </ol>
+              </section>
+            </>
+          )}
+        </div>
+
+        <aside className={styles.stickyCol}>
+          <section className={styles.summaryCard}>
+            <h2 className={styles.subHeading}>{t('schemeDetail.summaryTitle')}</h2>
+            <Button
+              variant="primary"
+              onClick={handleGenerate}
+              disabled={generating || loadingSchemes}
+            >
+              {generating
+                ? t('actionPlan.generatingButton')
+                : t('actionPlan.generateButton')}
+            </Button>
+
+            {plan && (
+              <Button
+                variant="secondary"
+                href={getActionPlanPdfUrl(plan.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="download" size={20} />
+                <span>{t('actionPlan.downloadPdfButton')}</span>
+              </Button>
+            )}
           </section>
-        </>
-      )}
+        </aside>
+      </div>
     </div>
   );
 }

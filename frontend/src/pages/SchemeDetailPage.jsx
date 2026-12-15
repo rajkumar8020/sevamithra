@@ -1,25 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { checkSchemeEligibility, fetchSchemeById } from '../api/client';
+import Button from '../components/Button';
+import EligibilityChip from '../components/EligibilityChip';
+import FormField from '../components/FormField';
+import Icon from '../components/Icon';
+import Notice from '../components/Notice';
 import { getOrCreateSessionId } from '../utils/session';
 import styles from './SchemeDetailPage.module.css';
-
-function overallBannerClass(status) {
-  if (status === 'Likely eligible') {
-    return `${styles.overallBanner} ${styles.statusMet}`;
-  }
-  if (status === 'Not eligible') {
-    return `${styles.overallBanner} ${styles.statusUnmet}`;
-  }
-  return `${styles.overallBanner} ${styles.statusUnknown}`;
-}
-
-function criterionPillClass(status) {
-  if (status === 'met') return `${styles.statusPill} ${styles.statusMet}`;
-  if (status === 'unmet') return `${styles.statusPill} ${styles.statusUnmet}`;
-  return `${styles.statusPill} ${styles.statusUnknown}`;
-}
 
 export default function SchemeDetailPage() {
   const { id } = useParams();
@@ -88,212 +77,276 @@ export default function SchemeDetailPage() {
   }
 
   if (loading) {
-    return <div className={styles.card}>{t('schemeDetail.loading')}</div>;
+    return (
+      <div className={styles.card}>
+        <p style={{ margin: 0 }}>{t('schemeDetail.loading')}</p>
+      </div>
+    );
   }
 
   if (errorMsg || !scheme) {
     return (
-      <div role="alert" className={styles.errorBox}>
+      <Notice variant="warm" icon="alert" role="alert">
         {errorMsg || t('schemeDetail.error')}
-      </div>
+      </Notice>
     );
   }
 
   const levelKey =
     scheme.level === 'central' ? 'scheme.level.central' : 'scheme.level.state';
 
-  const overallBadgeText =
-    evaluation?.overall_status === 'Likely eligible'
-      ? t('scheme.eligibilityBadge.likely')
-      : evaluation?.overall_status === 'Not eligible'
-        ? t('scheme.eligibilityBadge.notEligible')
-        : t('scheme.eligibilityBadge.moreInfo');
-
   return (
     <div className={styles.container}>
       <div>
-        <Link to="/results">{t('schemeDetail.backToResults')}</Link>
+        <Button variant="tertiary" to="/results">
+          {t('schemeDetail.backToResults')}
+        </Button>
       </div>
 
-      <section className={styles.card}>
-        <div className={styles.topRow}>
-          <h1 className={styles.title}>{scheme.name}</h1>
-          <div className={styles.badges}>
-            {scheme.is_sample && (
-              <span className={styles.sampleBadge}>{t('app.sampleBadge')}</span>
-            )}
-            <span className={styles.levelBadge}>{t(levelKey)}</span>
-          </div>
-        </div>
-
-        <h2 className={styles.sectionTitle}>{t('schemeDetail.benefitTitle')}</h2>
-        <p>{scheme.benefit}</p>
-
-        <div className={styles.sourceRow}>
-          <span>
-            <strong>{t('scheme.sourceLabel')}</strong>{' '}
-            <a href={scheme.source_url} target="_blank" rel="noopener noreferrer">
-              {scheme.source_url}
-            </a>
-          </span>
-          <span>
-            <strong>{t('scheme.verifiedLabel')}</strong> {scheme.last_verified}
-          </span>
-        </div>
-      </section>
-
-      {evaluation && (
-        <section className={styles.card} aria-labelledby="elig-heading">
-          <h2 id="elig-heading" className={styles.sectionTitle}>
-            {t('schemeDetail.eligibilityTitle')}
-          </h2>
-
-          <div className={overallBannerClass(evaluation.overall_status)}>
-            {t('schemeDetail.overallStatusLabel')} {overallBadgeText}
-          </div>
-
-          <ul className={styles.criteriaList}>
-            {evaluation.criteria.map((criterion, idx) => (
-              <li key={`${criterion.field}-${idx}`} className={styles.criteriaRow}>
-                <span>{criterion.label}</span>
-                <span className={criterionPillClass(criterion.status)}>
-                  {t(`schemeDetail.criteriaStatus.${criterion.status}`)}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          {evaluation.missing_fields.length > 0 && (
-            <form className={styles.missingForm} onSubmit={handleRecheck}>
-              <p>{t('schemeDetail.missingPrompt')}</p>
-              <div className={styles.inlineGrid}>
-                {evaluation.missing_fields.includes('occupation') && (
-                  <label className={styles.field}>
-                    <span>{t('onboarding.fields.occupation')}</span>
-                    <input
-                      type="text"
-                      className={styles.input}
-                      value={inlineProfile.occupation || ''}
-                      onChange={(e) =>
-                        setInlineProfile((p) => ({ ...p, occupation: e.target.value }))
-                      }
-                    />
-                  </label>
+      <div className={styles.layoutGrid}>
+        <div className={styles.mainCol}>
+          <section className={styles.card}>
+            <div className={styles.topRow}>
+              <h1 className={styles.title}>{scheme.name}</h1>
+              <div className={styles.badges}>
+                {scheme.is_sample && (
+                  <span className={styles.sampleBadge}>
+                    {t('app.sampleBadge')}
+                  </span>
                 )}
-                {evaluation.missing_fields.includes('age') && (
-                  <label className={styles.field}>
-                    <span>{t('onboarding.fields.age')}</span>
-                    <input
-                      type="number"
-                      min="0"
-                      max="120"
-                      className={styles.input}
-                      value={inlineProfile.age || ''}
-                      onChange={(e) =>
-                        setInlineProfile((p) => ({ ...p, age: e.target.value }))
-                      }
-                    />
-                  </label>
-                )}
-                {evaluation.missing_fields.includes('gender') && (
-                  <label className={styles.field}>
-                    <span>{t('onboarding.fields.gender')}</span>
-                    <select
-                      className={styles.select}
-                      value={inlineProfile.gender || ''}
-                      onChange={(e) =>
-                        setInlineProfile((p) => ({ ...p, gender: e.target.value }))
-                      }
-                    >
-                      <option value="">{t('onboarding.options.select')}</option>
-                      <option value="female">{t('onboarding.options.gender.female')}</option>
-                      <option value="male">{t('onboarding.options.gender.male')}</option>
-                      <option value="other">{t('onboarding.options.gender.other')}</option>
-                    </select>
-                  </label>
-                )}
-                {evaluation.missing_fields.includes('income_band') && (
-                  <label className={styles.field}>
-                    <span>{t('onboarding.fields.incomeBand')}</span>
-                    <select
-                      className={styles.select}
-                      value={inlineProfile.income_band || ''}
-                      onChange={(e) =>
-                        setInlineProfile((p) => ({ ...p, income_band: e.target.value }))
-                      }
-                    >
-                      <option value="">{t('onboarding.options.select')}</option>
-                      <option value="below_1l">{t('onboarding.options.incomeBand.below_1l')}</option>
-                      <option value="1l_to_2_5l">{t('onboarding.options.incomeBand.1l_to_2_5l')}</option>
-                      <option value="2_5l_to_8l">{t('onboarding.options.incomeBand.2_5l_to_8l')}</option>
-                      <option value="above_8l">{t('onboarding.options.incomeBand.above_8l')}</option>
-                    </select>
-                  </label>
-                )}
-                {evaluation.missing_fields.includes('state') && (
-                  <label className={styles.field}>
-                    <span>{t('onboarding.fields.state')}</span>
-                    <input
-                      type="text"
-                      className={styles.input}
-                      value={inlineProfile.state || ''}
-                      onChange={(e) =>
-                        setInlineProfile((p) => ({ ...p, state: e.target.value }))
-                      }
-                    />
-                  </label>
-                )}
-                {evaluation.missing_fields.includes('crop_damaged') && (
-                  <label className={styles.field}>
-                    <span>{t('onboarding.fields.cropDamaged')}</span>
-                    <select
-                      className={styles.select}
-                      value={inlineProfile.crop_damaged || ''}
-                      onChange={(e) =>
-                        setInlineProfile((p) => ({ ...p, crop_damaged: e.target.value }))
-                      }
-                    >
-                      <option value="">{t('onboarding.options.select')}</option>
-                      <option value="true">Yes</option>
-                      <option value="false">No</option>
-                    </select>
-                  </label>
-                )}
+                <span className={styles.levelBadge}>{t(levelKey)}</span>
               </div>
-              <button
-                type="submit"
-                className={styles.primaryBtn}
-                disabled={checking}
-              >
-                {t('schemeDetail.recheckButton')}
-              </button>
-            </form>
+            </div>
+
+            <h2 className={styles.subHeading}>
+              <Icon name="book" size={22} />
+              <span>{t('schemeDetail.benefitTitle')}</span>
+            </h2>
+            <p style={{ margin: 0 }}>{scheme.benefit}</p>
+          </section>
+
+          {evaluation && (
+            <section className={styles.card} aria-labelledby="elig-heading">
+              <h2 id="elig-heading" className={styles.sectionTitle}>
+                <Icon name="shield" size={24} />
+                <span>{t('schemeDetail.eligibilityTitle')}</span>
+              </h2>
+
+              <ul className={styles.criteriaList}>
+                {evaluation.criteria.map((criterion, idx) => (
+                  <li
+                    key={`${criterion.field}-${idx}`}
+                    className={styles.criteriaRow}
+                  >
+                    <span>{criterion.label}</span>
+                    <EligibilityChip
+                      status={criterion.status}
+                      mode="criterion"
+                    />
+                  </li>
+                ))}
+              </ul>
+
+              {evaluation.missing_fields.length > 0 && (
+                <form className={styles.missingForm} onSubmit={handleRecheck}>
+                  <p style={{ margin: 0 }}>{t('schemeDetail.missingPrompt')}</p>
+                  <div className={styles.inlineGrid}>
+                    {evaluation.missing_fields.includes('occupation') && (
+                      <FormField
+                        id="inline-occupation"
+                        label={t('onboarding.fields.occupation')}
+                        type="text"
+                        value={inlineProfile.occupation || ''}
+                        onChange={(e) =>
+                          setInlineProfile((p) => ({
+                            ...p,
+                            occupation: e.target.value,
+                          }))
+                        }
+                      />
+                    )}
+                    {evaluation.missing_fields.includes('age') && (
+                      <FormField
+                        id="inline-age"
+                        label={t('onboarding.fields.age')}
+                        type="number"
+                        min="0"
+                        max="120"
+                        value={inlineProfile.age || ''}
+                        onChange={(e) =>
+                          setInlineProfile((p) => ({
+                            ...p,
+                            age: e.target.value,
+                          }))
+                        }
+                      />
+                    )}
+                    {evaluation.missing_fields.includes('gender') && (
+                      <FormField
+                        id="inline-gender"
+                        as="select"
+                        label={t('onboarding.fields.gender')}
+                        value={inlineProfile.gender || ''}
+                        onChange={(e) =>
+                          setInlineProfile((p) => ({
+                            ...p,
+                            gender: e.target.value,
+                          }))
+                        }
+                      >
+                        <option value="">{t('onboarding.options.select')}</option>
+                        <option value="female">
+                          {t('onboarding.options.gender.female')}
+                        </option>
+                        <option value="male">
+                          {t('onboarding.options.gender.male')}
+                        </option>
+                        <option value="other">
+                          {t('onboarding.options.gender.other')}
+                        </option>
+                      </FormField>
+                    )}
+                    {evaluation.missing_fields.includes('income_band') && (
+                      <FormField
+                        id="inline-income"
+                        as="select"
+                        label={t('onboarding.fields.incomeBand')}
+                        value={inlineProfile.income_band || ''}
+                        onChange={(e) =>
+                          setInlineProfile((p) => ({
+                            ...p,
+                            income_band: e.target.value,
+                          }))
+                        }
+                      >
+                        <option value="">{t('onboarding.options.select')}</option>
+                        <option value="below_1l">
+                          {t('onboarding.options.incomeBand.below_1l')}
+                        </option>
+                        <option value="1l_to_2_5l">
+                          {t('onboarding.options.incomeBand.1l_to_2_5l')}
+                        </option>
+                        <option value="2_5l_to_8l">
+                          {t('onboarding.options.incomeBand.2_5l_to_8l')}
+                        </option>
+                        <option value="above_8l">
+                          {t('onboarding.options.incomeBand.above_8l')}
+                        </option>
+                      </FormField>
+                    )}
+                    {evaluation.missing_fields.includes('state') && (
+                      <FormField
+                        id="inline-state"
+                        label={t('onboarding.fields.state')}
+                        type="text"
+                        value={inlineProfile.state || ''}
+                        onChange={(e) =>
+                          setInlineProfile((p) => ({
+                            ...p,
+                            state: e.target.value,
+                          }))
+                        }
+                      />
+                    )}
+                    {evaluation.missing_fields.includes('crop_damaged') && (
+                      <FormField
+                        id="inline-crop"
+                        as="select"
+                        label={t('onboarding.fields.cropDamaged')}
+                        value={inlineProfile.crop_damaged || ''}
+                        onChange={(e) =>
+                          setInlineProfile((p) => ({
+                            ...p,
+                            crop_damaged: e.target.value,
+                          }))
+                        }
+                      >
+                        <option value="">{t('onboarding.options.select')}</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                      </FormField>
+                    )}
+                  </div>
+                  <div>
+                    <Button type="submit" variant="primary" disabled={checking}>
+                      {t('schemeDetail.recheckButton')}
+                    </Button>
+                  </div>
+                </form>
+              )}
+            </section>
           )}
-        </section>
-      )}
 
-      <section className={styles.card}>
-        <h2 className={styles.sectionTitle}>{t('schemeDetail.documentsTitle')}</h2>
-        <ul>
-          {scheme.documents.map((doc) => (
-            <li key={doc}>{doc}</li>
-          ))}
-        </ul>
+          <section className={styles.card}>
+            <h2 className={styles.subHeading}>
+              <Icon name="document" size={22} />
+              <span>{t('schemeDetail.documentsTitle')}</span>
+            </h2>
+            <ul className={styles.listItems}>
+              {scheme.documents.map((doc) => (
+                <li key={doc}>{doc}</li>
+              ))}
+            </ul>
 
-        <h2 className={styles.sectionTitle}>{t('schemeDetail.stepsTitle')}</h2>
-        <ol>
-          {scheme.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
+            <h2 className={styles.subHeading}>
+              <Icon name="check" size={22} />
+              <span>{t('schemeDetail.stepsTitle')}</span>
+            </h2>
+            <ol className={styles.listItems}>
+              {scheme.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+        </div>
 
-        <Link
-          to={`/checklist?schemes=${encodeURIComponent(scheme.id)}`}
-          className={styles.primaryBtn}
-        >
-          {t('schemeDetail.openChecklist')}
-        </Link>
-      </section>
+        <aside className={styles.stickyCol}>
+          <section className={styles.summaryCard}>
+            <h2 className={styles.subHeading}>{t('schemeDetail.summaryTitle')}</h2>
+            {evaluation && (
+              <div>
+                <p style={{ margin: '0 0 8px', fontWeight: 600 }}>
+                  {t('schemeDetail.overallStatusLabel')}
+                </p>
+                <EligibilityChip
+                  status={evaluation.overall_status}
+                  mode="overall"
+                />
+              </div>
+            )}
+
+            <div className={styles.sourceRow}>
+              <span>
+                <strong>{t('scheme.sourceLabel')}</strong>{' '}
+                <a
+                  href={scheme.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.sourceLink}
+                >
+                  <span>{scheme.source_url}</span>
+                  <Icon name="external" size={16} />
+                </a>
+              </span>
+              <span>
+                <strong>{t('scheme.verifiedLabel')}</strong>{' '}
+                {scheme.last_verified}
+              </span>
+            </div>
+
+            <Button
+              variant="primary"
+              to={`/checklist?schemes=${encodeURIComponent(scheme.id)}`}
+            >
+              {t('schemeDetail.openChecklist')}
+            </Button>
+
+            <Button variant="secondary" to="/action-plan">
+              {t('nav.actionPlan')}
+            </Button>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

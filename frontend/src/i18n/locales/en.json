@@ -5,10 +5,16 @@
     "advisoryNotice": "Advisory only: SevaMitra AI helps you discover schemes and prepare documents, and never submits applications.",
     "skipToContent": "Skip to main content",
     "sampleBadge": "Sample data",
-    "footerNote": "Telangana & Central Government Welfare Navigator — Advisory Only"
+    "footerNote": "Telangana & Central Government Welfare Navigator — Advisory Only",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "privacyLink": "Privacy & Consent",
+    "advisoryLink": "Advisory Notice",
+    "retryButton": "Try Again"
   },
   "language": {
     "label": "Language",
+    "shortEn": "EN",
     "en": "English",
     "te": "తెలుగు",
     "hi": "हिन्दी"
@@ -43,12 +49,42 @@
     "noResults": "No matching schemes were found in our knowledge base for this query.",
     "openFullResults": "View all results & filters",
     "openChecklist": "Open document checklist",
+    "quickChipsLabel": "Try an example:",
+    "quickChips": {
+      "farmer": "I am a farmer and my crop failed",
+      "student": "College student needing scholarship",
+      "senior": "Senior citizen pension in Telangana"
+    },
     "categoriesTitle": "Target Citizen Categories",
     "categories": {
       "farmers": "Farmers",
       "students": "Students",
       "women": "Women",
       "seniorCitizens": "Senior Citizens"
+    },
+    "categoryDescriptions": {
+      "farmers": "Crop loss relief, input support, and seasonal grants.",
+      "students": "Post-matric tuition stipends and merit scholarships.",
+      "women": "Self-help enterprise loans and maternal nutrition support.",
+      "seniorCitizens": "Monthly old-age social security pensions."
+    },
+    "howItWorksTitle": "How SevaMitra Helps",
+    "steps": {
+      "describeTitle": "1. Describe your need",
+      "describeBody": "Write in English, Telugu, or Hindi in plain everyday words.",
+      "checkTitle": "2. Check eligibility",
+      "checkBody": "See clear rule-by-rule checks with sources and dates.",
+      "planTitle": "3. Get your plan",
+      "planBody": "Download your personalised checklist and multilingual PDF."
+    },
+    "trustTitle": "Built for Citizen Trust",
+    "trust": {
+      "sourceTitle": "Source-backed",
+      "sourceBody": "Every scheme cites an official source URL and verification date.",
+      "privateTitle": "Private by design",
+      "privateBody": "No Aadhaar, PAN, or bank numbers are ever collected or stored.",
+      "advisoryTitle": "Advisory only",
+      "advisoryBody": "Clear guidance and checklists—never automated submissions."
     },
     "categoryPrompts": {
       "farmers": "I am a farmer and my crop failed",
@@ -130,7 +166,18 @@
     "deletingButton": "Deleting...",
     "saveSuccess": "Profile saved with your consent.",
     "deleteSuccess": "Saved profile deleted.",
-    "error": "Unable to update profile. Please check your entries and ensure no ID numbers are included."
+    "error": "Unable to update profile. Please check your entries and ensure no ID numbers are included.",
+    "progress": {
+      "label": "Profile setup progress",
+      "step1": "1. Role & Basics",
+      "step2": "2. Location",
+      "step3": "3. Consent"
+    },
+    "groups": {
+      "personal": "Personal & Occupation Details",
+      "location": "Telangana & Local Area",
+      "consent": "Privacy & Consent"
+    }
   },
   "results": {
     "title": "Scheme Discovery Results",
@@ -158,7 +205,8 @@
     "recheckButton": "Re-check Eligibility",
     "documentsTitle": "Required Documents",
     "stepsTitle": "Application Steps",
-    "openChecklist": "Open Personalised Document Checklist"
+    "openChecklist": "Open Personalised Document Checklist",
+    "summaryTitle": "At a Glance"
   },
   "checklist": {
     "title": "Personalised Document Checklist",
@@ -170,7 +218,8 @@
     "totalCount": "Total unique documents: {{count}}",
     "requiredFor": "Required for:",
     "downloadButton": "Download Checklist (.txt)",
-    "markReady": "Mark {{doc}} as ready"
+    "markReady": "Mark {{doc}} as ready",
+    "readyProgress": "{{ready}} of {{total}} documents marked ready"
   },
   "actionPlan": {
     "title": "Personalised Action Plan",
