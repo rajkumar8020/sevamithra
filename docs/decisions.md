@@ -41,3 +41,7 @@
 ## D010 — Bcrypt + Expiring PyJWT Bearer Auth for Admin Routes (Phase 3)
 - **Decision:** Protect `/api/admin/*` endpoints with `bcrypt` password hashing and short-lived `HS256` JWT tokens (`ADMIN_TOKEN_EXPIRE_MINUTES=60`), plus rate-limited `POST /api/admin/login` (`5/minute`).
 - **Reason:** Simple, standard stateless auth with zero external identity-server setup, easy for students to explain and configure via `.env`.
+
+## D011 — Multilingual Concept Mapping for Offline Mock Retrieval (Phase 4)
+- **Decision:** Add lightweight EN/TE/HI concept stem mapping (`extract_multilingual_tokens`) in `app/rag/embeddings.py` used strictly by `MockHashEmbedder` and lexical scoring when `EMBEDDING_PROVIDER=mock`.
+- **Reason:** Ensures offline CI and mock-mode evaluation handle Telugu and Hindi queries cleanly (`100%` Top-3 accuracy across 50 EN/TE/HI queries) without altering production `intfloat/multilingual-e5-base` vector semantics.

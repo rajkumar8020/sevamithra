@@ -89,22 +89,38 @@ class LLMClient:
             category = "general"
             if any(
                 term in lowered
-                for term in ("farmer", "crop", "farm", "agriculture", "రైతు", "పంట", "किसान", "फसल")
+                for term in (
+                    "farmer", "crop", "farm", "agriculture", "seed",
+                    "రైతు", "పంట", "వ్యవసాయ", "విత్తన",
+                    "किसान", "फसल", "कृषि", "खेती", "बीज",
+                )
             ):
                 category = "agriculture"
             elif any(
                 term in lowered
-                for term in ("student", "scholarship", "college", "study", "విద్యార్థి", "छात्र")
+                for term in (
+                    "student", "scholarship", "college", "study", "merit", "tuition",
+                    "విద్యార్థి", "స్కాలర్", "కళాశాల", "ఉపకార",
+                    "छात्र", "छात्रवृत्ति", "कॉलेज", "शिक्षा",
+                )
             ):
                 category = "education"
             elif any(
                 term in lowered
-                for term in ("woman", "women", "maternity", "pregnant", "మహిళ", "महिला")
+                for term in (
+                    "woman", "women", "maternity", "pregnant", "nutrition", "shg",
+                    "మహిళ", "స్త్రీ", "గర్భిణి", "పోషణ", "మాతృ",
+                    "महिला", "गर्भवती", "मातृत्व", "पोषण",
+                )
             ):
                 category = "women"
             elif any(
                 term in lowered
-                for term in ("senior", "pension", "elderly", "old age", "వృద్ధ", "वरिष्ठ")
+                for term in (
+                    "senior", "pension", "elderly", "old age",
+                    "వృద్ధ", "సీనియర్", "పెన్షన్", "పింఛన్",
+                    "वरिष्ठ", "वृद्ध", "पेंशन", "बुजुर्ग",
+                )
             ):
                 category = "senior_citizens"
 

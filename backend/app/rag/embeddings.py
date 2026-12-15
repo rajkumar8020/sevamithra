@@ -6,6 +6,78 @@ from functools import lru_cache
 
 from app.core.config import get_settings
 
+# Lightweight multilingual stem/concept hints used strictly by the offline
+# MockHashEmbedder and lexical scorer when EMBEDDING_PROVIDER=mock.
+MULTILINGUAL_CONCEPT_MAP: tuple[tuple[tuple[str, ...], tuple[str, ...]], ...] = (
+    (
+        ("రైతు", "किसान", "कृषि", "खेती", "వ్యవసాయ"),
+        ("farmer", "agriculture"),
+    ),
+    (
+        ("పంట", "फसल"),
+        ("crop", "cultivation"),
+    ),
+    (
+        ("నష్ట", "దెబ్బతి", "खराब", "नुकसान", "क्षति", "बर्बाद"),
+        ("loss", "damage", "damaged", "relief", "failed"),
+    ),
+    (
+        ("విత్తన", "ఎరువు", "పెట్టుబడి", "बीज", "खाद", "निवेश"),
+        ("input", "seasonal", "seeds", "cultivation"),
+    ),
+    (
+        ("ఆదాయ", "చిన్న", "సన్నకారు", "आय", "अनुदान", "छोटे"),
+        ("income", "grant", "small", "marginal"),
+    ),
+    (
+        ("విద్యార్థి", "కళాశాల", "చదువు", "छात्र", "कॉलेज", "पढ़ाई", "शिक्षा"),
+        ("student", "education", "institution"),
+    ),
+    (
+        ("స్కాలర్", "ఉపకార", "ఫీజు", "छात्रवृत्ति", "शुल्क", "फीस"),
+        ("scholarship", "tuition", "merit", "post", "matric"),
+    ),
+    (
+        ("మెరిట్", "డిగ్రీ", "ఇంజనీరింగ్", "योग्यता", "मेधावी", "स्नातक"),
+        ("merit", "higher", "undergraduate", "central"),
+    ),
+    (
+        ("మహిళ", "స్త్రీ", "महिला", "नारी", "औरत"),
+        ("women", "female"),
+    ),
+    (
+        ("స్వయం", "ఉపాధి", "వ్యాపార", "రుణ", "उद्यम", "स्वयं", "व्यापार", "ऋण"),
+        ("self", "help", "enterprise", "loan", "subsidy"),
+    ),
+    (
+        ("గర్భిణి", "మాతృ", "పోషణ", "ప్రసూతి", "గర్భవతి", "गर्भवती", "मातृत्व", "पोषण"),
+        ("maternal", "maternity", "nutrition", "pregnant", "health"),
+    ),
+    (
+        ("వృద్ధ", "సీనియర్", "పెన్షన్", "పింఛన్", "ముసలి", "वरिष्ठ", "वृद्ध", "पेंशन", "बुजुर्ग"),
+        ("senior", "citizen", "pension", "old", "age", "social", "security"),
+    ),
+    (
+        ("తెలంగాణ", "तेलंगाना"),
+        ("telangana", "state"),
+    ),
+    (
+        ("కేంద్ర", "केंद्र", "राष्ट्रीय"),
+        ("central",),
+    ),
+)
+
+
+def extract_multilingual_tokens(text: str) -> list[str]:
+    """Tokenize text and append canonical English concepts for TE/HI stems."""
+    lowered = text.lower()
+    tokens = re.findall(r"[\w\u0900-\u097f\u0c00-\u0c7f]+", lowered)
+    expanded = list(tokens)
+    for triggers, english_terms in MULTILINGUAL_CONCEPT_MAP:
+        if any(trigger in lowered for trigger in triggers):
+            expanded.extend(english_terms)
+    return expanded
+
 
 def format_passage(text: str) -> str:
     """Apply the E5 passage prefix if not already present."""
@@ -42,10 +114,8 @@ class MockHashEmbedder(BaseEmbedder):
         self.dim = dim
 
     def _encode_single(self, prefixed_text: str) -> list[float]:
-        # Strip the E5 prefix only after verifying it was applied so query and
-        # passage representations live in the same token-hash space offline.
         body = re.sub(r"^(query|passage):\s*", "", prefixed_text.lower())
-        tokens = re.findall(r"[\w\u0900-\u097f\u0c00-\u0c7f]+", body)
+        tokens = extract_multilingual_tokens(body)
         vec = [0.0] * self.dim
         for token in tokens:
             digest = hashlib.sha256(token.encode("utf-8")).digest()

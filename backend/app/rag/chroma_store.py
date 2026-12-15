@@ -1,11 +1,10 @@
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
 import chromadb
 
 from app.core.config import get_settings
-from app.rag.embeddings import BaseEmbedder, get_embedder
+from app.rag.embeddings import BaseEmbedder, extract_multilingual_tokens, get_embedder
 from app.schemas.scheme import Scheme
 
 COLLECTION_NAME = "sevamitra_schemes"
@@ -32,7 +31,7 @@ def build_scheme_passage(scheme: Scheme) -> str:
 
 
 def _tokenize(text: str) -> set[str]:
-    return set(re.findall(r"[\w\u0900-\u097f\u0c00-\u0c7f]+", text.lower()))
+    return set(extract_multilingual_tokens(text))
 
 
 class SchemeVectorStore:

@@ -1,17 +1,19 @@
 # SevaMitra AI
 
-**SevaMitra AI** is a Multi-Agent Intelligent Citizen Service Navigator built as a final-year B.Tech CSE project. Citizens describe their situation in plain language (**English, Telugu, or Hindi**) and receive a personalised, source-backed advisory action plan for Telangana and Central Government welfare schemes across four categories: **Farmers, Students, Women, and Senior Citizens**.
+**SevaMitra AI** is a Multi-Agent Intelligent Citizen Service Navigator built as a final-year B.Tech CSE project. Citizens describe their situation in plain language (**English, Telugu, or Hindi**) and receive a personalised, source-backed advisory action plan for Telangana and Central Government welfare schemes across four target categories: **Farmers, Students, Women, and Senior Citizens**.
 
-> **Advisory Notice:** SevaMitra AI is strictly advisory and never submits applications on behalf of users. Until verified government scheme records are added by the project team, all scheme records are clearly marked `SAMPLE ...` (`"is_sample": true`) with `example.gov.in` links.
+> **Advisory Notice:** SevaMitra AI is strictly advisory and never submits applications on behalf of users. Until verified government scheme records are supplied by the team, all bundled data records are clearly marked `SAMPLE ...` (`"is_sample": true`) with `https://example.gov.in/...` URLs and a **Sample data** badge in the UI.
 
 ---
 
-## Tech Stack
-- **Frontend:** React (Vite, JavaScript), React Router, `react-i18next`, Axios, CSS Modules, Vitest + React Testing Library
-- **Backend:** Python, FastAPI, Pydantic v2, SQLAlchemy 2, Pytest, Ruff
-- **Agents & RAG (upcoming phases):** LangGraph, LangChain, SQLite checkpointer, Chroma (`intfloat/multilingual-e5-base`), provider-agnostic LLM wrapper (`LLM_PROVIDER=mock` supported with zero API keys)
-- **PDF (upcoming phases):** `fpdf2` + `uharfbuzz` + Noto fonts for English, Telugu, and Hindi
-- **CI:** GitHub Actions (`.github/workflows/ci.yml`)
+## Features & Tech Stack
+- **Frontend:** React 19 (Vite, JavaScript), React Router, `react-i18next` (`en`, `te`, `hi`), Axios, CSS Modules, Vitest + React Testing Library
+- **Backend:** Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2 (SQLite dev / PostgreSQL-compatible), Ruff, Pytest
+- **Multi-Agent Orchestration:** LangGraph (`intent -> profile -> location -> discovery -> eligibility -> [rules, document, process] -> explanation`) with `SqliteSaver` checkpoints and `interrupt()`/`Command(resume=...)`
+- **Retrieval:** Local persistent Chroma vector store (`intfloat/multilingual-e5-base` with `passage:` / `query:` prefixes, plus `EMBEDDING_PROVIDER=mock` for offline/CI runs)
+- **Deterministic Eligibility:** Pure Python evaluator (`equals`, `not_equals`, `in`, `gte`, `lte`, `between`, `is_true`)
+- **Multilingual PDF:** `fpdf2` + `uharfbuzz` + bundled Google Noto fonts (`NotoSans`, `NotoSansTelugu`, `NotoSansDevanagari`)
+- **Security & Admin:** `bcrypt` password hashing, expiring `HS256` JWT (`PyJWT`), CORS & security headers, rate limiting, and strict PII protection (no Aadhaar/PAN/bank numbers)
 
 ---
 
@@ -23,67 +25,73 @@
 ├── .env.example
 ├── .gitignore
 ├── .github/workflows/ci.yml
-├── docs/
-│   ├── requirements.md
-│   ├── architecture.md
-│   ├── api.md
-│   ├── decisions.md
-│   └── viva.md
-├── data/
-│   ├── raw/
-│   ├── schemes/
-│   └── permissions/
+├── docs/                architecture.md, api.md, decisions.md, deployment.md,
+│                        requirements.md, user-manual.md, viva.md
+├── data/                raw/, schemes/ (SAMPLE JSONs), permissions/ (SAMPLE JSONs)
 ├── backend/
-│   ├── app/
-│   └── tests/
+│   ├── app/             main.py, core/, api/, models/, schemas/, services/, rag/, db/, agents/
+│   ├── evals/           queries_50.json, run_eval.py
+│   └── tests/           unit/, api/, agents/
 └── frontend/
-    └── src/
+    └── src/             api/, components/, pages/, context/, hooks/, i18n/, styles/, utils/
 ```
 
 ---
 
-## Quick Start (Windows PowerShell)
+## Clean Setup & Run (Windows PowerShell)
 
-### 1. Environment Configuration
-Copy `.env.example` to `.env` in the repository root (if needed for custom overrides):
+### 1. Configure Environment
+Copy `.env.example` to `.env` in the repository root:
 ```powershell
 Copy-Item .env.example .env
 ```
-By default, `LLM_PROVIDER=mock` works without any API keys.
+By default, `LLM_PROVIDER=mock` and `EMBEDDING_PROVIDER=mock` run completely offline with no API key.
 
-### 2. Run Backend
+### 2. Backend Setup, Seed & Start (from `backend/`)
 ```powershell
 cd backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m app.db.seed
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --host 127.0.0.1 --port 8000
 ```
-*(If `python` resolves to the Microsoft Store stub on Windows, use the full Python executable path, e.g. `C:\Users\Charan\AppData\Local\Python\pythoncore-3.14-64\python.exe -m venv .venv`.)*
+*(If `python` resolves to the Windows Store stub, use your installed Python executable path, e.g. `C:\Users\Charan\AppData\Local\Python\pythoncore-3.14-64\python.exe -m venv .venv`.)*
 
-Verify health endpoint:
-- Open `http://127.0.0.1:8000/health`
+Verify backend health: `http://127.0.0.1:8000/health`
 
-### 3. Run Frontend
+### 3. Frontend Setup & Start (from `frontend/`)
 In a second terminal:
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
-- Open `http://localhost:5173`
+Open `http://localhost:5173`.
 
 ---
 
-## Running Lint & Tests Locally
-Backend (from `backend/`):
+## Lint, Tests & 50-Query Evaluation
+
+### Backend (from `backend/`)
 ```powershell
 .\.venv\Scripts\ruff.exe check .
-.\.venv\Scripts\pytest.exe
+.\.venv\Scripts\pytest.exe -v
+.\.venv\Scripts\python.exe -m evals.run_eval
 ```
 
-Frontend (from `frontend/`):
+### Frontend (from `frontend/`)
 ```powershell
 npm run lint
 npm test
 npm run build
 ```
+
+---
+
+## Documentation
+- [Architecture & Diagram](docs/architecture.md)
+- [API Reference](docs/api.md)
+- [User Manual](docs/user-manual.md)
+- [Deployment Guide](docs/deployment.md)
+- [Engineering Decisions](docs/decisions.md)
+- [Viva Q&A Notes](docs/viva.md)

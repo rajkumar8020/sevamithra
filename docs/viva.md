@@ -74,3 +74,22 @@
 
 ### Q20. How does M7 (local rules and permissions) stay grounded without inventing requirements?
 **Answer:** Permissions live as validated JSON files in `data/permissions/` with `is_sample`, `issuing_authority`, `source_url`, and `last_verified`, and are matched deterministically using `applies_when` rules via `services/permissions.py`.
+
+---
+
+## Phase 4: Hardening and Delivery
+
+### Q21. How was retrieval quality evaluated across English, Telugu, and Hindi?
+**Answer:** Using a 50-query benchmark (`backend/evals/queries_50.json`: 20 English, 15 Telugu, 15 Hindi across all 4 categories) executed end-to-end by `python -m evals.run_eval` and asserted in `tests/unit/test_eval.py`, checking Top-1/Top-3 accuracy (`>= 80%` target) and p95/max latency (`<= 15s` target).
+
+### Q22. What security hardening measures protect the API and citizen data?
+**Answer:** FastAPI applies `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Referrer-Policy: no-referrer` headers, restricts CORS origins via `.env`, rate-limits `/api/chat` and `/api/admin/login`, rejects Aadhaar/PAN patterns and extra fields via Pydantic, isolates untrusted text with XML boundaries, and protects `/api/admin/*` with `bcrypt` + expiring JWTs.
+
+### Q23. How would the team migrate SevaMitra AI from `SAMPLE` records and SQLite to 30–40 verified schemes in production?
+**Answer:** Replace `SAMPLE` JSONs in `data/schemes/` and `data/permissions/` with verified official records (`is_sample: false`, verified `source_url` and `last_verified`), set `DATABASE_URL` to PostgreSQL, configure `EMBEDDING_PROVIDER=huggingface` (`intfloat/multilingual-e5-base`) and a real `LLM_PROVIDER`, set `ADMIN_PASSWORD_HASH` and a strong `ADMIN_JWT_SECRET`, and run `python -m app.rag.ingest`.
+
+### Q24. Why can this system run its full CI test suite and demo offline with `LLM_PROVIDER=mock`?
+**Answer:** `LLMClient` provides a deterministic mock responder, `rag/embeddings.py` provides `MockHashEmbedder` with E5 prefix formatting, and SQLite/Chroma run locally on disk—eliminating paid API key dependencies during development, CI, and viva demos.
+
+### Q25. If an interviewer asks you to prove eligibility cannot be hallucinated by the AI, where do you point?
+**Answer:** `services/eligibility.py` evaluates every rule deterministically in Python (`equals`, `not_equals`, `in`, `gte`, `lte`, `between`, `is_true`), `nodes/eligibility.py` executes it inside LangGraph before `explanation`, and `tests/unit/test_eligibility.py` tests every operator, inclusive boundary, boolean guard, and missing-field case.
