@@ -77,10 +77,16 @@ Returns a personalised, de-duplicated document checklist in JSON or downloadable
 
 ---
 
-## Planned Endpoints (Phase 3)
-- `POST /api/plans`
-- `GET /api/plans/{id}/pdf`
-- `POST /api/feedback`
-- `POST /api/admin/login`
-- `GET|POST|PUT|DELETE /api/admin/schemes` & `/api/admin/permissions`
-- `GET|PATCH /api/admin/feedback`
+## `POST /api/plans`, `GET /api/plans/{plan_id}`, `GET /api/plans/{plan_id}/pdf`
+Generates and persists a unified Action Plan (schemes, deterministic eligibility, de-duplicated documents, applicable local permissions/NOCs, ordered steps) and renders a shaped multilingual PDF (`en`, `te`, `hi`) using `fpdf2` + `uharfbuzz` + Noto fonts.
+
+## `POST /api/feedback`
+Submits citizen feedback or escalation requests (rejecting Aadhaar/PAN patterns).
+
+## `POST /api/admin/login`
+Authenticates admin credentials against bcrypt hashes and returns an expiring Bearer JWT (rate-limited by `RATE_LIMIT_LOGIN`).
+
+## Protected Admin Endpoints (`Authorization: Bearer <token>`)
+- `GET|POST /api/admin/schemes`, `PUT|DELETE /api/admin/schemes/{scheme_id}`
+- `GET|POST /api/admin/permissions`, `PUT|DELETE /api/admin/permissions/{permission_id}`
+- `GET /api/admin/feedback`, `PATCH /api/admin/feedback/{feedback_id}`

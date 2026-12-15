@@ -1,0 +1,34 @@
+{
+  "id": "sample-crop-damage-panchanama",
+  "name": "SAMPLE Mandal Crop Damage Inspection Note",
+  "is_sample": true,
+  "level": "local",
+  "category": "agriculture",
+  "issuing_authority": "Mandal Agriculture Officer / Revenue Inspector",
+  "applies_when": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "Applicant is a farmer"
+    },
+    {
+      "field": "crop_damaged",
+      "op": "is_true",
+      "value": true,
+      "label": "Crop damage reported in current season"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land ownership or cultivation record",
+    "Geotagged field photo (if available)"
+  ],
+  "steps": [
+    "Report crop damage at your Mandal Agriculture Office within the notified window.",
+    "Accompany the field officer for spot verification.",
+    "Collect the signed crop damage inspection acknowledgement."
+  ],
+  "source_url": "https://example.gov.in/sample-crop-damage-panchanama",
+  "last_verified": "2026-12-01"
+}

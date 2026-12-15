@@ -55,3 +55,22 @@
 
 ### Q15. How does the UI make eligibility accessible without relying on colour alone?
 **Answer:** Every criterion pill and overall status banner pairs distinct symbols and explicit text (`✓ Met`, `✗ Unmet`, `? Unknown`, `✓ Likely eligible`, `? More information needed`, `✗ Not eligible`) alongside borders and high-contrast backgrounds.
+
+---
+
+## Phase 3: Remaining Modules (M7, M8, M9 & M2)
+
+### Q16. Why does Telugu and Hindi PDF generation require `uharfbuzz` and `set_text_shaping(True)` in `fpdf2`?
+**Answer:** Telugu and Devanagari are complex Indic scripts (abugidas) with vowel signs, conjuncts, and glyph reordering. `uharfbuzz` invokes HarfBuzz text shaping so `fpdf2` positions and combines glyphs accurately instead of drawing disconnected characters.
+
+### Q17. Why did we register `set_fallback_fonts()` alongside `NotoSansTelugu` and `NotoSansDevanagari`?
+**Answer:** Regional Noto script fonts cover Telugu or Devanagari glyphs but often omit ASCII Latin characters (`A–Z`). Configuring `NotoSans-Regular.ttf` as a fallback font ensures mixed Telugu/Hindi headings and English scheme names or URLs render cleanly together.
+
+### Q18. How does the LangGraph workflow execute `rules`, `document`, and `process` in parallel?
+**Answer:** `eligibility` fans out via three outgoing edges (`eligibility -> rules`, `eligibility -> document`, `eligibility -> process`), and `explanation` uses a fan-in join (`["rules", "document", "process"] -> explanation`), so all three independent branches complete before generating the final reply.
+
+### Q19. How are Admin routes secured against brute-force and unauthorized access?
+**Answer:** `POST /api/admin/login` is rate-limited (`5/minute`), verifies credentials against `bcrypt` hashes, and issues an expiring `HS256` JWT (`exp` claim). Protected routes enforce `Depends(require_admin)` via `HTTPBearer` and reject missing, tampered, or expired tokens with `401 Unauthorized`.
+
+### Q20. How does M7 (local rules and permissions) stay grounded without inventing requirements?
+**Answer:** Permissions live as validated JSON files in `data/permissions/` with `is_sample`, `issuing_authority`, `source_url`, and `last_verified`, and are matched deterministically using `applies_when` rules via `services/permissions.py`.

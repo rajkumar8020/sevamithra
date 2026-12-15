@@ -1,0 +1,32 @@
+{
+  "id": "sample-farmer-land-record-extract",
+  "name": "SAMPLE Agricultural Land Record Extract",
+  "is_sample": true,
+  "level": "state",
+  "category": "agriculture",
+  "issuing_authority": "Mandal Revenue / Citizen Service Counter",
+  "applies_when": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "Applicant is a farmer"
+    },
+    {
+      "field": "state",
+      "op": "equals",
+      "value": "Telangana",
+      "label": "Cultivates land in Telangana"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Previous land passbook copy"
+  ],
+  "steps": [
+    "Verify survey number and extent at the local revenue counter.",
+    "Request a certified extract for welfare scheme attachment."
+  ],
+  "source_url": "https://example.gov.in/sample-farmer-land-record-extract",
+  "last_verified": "2026-12-01"
+}

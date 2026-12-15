@@ -5,8 +5,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.admin import router as admin_router
 from app.api.chat import router as chat_router
+from app.api.feedback import router as feedback_router
 from app.api.health import router as health_router
+from app.api.plans import router as plans_router
 from app.api.profile import router as profile_router
 from app.api.schemes import router as schemes_router
 from app.core.config import get_settings
@@ -55,6 +58,9 @@ def create_app() -> FastAPI:
     app.include_router(profile_router)
     app.include_router(schemes_router)
     app.include_router(chat_router)
+    app.include_router(plans_router)
+    app.include_router(feedback_router)
+    app.include_router(admin_router)
     return app
 
 

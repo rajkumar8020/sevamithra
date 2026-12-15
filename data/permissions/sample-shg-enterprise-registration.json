@@ -1,0 +1,33 @@
+{
+  "id": "sample-shg-enterprise-registration",
+  "name": "SAMPLE Women SHG Micro-Enterprise Registration",
+  "is_sample": true,
+  "level": "local",
+  "category": "women",
+  "issuing_authority": "Mandal Mahila Samakhya / Municipal Livelihoods Cell",
+  "applies_when": [
+    {
+      "field": "gender",
+      "op": "equals",
+      "value": "female",
+      "label": "Applicant is a woman"
+    },
+    {
+      "field": "state",
+      "op": "equals",
+      "value": "Telangana",
+      "label": "Resident of Telangana"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Self-help group or business plan note"
+  ],
+  "steps": [
+    "Register your micro-enterprise activity with the local federation office.",
+    "Obtain the group resolution endorsement before bank submission."
+  ],
+  "source_url": "https://example.gov.in/sample-shg-enterprise-registration",
+  "last_verified": "2026-12-01"
+}

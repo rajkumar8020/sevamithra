@@ -1,0 +1,26 @@
+{
+  "id": "sample-institute-bonafide-endorsement",
+  "name": "SAMPLE Institution Bonafide & Nodal Endorsement",
+  "is_sample": true,
+  "level": "local",
+  "category": "education",
+  "issuing_authority": "College Principal / Scholarship Nodal Officer",
+  "applies_when": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "student",
+      "label": "Applicant is enrolled as a student"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Institution admission confirmation"
+  ],
+  "steps": [
+    "Submit admission receipt to your college scholarship desk.",
+    "Collect signed bonafide certificate and digital nodal endorsement."
+  ],
+  "source_url": "https://example.gov.in/sample-institute-bonafide-endorsement",
+  "last_verified": "2026-12-01"
+}

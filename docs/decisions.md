@@ -33,3 +33,11 @@
 - **Reason:** Citizens get immediate ranked results on their first query while both LangGraph HITL resume and interactive missing-field resolution work seamlessly.
 
 
+
+## D009 — Bundled Noto Sans Fonts with Script Fallback for Multilingual PDFs (Phase 3)
+- **Decision:** Bundle open-source `NotoSans-Regular.ttf`, `NotoSansTelugu-Regular.ttf`, and `NotoSansDevanagari-Regular.ttf` in `backend/app/assets/fonts/`, enable `pdf.set_text_shaping(True)` (`uharfbuzz`), and call `pdf.set_fallback_fonts(...)`.
+- **Reason:** Ensures Telugu and Hindi conjuncts/matras shape accurately across Windows and Linux CI while keeping mixed English scheme names (`SAMPLE ...`) readable without missing-glyph boxes.
+
+## D010 — Bcrypt + Expiring PyJWT Bearer Auth for Admin Routes (Phase 3)
+- **Decision:** Protect `/api/admin/*` endpoints with `bcrypt` password hashing and short-lived `HS256` JWT tokens (`ADMIN_TOKEN_EXPIRE_MINUTES=60`), plus rate-limited `POST /api/admin/login` (`5/minute`).
+- **Reason:** Simple, standard stateless auth with zero external identity-server setup, easy for students to explain and configure via `.env`.

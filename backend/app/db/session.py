@@ -28,7 +28,7 @@ def get_engine(database_url: str | None = None):
 
 def init_db(database_url: str | None = None) -> None:
     """Create database tables if they do not yet exist."""
-    from app.models import profile  # noqa: F401
+    from app.models import feedback, plan, profile  # noqa: F401
 
     engine = get_engine(database_url)
     Base.metadata.create_all(bind=engine)

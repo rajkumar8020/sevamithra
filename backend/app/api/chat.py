@@ -39,7 +39,9 @@ class ChatResponse(BaseModel):
     missing_fields: list[str] = Field(default_factory=list)
     reply: str
     schemes: list[RankedSchemeItem] = Field(default_factory=list)
+    applicable_permissions: list[dict[str, Any]] = Field(default_factory=list)
     document_checklist: list[dict[str, Any]] = Field(default_factory=list)
+    process_steps: list[str] = Field(default_factory=list)
 
 
 @router.post("/chat", response_model=ChatResponse)
@@ -102,5 +104,7 @@ def post_chat(
         missing_fields=missing_fields,
         reply=reply,
         schemes=ranked,
+        applicable_permissions=result.get("applicable_permissions", []),
         document_checklist=result.get("document_checklist", []),
+        process_steps=result.get("process_steps", []),
     )

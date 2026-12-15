@@ -48,3 +48,4 @@ class InMemoryRateLimiter:
 
 
 chat_rate_limiter = InMemoryRateLimiter()
+login_rate_limiter = InMemoryRateLimiter()

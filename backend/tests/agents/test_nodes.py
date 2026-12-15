@@ -7,7 +7,9 @@ from app.agents.nodes.eligibility import run_eligibility_node
 from app.agents.nodes.explanation import run_explanation_node
 from app.agents.nodes.intent import run_intent_node
 from app.agents.nodes.location import run_location_node
+from app.agents.nodes.process import run_process_node
 from app.agents.nodes.profile import run_profile_node
+from app.agents.nodes.rules import run_rules_node
 from app.rag.ingest import ingest_schemes
 
 
@@ -135,3 +137,30 @@ def test_eligibility_and_document_nodes() -> None:
     doc_names = [d["document"] for d in docs["document_checklist"]]
     assert len(doc_names) == len(set(doc_names))
     assert "Identity proof" in doc_names
+
+
+def test_rules_and_process_nodes() -> None:
+    """Rules node finds local permissions and process node builds grounded steps."""
+    rules_out = run_rules_node(
+        {
+            "profile": {
+                "occupation": "farmer",
+                "state": "Telangana",
+                "crop_damaged": True,
+            },
+            "ranked_schemes": [{"id": "sample-farmer-crop-loss-relief"}],
+        }
+    )
+    assert len(rules_out["applicable_permissions"]) >= 1
+    assert rules_out["applicable_permissions"][0]["source_url"].startswith(
+        "https://example.gov.in/"
+    )
+
+    process_out = run_process_node(
+        {
+            "language": "en",
+            "ranked_schemes": [{"id": "sample-farmer-crop-loss-relief"}],
+        }
+    )
+    assert len(process_out["process_steps"]) >= 3
+    assert "SAMPLE Farmer Crop Loss Relief Scheme" in process_out["process_steps"][0]

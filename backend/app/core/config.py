@@ -28,7 +28,10 @@ class Settings(BaseSettings):
     embedding_model: str = "intfloat/multilingual-e5-base"
     checkpoint_db_path: str = "./data/checkpoints.sqlite"
 
-    admin_jwt_secret: str = "change-me-in-env"
+    admin_username: str = "admin"
+    admin_password: str = "change-me-admin-pass"
+    admin_password_hash: str = ""
+    admin_jwt_secret: str = "change-me-in-env-use-32-plus-bytes-secret"
     admin_token_expire_minutes: int = 60
     rate_limit_chat: str = "20/minute"
     rate_limit_login: str = "5/minute"

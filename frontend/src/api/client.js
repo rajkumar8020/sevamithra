@@ -78,3 +78,96 @@ export async function fetchMultiChecklist({ schemeIds, sessionId }) {
   const response = await apiClient.get('/api/checklist', { params });
   return response.data;
 }
+
+export async function createActionPlan({ sessionId, schemeIds, language, need }) {
+  const response = await apiClient.post('/api/plans', {
+    session_id: sessionId,
+    scheme_ids: schemeIds,
+    language,
+    need,
+  });
+  return response.data;
+}
+
+export function getActionPlanPdfUrl(planId) {
+  return `${API_BASE_URL}/api/plans/${planId}/pdf`;
+}
+
+export async function submitFeedback(payload) {
+  const response = await apiClient.post('/api/feedback', payload);
+  return response.data;
+}
+
+export async function adminLogin(username, password) {
+  const response = await apiClient.post('/api/admin/login', {
+    username,
+    password,
+  });
+  return response.data;
+}
+
+function authHeader(token) {
+  return { Authorization: `Bearer ${token}` };
+}
+
+export async function adminListSchemes(token) {
+  const response = await apiClient.get('/api/admin/schemes', {
+    headers: authHeader(token),
+  });
+  return response.data;
+}
+
+export async function adminSaveScheme(token, scheme, isNew) {
+  if (isNew) {
+    const response = await apiClient.post('/api/admin/schemes', scheme, {
+      headers: authHeader(token),
+    });
+    return response.data;
+  }
+  const response = await apiClient.put(`/api/admin/schemes/${scheme.id}`, scheme, {
+    headers: authHeader(token),
+  });
+  return response.data;
+}
+
+export async function adminDeleteScheme(token, schemeId) {
+  const response = await apiClient.delete(`/api/admin/schemes/${schemeId}`, {
+    headers: authHeader(token),
+  });
+  return response.data;
+}
+
+export async function adminListPermissions(token) {
+  const response = await apiClient.get('/api/admin/permissions', {
+    headers: authHeader(token),
+  });
+  return response.data;
+}
+
+export async function adminCreatePermission(token, record) {
+  const response = await apiClient.post('/api/admin/permissions', record, {
+    headers: authHeader(token),
+  });
+  return response.data;
+}
+
+export async function adminDeletePermission(token, permissionId) {
+  const response = await apiClient.delete(`/api/admin/permissions/${permissionId}`, {
+    headers: authHeader(token),
+  });
+  return response.data;
+}
+
+export async function adminListFeedback(token) {
+  const response = await apiClient.get('/api/admin/feedback', {
+    headers: authHeader(token),
+  });
+  return response.data;
+}
+
+export async function adminUpdateFeedback(token, feedbackId, payload) {
+  const response = await apiClient.patch(`/api/admin/feedback/${feedbackId}`, payload, {
+    headers: authHeader(token),
+  });
+  return response.data;
+}

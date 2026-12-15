@@ -77,5 +77,7 @@ class AgentState(TypedDict, total=False):
     location: dict[str, str | None]
     ranked_schemes: list[dict[str, Any]]
     eligibility_results: dict[str, dict[str, Any]]
+    applicable_permissions: list[dict[str, Any]]
     document_checklist: list[dict[str, Any]]
+    process_steps: list[str]
     reply: str

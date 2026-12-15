@@ -351,4 +351,116 @@ describe('SevaMitra AI shell and Phase 1 chat', () => {
       screen.getByRole('button', { name: /download checklist/i })
     ).toBeInTheDocument();
   });
+
+  it('generates an Action Plan with local permissions and PDF download link', async () => {
+    vi.spyOn(apiClient, 'fetchSchemes').mockResolvedValue([
+      {
+        id: 'sample-farmer-crop-loss-relief',
+        name: 'SAMPLE Farmer Crop Loss Relief Scheme',
+      },
+    ]);
+    const planSpy = vi.spyOn(apiClient, 'createActionPlan').mockResolvedValue({
+      id: 'plan-abc123',
+      session_id: 'citizen-1',
+      language: 'te',
+      advisory_only: true,
+      schemes: [
+        {
+          id: 'sample-farmer-crop-loss-relief',
+          name: 'SAMPLE Farmer Crop Loss Relief Scheme',
+          is_sample: true,
+          level: 'state',
+          category: 'agriculture',
+          benefit: 'Sample relief',
+          source_url: 'https://example.gov.in/sample-farmer-crop-loss-relief',
+          last_verified: '2026-12-01',
+          eligibility: { overall_status: 'Likely eligible', criteria: [] },
+        },
+      ],
+      documents: [
+        {
+          document: 'Identity proof',
+          required_by: ['SAMPLE Farmer Crop Loss Relief Scheme'],
+          scheme_ids: ['sample-farmer-crop-loss-relief'],
+        },
+      ],
+      permissions: [
+        {
+          id: 'sample-crop-damage-panchanama',
+          name: 'SAMPLE Mandal Crop Damage Inspection Note',
+          is_sample: true,
+          level: 'local',
+          category: 'agriculture',
+          issuing_authority: 'Mandal Agriculture Officer',
+          status: 'Likely required',
+          source_url: 'https://example.gov.in/sample-crop-damage-panchanama',
+          last_verified: '2026-12-01',
+        },
+      ],
+      steps: ['SAMPLE Farmer Crop Loss Relief Scheme: Visit Mandal office'],
+    });
+    const user = userEvent.setup();
+
+    renderWithRouter(['/action-plan']);
+    const genBtn = await screen.findByRole('button', {
+      name: /generate action plan/i,
+    });
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: /language/i }),
+      'te'
+    );
+    await user.click(genBtn);
+
+    expect(planSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ language: 'te' })
+    );
+    expect(
+      await screen.findByText(/SAMPLE Mandal Crop Damage Inspection Note/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /PDF డౌన్‌లోడ్ చేయండి/i })
+    ).toHaveAttribute('href', expect.stringContaining('/api/plans/plan-abc123/pdf'));
+  });
+
+  it('submits citizen feedback and loads Admin Console after login', async () => {
+    const fbSpy = vi.spyOn(apiClient, 'submitFeedback').mockResolvedValue({
+      id: 7,
+      status: 'open',
+    });
+    const loginSpy = vi.spyOn(apiClient, 'adminLogin').mockResolvedValue({
+      access_token: 'jwt-token-1',
+      token_type: 'bearer',
+      expires_in_minutes: 60,
+    });
+    vi.spyOn(apiClient, 'adminListSchemes').mockResolvedValue([
+      {
+        id: 'sample-farmer-crop-loss-relief',
+        name: 'SAMPLE Farmer Crop Loss Relief Scheme',
+        category: 'agriculture',
+        last_verified: '2026-12-01',
+      },
+    ]);
+    vi.spyOn(apiClient, 'adminListPermissions').mockResolvedValue([]);
+    vi.spyOn(apiClient, 'adminListFeedback').mockResolvedValue([]);
+    const user = userEvent.setup();
+
+    renderWithRouter(['/feedback']);
+    await user.type(
+      screen.getByLabelText(/your message/i),
+      'Helpful farmer guidance.'
+    );
+    await user.click(screen.getByRole('button', { name: /submit feedback/i }));
+    expect(fbSpy).toHaveBeenCalled();
+    expect(await screen.findByRole('status')).toHaveTextContent('#7');
+
+    await user.click(screen.getByRole('link', { name: /admin/i }));
+    await user.type(screen.getByLabelText(/username/i), 'admin');
+    await user.type(screen.getByLabelText(/password/i), 'secret');
+    await user.click(screen.getByRole('button', { name: /sign in/i }));
+
+    expect(loginSpy).toHaveBeenCalledWith('admin', 'secret');
+    expect(
+      await screen.findByText(/SAMPLE Farmer Crop Loss Relief Scheme/i)
+    ).toBeInTheDocument();
+  });
 });

@@ -172,18 +172,88 @@
     "downloadButton": "Download Checklist (.txt)",
     "markReady": "Mark {{doc}} as ready"
   },
+  "actionPlan": {
+    "title": "Personalised Action Plan",
+    "subtitle": "Generate a combined plan of matching schemes, eligibility checks, documents, local permissions, and application steps.",
+    "selectSchemes": "Schemes included in your plan",
+    "generateButton": "Generate Action Plan",
+    "generatingButton": "Generating Plan...",
+    "downloadPdfButton": "Download Multilingual PDF",
+    "loading": "Loading schemes...",
+    "empty": "Select at least one scheme to generate an action plan.",
+    "error": "Unable to generate the action plan. Please try again.",
+    "sections": {
+      "schemes": "1. Matching Schemes & Eligibility",
+      "documents": "2. De-duplicated Document Checklist",
+      "permissions": "3. Local Rules, NOCs & Permissions",
+      "steps": "4. Ordered Steps to Apply"
+    },
+    "noPermissions": "No extra local permissions matched for the selected schemes.",
+    "authorityLabel": "Issuing authority:"
+  },
+  "feedback": {
+    "title": "Feedback & Escalation",
+    "subtitle": "Share feedback on scheme accuracy or escalate an issue for review.",
+    "privacyNote": "Privacy protection: Do not include Aadhaar, PAN, bank account, or phone numbers.",
+    "categoryLabel": "Topic",
+    "categories": {
+      "general": "General Feedback",
+      "scheme_data": "Scheme Data Correction",
+      "eligibility": "Eligibility Question",
+      "escalation": "Support Escalation"
+    },
+    "schemeLabel": "Related Scheme (optional)",
+    "schemeNone": "None / General",
+    "ratingLabel": "Rating (1–5, optional)",
+    "messageLabel": "Your Message",
+    "messagePlaceholder": "Describe your feedback or issue clearly...",
+    "submitButton": "Submit Feedback",
+    "submittingButton": "Submitting...",
+    "success": "Thank you! Your feedback has been logged (reference #{{id}}).",
+    "error": "Could not submit feedback. Please check your message and avoid any ID numbers."
+  },
+  "admin": {
+    "title": "Admin Console",
+    "loginSubtitle": "Sign in with your administrator credentials to manage schemes, permissions, and citizen feedback.",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "loginButton": "Sign In",
+    "loggingInButton": "Signing In...",
+    "logoutButton": "Sign Out",
+    "loginError": "Invalid credentials or login rate limit exceeded.",
+    "tabs": {
+      "schemes": "Schemes",
+      "permissions": "Permissions",
+      "feedback": "Feedback Queue"
+    },
+    "loading": "Loading admin data...",
+    "error": "Admin request failed. Please check JSON formatting or re-authenticate.",
+    "savedMsg": "Saved successfully.",
+    "deletedMsg": "Deleted successfully.",
+    "jsonPlaceholder": "Paste valid JSON record...",
+    "createSchemeButton": "Add Scheme (JSON)",
+    "deleteButton": "Delete",
+    "createPermissionButton": "Add Permission (JSON)",
+    "feedbackEmpty": "No feedback items submitted yet.",
+    "feedbackSaveButton": "Update Status",
+    "statusOptions": {
+      "open": "Open",
+      "in_review": "In Review",
+      "resolved": "Resolved"
+    }
+  },
   "pages": {
     "actionPlan": {
       "title": "Personalised Action Plan",
-      "description": "Combined schemes, documents, local rules, steps, and PDF export will be implemented in Phase 3."
+      "description": "Personalised Action Plan"
     },
     "feedback": {
       "title": "Feedback & Escalation",
-      "description": "Citizen feedback and support escalation will be implemented in Phase 3."
+      "description": "Feedback & Escalation"
     },
     "admin": {
       "title": "Admin Console",
-      "description": "Protected scheme, permission, and feedback management will be implemented in Phase 3."
+      "description": "Admin Console"
     }
   }
 }

@@ -33,6 +33,8 @@ def test_minimal_graph_with_sqlite_checkpointer(tmp_path: Path, monkeypatch) -> 
     assert top["id"] == "sample-farmer-crop-loss-relief"
     assert top["eligibility_status"] == "Likely eligible"
     assert len(result["document_checklist"]) >= 1
+    assert len(result["applicable_permissions"]) >= 1
+    assert len(result["process_steps"]) >= 1
     assert "SAMPLE Farmer Crop Loss Relief Scheme" in result["reply"]
 
 

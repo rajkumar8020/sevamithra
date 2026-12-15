@@ -12,20 +12,24 @@ from app.agents.nodes.eligibility import run_eligibility_node
 from app.agents.nodes.explanation import run_explanation_node
 from app.agents.nodes.intent import run_intent_node
 from app.agents.nodes.location import run_location_node
+from app.agents.nodes.process import run_process_node
 from app.agents.nodes.profile import run_profile_node
+from app.agents.nodes.rules import run_rules_node
 from app.agents.state import AgentState
 from app.core.config import get_settings
 
 
 def build_chat_graph(checkpointer: SqliteSaver | None = None):
-    """Compile the Phase 2 workflow with deterministic eligibility and documents."""
+    """Compile the full Phase 3 workflow with [rules, document, process] fan-out."""
     builder = StateGraph(AgentState)
     builder.add_node("intent", run_intent_node)
     builder.add_node("profile", run_profile_node)
     builder.add_node("location", run_location_node)
     builder.add_node("discovery", run_discovery_node)
     builder.add_node("eligibility", run_eligibility_node)
+    builder.add_node("rules", run_rules_node)
     builder.add_node("document", run_document_node)
+    builder.add_node("process", run_process_node)
     builder.add_node("explanation", run_explanation_node)
 
     builder.add_edge(START, "intent")
@@ -33,8 +37,14 @@ def build_chat_graph(checkpointer: SqliteSaver | None = None):
     builder.add_edge("profile", "location")
     builder.add_edge("location", "discovery")
     builder.add_edge("discovery", "eligibility")
+
+    # Parallel fan-out from eligibility to rules, document, and process
+    builder.add_edge("eligibility", "rules")
     builder.add_edge("eligibility", "document")
-    builder.add_edge("document", "explanation")
+    builder.add_edge("eligibility", "process")
+
+    # Fan-in join before explanation
+    builder.add_edge(["rules", "document", "process"], "explanation")
     builder.add_edge("explanation", END)
 
     return builder.compile(checkpointer=checkpointer)
