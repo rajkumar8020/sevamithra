@@ -15,7 +15,7 @@ body {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--ink);
-  background-color: var(--bg);
+  background-color: var(--surface);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -43,6 +43,15 @@ h4 {
   color: var(--ink);
   line-height: var(--lh-heading);
   margin-top: 0;
+}
+
+h1 {
+  letter-spacing: -0.01em;
+}
+
+html[lang='te'] h1,
+html[lang='hi'] h1 {
+  letter-spacing: 0;
 }
 
 p,
@@ -95,10 +104,19 @@ textarea {
   box-shadow: var(--focus-shadow);
 }
 
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
 @keyframes cardRise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;

@@ -2,7 +2,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg);
+  background-color: var(--surface);
+  overflow-x: clip;
 }
 
 .main {
@@ -10,5 +11,5 @@
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: var(--sp-4) var(--sp-3) var(--sp-6);
+  padding: var(--sp-3) var(--sp-3) var(--sp-6);
 }

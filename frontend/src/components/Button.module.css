@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--sp-1);
-  min-height: 48px;
+  min-height: 52px;
   min-width: 120px;
   padding: 0 var(--sp-3);
   border-radius: var(--radius-control);
@@ -14,6 +14,7 @@
   cursor: pointer;
   border: 2px solid transparent;
   transition:
+    background var(--transition-fast),
     background-color var(--transition-fast),
     border-color var(--transition-fast),
     transform var(--transition-fast),
@@ -26,15 +27,23 @@
 }
 
 .primary {
-  background-color: var(--teal);
+  background: var(--gradient-teal);
   color: var(--surface);
   border-color: var(--teal);
+  box-shadow: var(--shadow-sm);
 }
 
 .primary:hover:not(:disabled) {
-  background-color: var(--teal-dark);
+  background: var(--gradient-teal-hover);
   border-color: var(--teal-dark);
   color: var(--surface);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
 }
 
 .secondary {
@@ -46,12 +55,14 @@
 .secondary:hover:not(:disabled) {
   background-color: var(--teal-tint);
   color: var(--teal-dark);
+  transform: translateY(-1px);
 }
 
 .tertiary {
   background-color: transparent;
   color: var(--teal);
   min-width: auto;
+  min-height: 44px;
   padding: 0 var(--sp-1);
   text-decoration: underline;
   text-underline-offset: 4px;

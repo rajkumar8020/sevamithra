@@ -49,9 +49,34 @@ const HOW_STEPS = [
 ];
 
 const TRUST_ITEMS = [
-  { icon: 'book', titleKey: 'home.trust.sourceTitle', bodyKey: 'home.trust.sourceBody' },
-  { icon: 'shield', titleKey: 'home.trust.privateTitle', bodyKey: 'home.trust.privateBody' },
-  { icon: 'info', titleKey: 'home.trust.advisoryTitle', bodyKey: 'home.trust.advisoryBody' },
+  {
+    icon: 'book',
+    titleKey: 'home.trust.sourceTitle',
+    bodyKey: 'home.trust.sourceBody',
+    titleFallback: 'Source-backed',
+    bodyFallback: 'Every scheme cites an official source URL and verification date.',
+  },
+  {
+    icon: 'shield',
+    titleKey: 'home.trust.privateTitle',
+    bodyKey: 'home.trust.privateBody',
+    titleFallback: 'Private by design',
+    bodyFallback: 'No Aadhaar, PAN, or bank numbers are ever collected or stored.',
+  },
+  {
+    icon: 'info',
+    titleKey: 'home.trust.advisoryTitle',
+    bodyKey: 'home.trust.advisoryBody',
+    titleFallback: 'Advisory only',
+    bodyFallback: 'Clear guidance and checklists—never automated submissions.',
+  },
+  {
+    icon: 'globe',
+    titleKey: 'home.trust.languagesTitle',
+    bodyKey: 'home.trust.languagesBody',
+    titleFallback: 'Three languages',
+    bodyFallback: 'Full citizen experience and PDFs in English, Telugu, and Hindi.',
+  },
 ];
 
 export default function HomePage() {
@@ -103,6 +128,9 @@ export default function HomePage() {
     .map((item) => item.id)
     .join(',');
 
+  const hasSampleScheme = (chatResult?.schemes || []).some((s) => s.is_sample);
+  const topScheme = (chatResult?.schemes || [])[0];
+
   return (
     <div className={styles.container}>
       <Hero
@@ -114,34 +142,62 @@ export default function HomePage() {
       />
 
       {errorMsg && (
-        <Notice variant="warm" icon="alert" role="alert">
-          <p style={{ margin: 0 }}>{errorMsg}</p>
-          {lastAttemptedQuery && (
-            <div className={styles.errorActions}>
-              <Button
-                variant="secondary"
-                onClick={() => runQuery(lastAttemptedQuery)}
-              >
-                {t('app.retryButton')}
-              </Button>
-            </div>
-          )}
-        </Notice>
+        <div className={styles.resultsBand}>
+          <Notice variant="warm" icon="alert" role="alert">
+            <p style={{ margin: 0 }}>{errorMsg}</p>
+            {lastAttemptedQuery && (
+              <div className={styles.errorActions}>
+                <Button
+                  variant="secondary"
+                  onClick={() => runQuery(lastAttemptedQuery)}
+                >
+                  {t('app.retryButton')}
+                </Button>
+              </div>
+            )}
+          </Notice>
+        </div>
       )}
 
       {loading && (
-        <section className={styles.resultsSection} aria-busy="true">
+        <section className={styles.resultsBand} aria-busy="true">
           <div className={styles.skeletonCard} />
           <div className={styles.skeletonCard} />
         </section>
       )}
 
       {!loading && chatResult && (
-        <section className={styles.resultsSection} aria-live="polite">
-          <div className={styles.replyCard}>
-            <h2 className={styles.replyTitle}>{t('home.advisoryReplyTitle')}</h2>
-            <p className={styles.replyText}>{chatResult.reply}</p>
-          </div>
+        <section className={styles.resultsBand} aria-live="polite">
+          <article className={styles.advisoryPanel}>
+            <div className={styles.advisoryHeader}>
+              <h2 className={styles.advisoryTitle}>
+                <Icon name="sparkle" size={20} />
+                <span>{t('home.advisoryReplyTitle')}</span>
+              </h2>
+              {hasSampleScheme && (
+                <span className={styles.sampleChip}>
+                  {t('home.advisoryChip', 'Advisory')}
+                </span>
+              )}
+            </div>
+
+            <div className={styles.advisoryBody}>
+              <p style={{ margin: 0 }}>{chatResult.reply}</p>
+            </div>
+
+            {topScheme && (
+              <div className={styles.advisoryFooter}>
+                <span className={styles.metaChip}>
+                  <strong>{t('home.resultsTitle')}</strong>
+                  <span>{chatResult.schemes.length}</span>
+                </span>
+                <span className={styles.metaChip}>
+                  <strong>{t('results.categoryLabel')}</strong>
+                  <span>{topScheme.category}</span>
+                </span>
+              </div>
+            )}
+          </article>
 
           <div className={styles.resultsHeader}>
             <h2 className={styles.sectionTitle}>{t('home.resultsTitle')}</h2>
@@ -201,54 +257,73 @@ export default function HomePage() {
       )}
 
       <section
-        className={styles.section}
+        className={styles.bandWhite}
         aria-labelledby="categories-heading"
       >
-        <h2 id="categories-heading" className={styles.sectionTitle}>
-          {t('home.categoriesTitle')}
-        </h2>
-        <div className={styles.categoryGrid}>
-          {CATEGORY_TILES.map((tile) => (
-            <CategoryTile
-              key={tile.key}
-              icon={tile.icon}
-              title={t(tile.labelKey)}
-              description={t(tile.descKey)}
-              onClick={() => handleSelectPreset(t(tile.promptKey))}
-            />
-          ))}
+        <div className={styles.bandInner}>
+          <div className={styles.sectionHeader}>
+            <p className="eyebrow">{t('home.categoriesTitle')}</p>
+            <h2 id="categories-heading" className={styles.sectionTitle}>
+              {t('home.categoriesTitle')}
+            </h2>
+          </div>
+          <div className={styles.categoryGrid}>
+            {CATEGORY_TILES.map((tile) => (
+              <CategoryTile
+                key={tile.key}
+                icon={tile.icon}
+                title={t(tile.labelKey)}
+                description={t(tile.descKey)}
+                onClick={() => handleSelectPreset(t(tile.promptKey))}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="how-heading">
-        <h2 id="how-heading" className={styles.sectionTitle}>
-          {t('home.howItWorksTitle')}
-        </h2>
-        <div className={styles.stepsGrid}>
-          {HOW_STEPS.map((step) => (
-            <article key={step.num} className={styles.stepCard}>
-              <span className={styles.stepNumber}>{step.num}</span>
-              <h3 className={styles.cardTitle}>{t(step.titleKey)}</h3>
-              <p className={styles.cardBody}>{t(step.bodyKey)}</p>
-            </article>
-          ))}
+      <section className={styles.bandMist} aria-labelledby="how-heading">
+        <div className={styles.bandInner}>
+          <div className={styles.sectionHeader}>
+            <p className="eyebrow">{t('home.howItWorksTitle')}</p>
+            <h2 id="how-heading" className={styles.sectionTitle}>
+              {t('home.howItWorksTitle')}
+            </h2>
+          </div>
+          <div className={styles.stepsRow}>
+            {HOW_STEPS.map((step) => (
+              <article key={step.num} className={styles.stepCard}>
+                <span className={styles.stepNumber}>{step.num}</span>
+                <h3 className={styles.cardTitle}>{t(step.titleKey)}</h3>
+                <p className={styles.cardBody}>{t(step.bodyKey)}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="trust-heading">
-        <h2 id="trust-heading" className={styles.sectionTitle}>
-          {t('home.trustTitle')}
-        </h2>
-        <div className={styles.trustGrid}>
-          {TRUST_ITEMS.map((item) => (
-            <article key={item.titleKey} className={styles.trustCard}>
-              <span className={styles.trustIcon}>
-                <Icon name={item.icon} size={24} />
-              </span>
-              <h3 className={styles.cardTitle}>{t(item.titleKey)}</h3>
-              <p className={styles.cardBody}>{t(item.bodyKey)}</p>
-            </article>
-          ))}
+      <section className={styles.bandInk} aria-labelledby="trust-heading">
+        <div className={styles.bandInner}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.eyebrowLight}>{t('home.trustTitle')}</p>
+            <h2 id="trust-heading" className={styles.sectionTitleLight}>
+              {t('home.trustTitle')}
+            </h2>
+          </div>
+          <div className={styles.trustGrid}>
+            {TRUST_ITEMS.map((item) => (
+              <article key={item.titleKey} className={styles.trustCard}>
+                <span className={styles.trustIcon}>
+                  <Icon name={item.icon} size={24} />
+                </span>
+                <h3 className={styles.trustTitle}>
+                  {t(item.titleKey, item.titleFallback)}
+                </h3>
+                <p className={styles.trustBody}>
+                  {t(item.bodyKey, item.bodyFallback)}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </div>

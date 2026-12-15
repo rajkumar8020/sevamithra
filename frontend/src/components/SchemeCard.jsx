@@ -57,8 +57,8 @@ export default function SchemeCard({ scheme }) {
 
       <div className={styles.footerRow}>
         <div className={styles.sourceMeta}>
-          <span>
-            <strong>{t('scheme.sourceLabel')}</strong>{' '}
+          <span className={styles.metaChip}>
+            <strong>{t('scheme.sourceLabel')}</strong>
             <a
               href={scheme.source_url}
               target="_blank"
@@ -69,8 +69,9 @@ export default function SchemeCard({ scheme }) {
               <Icon name="external" size={16} />
             </a>
           </span>
-          <span>
-            <strong>{t('scheme.verifiedLabel')}</strong> {scheme.last_verified}
+          <span className={styles.metaChip}>
+            <strong>{t('scheme.verifiedLabel')}</strong>
+            <span>{scheme.last_verified}</span>
           </span>
         </div>
 

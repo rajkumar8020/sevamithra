@@ -8,6 +8,24 @@ const QUICK_CHIP_KEYS = [
   'home.quickChips.senior',
 ];
 
+const HIGHLIGHT_PHRASES = ['plain language', 'సాధారణ భాషలో', 'सरल भाषा में'];
+
+function renderHeadline(text) {
+  for (const phrase of HIGHLIGHT_PHRASES) {
+    const idx = text.indexOf(phrase);
+    if (idx !== -1) {
+      return (
+        <>
+          {text.slice(0, idx)}
+          <span className={styles.highlight}>{phrase}</span>
+          {text.slice(idx + phrase.length)}
+        </>
+      );
+    }
+  }
+  return text;
+}
+
 export default function Hero({
   query,
   onQueryChange,
@@ -18,23 +36,27 @@ export default function Hero({
   const { t } = useTranslation();
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-heading">
+    <section className={styles.heroBand} aria-labelledby="hero-heading">
+      <div className={styles.dotTexture} aria-hidden="true" />
       <svg
-        className={styles.organicShape}
-        viewBox="0 0 320 320"
+        className={styles.organicBlob}
+        viewBox="0 0 420 420"
         aria-hidden="true"
       >
         <path
-          d="M240 24c48 26 70 84 62 140-8 56-48 110-106 124-58 14-134-10-156-62C18 174 52 94 106 50 158 8 192-2 240 24Z"
+          d="M312 36c66 36 96 112 84 188-12 74-64 146-140 164-78 18-178-14-206-84-28-70 16-174 88-230 68-54 110-72 174-38Z"
           fill="#FFCB9A"
         />
-        <circle cx="96" cy="236" r="56" fill="#D9B08C" opacity="0.55" />
+        <circle cx="122" cy="316" r="72" fill="#D9B08C" opacity="0.52" />
       </svg>
 
-      <div className={styles.grid}>
+      <div className={styles.inner}>
         <div className={styles.content}>
+          <p className="eyebrow">
+            {t('app.name')} · {t('app.advisoryLink', 'Advisory Guide')}
+          </p>
           <h1 id="hero-heading" className={styles.title}>
-            {t('home.heroTitle')}
+            {renderHeadline(t('home.heroTitle'))}
           </h1>
           <p className={styles.subtitle}>{t('home.heroSubtitle')}</p>
 
@@ -42,7 +64,7 @@ export default function Hero({
             <label htmlFor="need-query" className={styles.label}>
               {t('home.searchLabel')}
             </label>
-            <div className={styles.inputRow}>
+            <div className={styles.searchBar}>
               <input
                 id="need-query"
                 type="text"
@@ -57,7 +79,7 @@ export default function Hero({
                 className={styles.submitBtn}
                 disabled={loading}
               >
-                <Icon name="search" size={22} />
+                <Icon name="search" size={20} />
                 <span>
                   {loading ? t('home.searchingButton') : t('home.searchButton')}
                 </span>
@@ -79,75 +101,192 @@ export default function Hero({
                   className={styles.chipBtn}
                   onClick={() => onSelectExample(label)}
                 >
-                  {label}
+                  <Icon name="sparkle" size={16} />
+                  <span>{label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className={styles.illustrationWrap} aria-hidden="true">
+        <div className={styles.previewWrap} aria-hidden="true">
           <svg
-            className={styles.illustration}
-            viewBox="0 0 320 260"
+            className={styles.previewSvg}
+            viewBox="0 0 420 340"
             fill="none"
           >
+            {/* Soft warm organic backdrop */}
+            <circle cx="290" cy="110" r="96" fill="#FFCB9A" opacity="0.65" />
+            <circle cx="120" cy="240" r="82" fill="#D9B08C" opacity="0.4" />
+
+            {/* Back layered card */}
             <rect
-              x="24"
-              y="30"
-              width="272"
-              height="194"
+              x="54"
+              y="46"
+              width="328"
+              height="252"
               rx="20"
-              fill="#FFFFFF"
-              stroke="#2C3531"
-              strokeWidth="3"
-            />
-            <rect x="44" y="52" width="128" height="16" rx="8" fill="#116466" />
-            <rect x="44" y="80" width="196" height="12" rx="6" fill="#D1E8E2" />
-            <rect x="44" y="102" width="160" height="12" rx="6" fill="#D1E8E2" />
-            <rect
-              x="44"
-              y="134"
-              width="112"
-              height="62"
-              rx="12"
-              fill="#FFCB9A"
+              fill="#EEF6F4"
               stroke="#D9B08C"
               strokeWidth="2"
             />
-            <circle cx="72" cy="165" r="14" fill="#116466" />
+
+            {/* Main Action Plan Preview Card */}
+            <rect
+              x="34"
+              y="28"
+              width="336"
+              height="262"
+              rx="20"
+              fill="#FFFFFF"
+              stroke="#D9B08C"
+              strokeWidth="2"
+            />
+
+            {/* Dark Ink Header Band */}
             <path
-              d="M66 165l4 4 8-8"
-              stroke="#FFFFFF"
-              strokeWidth="2.5"
+              d="M34 48c0-11 9-20 20-20h296c11 0 20 9 20 20v34H34V48Z"
+              fill="#2C3531"
+            />
+            <text
+              x="56"
+              y="60"
+              fill="#FFFFFF"
+              fontFamily="Poppins, sans-serif"
+              fontSize="14"
+              fontWeight="700"
+            >
+              SAMPLE Citizen Action Plan
+            </text>
+            <rect x="274" y="45" width="76" height="22" rx="11" fill="#D9B08C" />
+            <text
+              x="293"
+              y="60"
+              fill="#2C3531"
+              fontFamily="Inter, sans-serif"
+              fontSize="11"
+              fontWeight="700"
+            >
+              Preview
+            </text>
+
+            {/* Eligibility Chip */}
+            <rect
+              x="56"
+              y="100"
+              width="148"
+              height="30"
+              rx="15"
+              fill="#E2F2EF"
+              stroke="#116466"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M70 115l4 4 8-8"
+              stroke="#116466"
+              strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <rect x="96" y="155" width="46" height="8" rx="4" fill="#2C3531" />
-            <rect x="96" y="170" width="34" height="8" rx="4" fill="#2C3531" opacity="0.6" />
-            <rect
-              x="170"
-              y="134"
-              width="106"
-              height="62"
-              rx="12"
-              fill="#EEF6F4"
-              stroke="#116466"
-              strokeWidth="2"
+            <text
+              x="90"
+              y="119"
+              fill="#2C3531"
+              fontFamily="Inter, sans-serif"
+              fontSize="12"
+              fontWeight="700"
+            >
+              Likely eligible
+            </text>
+
+            {/* Progress Ring */}
+            <circle
+              cx="316"
+              cy="142"
+              r="28"
+              stroke="#D1E8E2"
+              strokeWidth="7"
+              fill="#FFFFFF"
             />
-            <rect x="186" y="152" width="74" height="10" rx="5" fill="#116466" />
-            <rect x="186" y="170" width="52" height="8" rx="4" fill="#D9B08C" />
-            <circle cx="258" cy="66" r="22" fill="#FFCB9A" />
-            <path
-              d="M258 54c4 4.5 5 8.5 0 14-5-5.5-4-9.5 0-14Z"
+            <circle
+              cx="316"
+              cy="142"
+              r="28"
+              stroke="#116466"
+              strokeWidth="7"
+              strokeDasharray="136 176"
+              strokeLinecap="round"
+              transform="rotate(-90 316 142)"
+            />
+            <text
+              x="303"
+              y="147"
+              fill="#2C3531"
+              fontFamily="Poppins, sans-serif"
+              fontSize="13"
+              fontWeight="700"
+            >
+              3/3
+            </text>
+
+            {/* Three-line Document Checklist */}
+            <rect
+              x="56"
+              y="148"
+              width="20"
+              height="20"
+              rx="6"
               fill="#116466"
             />
             <path
-              d="M248 74c3 3 6.5 4.2 10 4.2s7-1.2 10-4.2"
-              stroke="#2C3531"
-              strokeWidth="2.2"
+              d="M61 158l3.5 3.5 6.5-6.5"
+              stroke="#FFFFFF"
+              strokeWidth="2"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
+            <rect x="86" y="152" width="166" height="11" rx="5.5" fill="#2C3531" opacity="0.8" />
+
+            <rect
+              x="56"
+              y="182"
+              width="20"
+              height="20"
+              rx="6"
+              fill="#116466"
+            />
+            <path
+              d="M61 192l3.5 3.5 6.5-6.5"
+              stroke="#FFFFFF"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <rect x="86" y="186" width="142" height="11" rx="5.5" fill="#2C3531" opacity="0.65" />
+
+            <rect
+              x="56"
+              y="216"
+              width="20"
+              height="20"
+              rx="6"
+              fill="#FFCB9A"
+              stroke="#D9B08C"
+              strokeWidth="1.5"
+            />
+            <rect x="86" y="220" width="178" height="11" rx="5.5" fill="#2C3531" opacity="0.5" />
+
+            {/* Source Footer Strip */}
+            <rect
+              x="56"
+              y="252"
+              width="292"
+              height="24"
+              rx="12"
+              fill="#EEF6F4"
+            />
+            <rect x="68" y="260" width="132" height="8" rx="4" fill="#116466" opacity="0.7" />
+            <rect x="260" y="260" width="74" height="8" rx="4" fill="#D9B08C" />
           </svg>
         </div>
       </div>

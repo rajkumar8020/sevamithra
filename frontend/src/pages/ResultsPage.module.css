@@ -5,11 +5,11 @@
 }
 
 .headerCard {
-  background-color: var(--surface);
-  border: 1.5px solid var(--border-subtle);
+  background-color: var(--mist);
+  border: 1px solid var(--border-warm-soft);
   border-radius: var(--radius-card);
   padding: var(--sp-3);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

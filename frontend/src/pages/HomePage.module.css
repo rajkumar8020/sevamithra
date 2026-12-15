@@ -1,13 +1,45 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-6);
 }
 
-.section {
+.bandWhite {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background-color: var(--surface);
+  padding: var(--sp-12) var(--sp-3);
+}
+
+.bandMist {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background-color: var(--bg);
+  border-top: 1px solid var(--border-mist);
+  border-bottom: 1px solid var(--border-mist);
+  padding: var(--sp-12) var(--sp-3);
+}
+
+.bandInk {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: calc(-1 * var(--sp-6));
+  background-color: var(--ink);
+  color: var(--mist);
+  padding: var(--sp-12) var(--sp-3);
+}
+
+.bandInner {
+  max-width: var(--container-max);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--sp-4);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .sectionTitle {
@@ -17,23 +49,40 @@
   color: var(--ink);
 }
 
+.eyebrowLight {
+  margin: 0 0 6px;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--peach);
+}
+
+.sectionTitleLight {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--surface);
+}
+
 .categoryGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
 }
 
-.stepsGrid,
-.trustGrid {
+.stepsRow {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
 }
 
-.stepCard,
-.trustCard {
+.stepCard {
+  position: relative;
+  z-index: 1;
   background-color: var(--surface);
-  border: 1.5px solid var(--border-subtle);
+  border: 1px solid var(--border-mist);
   border-radius: var(--radius-card);
   padding: var(--sp-3);
   box-shadow: var(--shadow-sm);
@@ -43,10 +92,10 @@
 }
 
 .stepNumber {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background-color: var(--teal);
+  background: var(--gradient-teal);
   color: var(--surface);
   display: inline-flex;
   align-items: center;
@@ -54,17 +103,47 @@
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: var(--fs-body);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+.trustGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+
+.trustCard {
+  background-color: rgba(209, 232, 226, 0.08);
+  border: 1px solid rgba(209, 232, 226, 0.22);
+  border-radius: var(--radius-card);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
 }
 
 .trustIcon {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: var(--radius-control);
-  background-color: var(--mist);
-  color: var(--teal);
+  background-color: var(--peach);
+  color: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.trustTitle {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--surface);
+}
+
+.trustBody {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--mist);
 }
 
 .cardTitle {
@@ -80,30 +159,79 @@
   color: var(--ink-muted);
 }
 
-.resultsSection {
+/* Advisory Answer & Results */
+.resultsBand {
+  padding: var(--sp-6) 0 var(--sp-2);
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-  animation: cardRise 220ms ease-out;
+  animation: cardRise 240ms ease-out;
 }
 
-.replyCard {
+.advisoryPanel {
   background-color: var(--surface);
-  border: 2px solid var(--teal);
+  border: 1px solid var(--border-warm-soft);
   border-radius: var(--radius-card);
-  padding: var(--sp-3);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
 }
 
-.replyTitle {
-  margin: 0 0 var(--sp-1);
-  font-size: var(--fs-h3);
-  color: var(--ink);
+.advisoryHeader {
+  background-color: var(--ink);
+  color: var(--surface);
+  padding: 14px var(--sp-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
 }
 
-.replyText {
+.advisoryTitle {
   margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sampleChip {
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--sand);
   color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.advisoryBody {
+  padding: var(--sp-3);
+  border-left: 5px solid var(--teal);
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.advisoryFooter {
+  padding: 12px var(--sp-3);
+  background-color: var(--bg);
+  border-top: 1px solid var(--border-mist);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+.metaChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--mist);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 500;
 }
 
 .resultsHeader {
@@ -127,19 +255,20 @@
 }
 
 .skeletonCard {
-  height: 150px;
+  height: 164px;
   border-radius: var(--radius-card);
   background: linear-gradient(90deg, var(--mist) 25%, #e5f3ef 50%, var(--mist) 75%);
   background-size: 200% 100%;
   animation: mistShimmer 1.4s infinite linear;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-mist);
 }
 
 .emptyCard {
   background-color: var(--surface);
-  border: 1.5px solid var(--sand);
+  border: 1px solid var(--sand);
   border-radius: var(--radius-card);
   padding: var(--sp-4);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -156,14 +285,29 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .stepsGrid,
-  .trustGrid {
+  .stepsRow {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stepsRow::before {
+    content: '';
+    position: absolute;
+    left: 44px;
+    right: 44px;
+    top: 46px;
+    height: 2px;
+    background-color: var(--sand);
+    z-index: 0;
+  }
+
+  .trustGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .categoryGrid {
+  .categoryGrid,
+  .trustGrid {
     grid-template-columns: repeat(4, 1fr);
   }
 }

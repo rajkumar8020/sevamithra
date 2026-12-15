@@ -6,7 +6,7 @@
   gap: var(--sp-1);
   padding: var(--sp-3);
   background-color: var(--surface);
-  border: 1.5px solid var(--border-subtle);
+  border: 1px solid var(--border-warm-soft);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
@@ -23,6 +23,14 @@
   box-shadow: var(--shadow-md);
 }
 
+.topRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-1);
+}
+
 .iconCircle {
   width: 52px;
   height: 52px;
@@ -32,7 +40,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: var(--sp-1);
+}
+
+.arrow {
+  color: var(--teal);
+  transition: transform var(--transition-fast);
+}
+
+.tile:hover .arrow {
+  transform: translateX(4px);
 }
 
 .title {

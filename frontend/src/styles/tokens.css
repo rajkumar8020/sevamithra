@@ -1,5 +1,5 @@
 :root {
-  /* Brand Palette */
+  /* Five-Colour Brand Palette & Derived Tints */
   --ink: #2c3531;
   --ink-muted: rgba(44, 53, 49, 0.78);
   --ink-soft: rgba(44, 53, 49, 0.62);
@@ -14,9 +14,17 @@
   --bg: #eef6f4;
   --surface: #ffffff;
 
-  /* Semantic Borders & Status Surfaces */
-  --border-subtle: rgba(44, 53, 49, 0.14);
+  /* Gradients (Subtle top-light teal for primary buttons) */
+  --gradient-teal: linear-gradient(180deg, #157678 0%, #0c4b4d 100%);
+  --gradient-teal-hover: linear-gradient(180deg, #116466 0%, #093a3c 100%);
+
+  /* Borders (Sand or Mist tints, never grey) */
+  --border-subtle: rgba(17, 100, 102, 0.16);
+  --border-mist: #d1e8e2;
   --border-warm: #d9b08c;
+  --border-warm-soft: rgba(217, 176, 140, 0.55);
+
+  /* Eligibility Status Surfaces */
   --status-eligible-bg: #e2f2ef;
   --status-eligible-border: #116466;
   --status-info-bg: #fff1e2;
@@ -30,17 +38,18 @@
   --font-body: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari',
     system-ui, -apple-system, sans-serif;
 
-  --fs-hero: clamp(2.25rem, 5vw, 3.75rem);
+  --fs-hero: clamp(2.25rem, 4vw, 3.25rem);
   --fs-h1: 2.25rem;
   --fs-h2: 1.75rem;
   --fs-h3: 1.375rem;
-  --fs-lead: 1.25rem;
-  --fs-body: 1.125rem;
+  --fs-lead: 1.2rem;
+  --fs-body: 1.0625rem;
   --fs-label: 1.0625rem;
   --fs-sm: 1rem;
+  --fs-eyebrow: 0.875rem;
 
-  --lh-tight: 1.2;
-  --lh-heading: 1.3;
+  --lh-tight: 1.15;
+  --lh-heading: 1.25;
   --lh-body: 1.6;
   --lh-indic: 1.75;
 
@@ -55,19 +64,20 @@
 
   /* Radii & Layout */
   --container-max: 1200px;
-  --radius-card: 16px;
-  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-control: 14px;
   --radius-pill: 999px;
 
-  /* Layered Shadows (Ink only, never pure black) */
-  --shadow-sm: 0 2px 6px rgba(44, 53, 49, 0.06),
-    0 1px 2px rgba(44, 53, 49, 0.04);
-  --shadow-md: 0 8px 20px rgba(44, 53, 49, 0.08),
-    0 2px 6px rgba(44, 53, 49, 0.05);
-  --shadow-lg: 0 16px 36px rgba(44, 53, 49, 0.12),
-    0 4px 12px rgba(44, 53, 49, 0.06);
+  /* Layered Soft Ink Shadows (6–12% alpha) */
+  --shadow-sm: 0 1px 2px rgba(44, 53, 49, 0.06),
+    0 4px 12px rgba(44, 53, 49, 0.05);
+  --shadow-md: 0 2px 6px rgba(44, 53, 49, 0.06),
+    0 12px 32px rgba(44, 53, 49, 0.08);
+  --shadow-lg: 0 4px 10px rgba(44, 53, 49, 0.08),
+    0 18px 42px rgba(44, 53, 49, 0.12);
 
-  /* Focus Ring */
+  /* Focus Rings */
   --focus-shadow: 0 0 0 3px var(--peach);
+  --search-halo: 0 0 0 4px rgba(17, 100, 102, 0.22);
   --transition-fast: 180ms ease-out;
 }
