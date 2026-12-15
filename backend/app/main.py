@@ -1,0 +1,53 @@
+import logging
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.health import router as health_router
+from app.core.config import get_settings
+from app.core.logging import configure_logging
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    """Handle application startup and shutdown lifecycle."""
+    configure_logging()
+    settings = get_settings()
+    logger.info(
+        "Starting %s v%s (env=%s, llm_provider=%s)",
+        settings.app_name,
+        settings.app_version,
+        settings.app_env,
+        settings.llm_provider,
+    )
+    yield
+    logger.info("Shutting down %s", settings.app_name)
+
+
+def create_app() -> FastAPI:
+    """Create and configure the FastAPI application instance."""
+    settings = get_settings()
+    app = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        description="Advisory citizen service navigator for Telangana and central schemes.",
+        lifespan=lifespan,
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization"],
+    )
+
+    app.include_router(health_router)
+    return app
+
+
+app = create_app()

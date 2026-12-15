@@ -1,0 +1,75 @@
+{
+  "app": {
+    "name": "SevaMitra AI",
+    "tagline": "Multi-Agent Intelligent Citizen Service Navigator",
+    "advisoryNotice": "Advisory only: SevaMitra AI helps you discover schemes and prepare documents, and never submits applications.",
+    "skipToContent": "Skip to main content",
+    "sampleBadge": "Sample data",
+    "footerNote": "Telangana & Central Government Welfare Navigator — Advisory Only"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "te": "తెలుగు",
+    "hi": "हिन्दी"
+  },
+  "nav": {
+    "home": "Home",
+    "onboarding": "Profile",
+    "results": "Results",
+    "checklist": "Checklist",
+    "actionPlan": "Action Plan",
+    "feedback": "Feedback",
+    "admin": "Admin"
+  },
+  "health": {
+    "title": "System Status",
+    "loading": "Checking backend connection...",
+    "connected": "Connected to backend API ({{provider}} mode, v{{version}})",
+    "error": "Unable to reach backend API. Please verify the server is running."
+  },
+  "home": {
+    "heroTitle": "Find government schemes in plain language",
+    "heroSubtitle": "Describe your situation in English, Telugu, or Hindi to receive a personalised, source-backed action plan.",
+    "searchLabel": "Describe your need",
+    "searchPlaceholder": "Example: I am a farmer and my crop failed",
+    "searchHint": "Natural-language search and multi-agent chat will be enabled in Phase 1.",
+    "categoriesTitle": "Target Citizen Categories",
+    "categories": {
+      "farmers": "Farmers",
+      "students": "Students",
+      "women": "Women",
+      "seniorCitizens": "Senior Citizens"
+    }
+  },
+  "pages": {
+    "onboarding": {
+      "title": "Citizen Profile & Location",
+      "description": "Guided profile and Telangana district/mandal onboarding will be implemented in Phase 2."
+    },
+    "results": {
+      "title": "Matching Schemes",
+      "description": "Ranked scheme discovery with relevance scores and source links will be implemented in Phase 1–2."
+    },
+    "schemeDetail": {
+      "title": "Scheme Details & Eligibility",
+      "description": "Full scheme overview and deterministic eligibility checklist will be implemented in Phase 2."
+    },
+    "checklist": {
+      "title": "Document Checklist",
+      "description": "Personalised, de-duplicated document checklist will be implemented in Phase 2."
+    },
+    "actionPlan": {
+      "title": "Personalised Action Plan",
+      "description": "Combined schemes, documents, local rules, steps, and PDF export will be implemented in Phase 3."
+    },
+    "feedback": {
+      "title": "Feedback & Escalation",
+      "description": "Citizen feedback and support escalation will be implemented in Phase 3."
+    },
+    "admin": {
+      "title": "Admin Console",
+      "description": "Protected scheme, permission, and feedback management will be implemented in Phase 3."
+    }
+  }
+}
