@@ -185,4 +185,170 @@ describe('SevaMitra AI shell and Phase 1 chat', () => {
       screen.getByRole('heading', { name: /personalised action plan/i })
     ).toBeInTheDocument();
   });
+
+  it('requires consent on Onboarding and saves/deletes non-sensitive profile', async () => {
+    vi.spyOn(apiClient, 'fetchProfile').mockRejectedValue(new Error('not found'));
+    const saveSpy = vi.spyOn(apiClient, 'saveProfile').mockResolvedValue({
+      session_id: 'citizen-1',
+      occupation: 'farmer',
+      age: 35,
+      state: 'Telangana',
+      consent_given: true,
+    });
+    const deleteSpy = vi.spyOn(apiClient, 'deleteProfile').mockResolvedValue({
+      session_id: 'citizen-1',
+      deleted: true,
+    });
+    const user = userEvent.setup();
+
+    renderWithRouter(['/onboarding']);
+
+    const saveBtn = await screen.findByRole('button', { name: /save profile/i });
+    await user.click(saveBtn);
+    expect(
+      await screen.findByRole('alert')
+    ).toHaveTextContent(/tick the consent box/i);
+
+    await user.type(screen.getByLabelText(/occupation/i), 'farmer');
+    await user.type(screen.getByLabelText(/age \(years\)/i), '35');
+    await user.click(screen.getByLabelText(/i consent to saving/i));
+    await user.click(saveBtn);
+
+    expect(saveSpy).toHaveBeenCalled();
+    expect(
+      await screen.findByRole('status')
+    ).toHaveTextContent(/profile saved with your consent/i);
+
+    await user.click(screen.getByRole('button', { name: /delete saved profile/i }));
+    expect(deleteSpy).toHaveBeenCalled();
+    expect(
+      await screen.findByRole('status')
+    ).toHaveTextContent(/saved profile deleted/i);
+  });
+
+  it('renders SchemeDetail deterministic checklist with icons/text and recheck', async () => {
+    vi.spyOn(apiClient, 'fetchSchemeById').mockResolvedValue({
+      id: 'sample-farmer-crop-loss-relief',
+      name: 'SAMPLE Farmer Crop Loss Relief Scheme',
+      is_sample: true,
+      level: 'state',
+      category: 'agriculture',
+      benefit: 'Sample relief per acre.',
+      eligibility: [],
+      documents: ['Identity proof', 'Land ownership or cultivation record'],
+      steps: ['Visit Mandal Agriculture Office'],
+      source_url: 'https://example.gov.in/sample-farmer-crop-loss-relief',
+      last_verified: '2026-12-01',
+    });
+    const eligSpy = vi
+      .spyOn(apiClient, 'checkSchemeEligibility')
+      .mockResolvedValueOnce({
+        scheme_id: 'sample-farmer-crop-loss-relief',
+        overall_status: 'More information needed',
+        missing_fields: ['age'],
+        criteria: [
+          {
+            field: 'occupation',
+            op: 'equals',
+            expected: 'farmer',
+            actual: 'farmer',
+            label: 'Applicant works as a farmer',
+            status: 'met',
+          },
+          {
+            field: 'age',
+            op: 'gte',
+            expected: 18,
+            actual: null,
+            label: 'Applicant is 18 years or older',
+            status: 'unknown',
+          },
+        ],
+      })
+      .mockResolvedValueOnce({
+        scheme_id: 'sample-farmer-crop-loss-relief',
+        overall_status: 'Likely eligible',
+        missing_fields: [],
+        criteria: [
+          {
+            field: 'occupation',
+            op: 'equals',
+            expected: 'farmer',
+            actual: 'farmer',
+            label: 'Applicant works as a farmer',
+            status: 'met',
+          },
+          {
+            field: 'age',
+            op: 'gte',
+            expected: 18,
+            actual: 30,
+            label: 'Applicant is 18 years or older',
+            status: 'met',
+          },
+        ],
+      });
+    const user = userEvent.setup();
+
+    renderWithRouter(['/schemes/sample-farmer-crop-loss-relief']);
+
+    expect(
+      await screen.findByRole('heading', {
+        name: /SAMPLE Farmer Crop Loss Relief Scheme/i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/✓ Met/)).toBeInTheDocument();
+    expect(screen.getByText(/\? Unknown/)).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText(/age \(years\)/i), '30');
+    await user.click(screen.getByRole('button', { name: /re-check eligibility/i }));
+
+    expect(eligSpy).toHaveBeenCalledTimes(2);
+    expect(
+      await screen.findByText(/✓ Likely eligible/)
+    ).toBeInTheDocument();
+  });
+
+  it('renders Results filter and Checklist page items', async () => {
+    vi.spyOn(apiClient, 'fetchSchemes').mockResolvedValue([
+      {
+        id: 'sample-farmer-crop-loss-relief',
+        name: 'SAMPLE Farmer Crop Loss Relief Scheme',
+        is_sample: true,
+        level: 'state',
+        category: 'agriculture',
+        benefit: 'Sample relief',
+        source_url: 'https://example.gov.in/sample-farmer-crop-loss-relief',
+        last_verified: '2026-12-01',
+      },
+    ]);
+    vi.spyOn(apiClient, 'fetchMultiChecklist').mockResolvedValue({
+      items: [
+        {
+          document: 'Identity proof',
+          required_by: ['SAMPLE Farmer Crop Loss Relief Scheme'],
+          scheme_ids: ['sample-farmer-crop-loss-relief'],
+          note: null,
+        },
+      ],
+      total_documents: 1,
+      scheme_count: 1,
+    });
+
+    const user = userEvent.setup();
+    renderWithRouter(['/results']);
+    expect(
+      await screen.findByRole('heading', {
+        name: /SAMPLE Farmer Crop Loss Relief Scheme/i,
+      })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /checklist/i }));
+    expect(
+      await screen.findByLabelText(/mark identity proof as ready/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /download checklist/i })
+    ).toBeInTheDocument();
+  });
 });

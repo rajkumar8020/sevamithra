@@ -2,8 +2,12 @@ from pathlib import Path
 
 from app.agents.llm import LLMClient, wrap_untrusted_data
 from app.agents.nodes.discovery import run_discovery_node
+from app.agents.nodes.document import run_document_node
+from app.agents.nodes.eligibility import run_eligibility_node
 from app.agents.nodes.explanation import run_explanation_node
 from app.agents.nodes.intent import run_intent_node
+from app.agents.nodes.location import run_location_node
+from app.agents.nodes.profile import run_profile_node
 from app.rag.ingest import ingest_schemes
 
 
@@ -78,3 +82,56 @@ def test_explanation_node_handles_empty_results() -> None:
         }
     )
     assert "no matching schemes" in result["reply"].lower()
+
+
+def test_profile_and_location_nodes_merge_and_normalize() -> None:
+    """Profile node extracts cues without overwriting saved form data; location normalizes."""
+    prof = run_profile_node(
+        {
+            "user_message": "I am a farmer and my crop failed",
+            "category": "agriculture",
+            "profile": {"state": "ts", "district": " warangal ", "age": 35},
+        }
+    )
+    assert prof["profile"]["occupation"] == "farmer"
+    assert prof["profile"]["crop_damaged"] is True
+    assert prof["profile"]["age"] == 35
+    assert prof["missing_fields"] == []
+
+    loc = run_location_node({"profile": prof["profile"]})
+    assert loc["location"]["state"] == "Telangana"
+    assert loc["location"]["district"] == "Warangal"
+    assert loc["profile"]["state"] == "Telangana"
+
+
+def test_eligibility_and_document_nodes() -> None:
+    """Eligibility node computes deterministic statuses and document node deduplicates."""
+    elig = run_eligibility_node(
+        {
+            "profile": {
+                "occupation": "farmer",
+                "age": 40,
+                "state": "Telangana",
+                "crop_damaged": True,
+            },
+            "ranked_schemes": [
+                {"id": "sample-farmer-crop-loss-relief"},
+                {"id": "sample-farmer-input-support"},
+            ],
+        }
+    )
+    assert (
+        elig["eligibility_results"]["sample-farmer-crop-loss-relief"]["overall_status"]
+        == "Likely eligible"
+    )
+    assert elig["ranked_schemes"][0]["eligibility_status"] == "Likely eligible"
+
+    docs = run_document_node(
+        {
+            "profile": {"district": "Warangal"},
+            "ranked_schemes": elig["ranked_schemes"],
+        }
+    )
+    doc_names = [d["document"] for d in docs["document_checklist"]]
+    assert len(doc_names) == len(set(doc_names))
+    assert "Identity proof" in doc_names

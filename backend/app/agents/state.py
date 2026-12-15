@@ -1,4 +1,4 @@
-from typing import Literal, TypedDict
+from typing import Any, Literal, TypedDict
 
 from pydantic import BaseModel, Field
 
@@ -20,6 +20,19 @@ class IntentOutput(BaseModel):
     language: SupportedLanguage = "en"
 
 
+class ProfileExtractionOutput(BaseModel):
+    """Typed profile attributes extracted from plain-language citizen text."""
+
+    occupation: str | None = None
+    age: int | None = None
+    gender: str | None = None
+    income_band: str | None = None
+    state: str | None = None
+    district: str | None = None
+    mandal: str | None = None
+    crop_damaged: bool | None = None
+
+
 class RankedSchemeItem(BaseModel):
     """Ranked scheme summary returned by discovery and API responses."""
 
@@ -33,6 +46,8 @@ class RankedSchemeItem(BaseModel):
     reason: str
     source_url: str
     last_verified: str
+    eligibility_status: str | None = None
+    missing_fields: list[str] = Field(default_factory=list)
 
 
 class DiscoveryOutput(BaseModel):
@@ -48,13 +63,19 @@ class ExplanationOutput(BaseModel):
 
 
 class AgentState(TypedDict, total=False):
-    """Shared LangGraph conversation state for the Phase 1 minimal graph."""
+    """Shared LangGraph conversation state."""
 
     session_id: str
     user_message: str
     preferred_language: str | None
+    interactive_interrupt: bool
     need: str
     category: str
     language: str
-    ranked_schemes: list[dict]
+    profile: dict[str, Any]
+    missing_fields: list[str]
+    location: dict[str, str | None]
+    ranked_schemes: list[dict[str, Any]]
+    eligibility_results: dict[str, dict[str, Any]]
+    document_checklist: list[dict[str, Any]]
     reply: str

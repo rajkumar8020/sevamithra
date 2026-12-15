@@ -62,6 +62,39 @@
   border: 1px solid #10b981;
 }
 
+.eligLikely {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  border: 1px solid #10b981;
+}
+
+.eligInfo {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border: 1px solid #f59e0b;
+}
+
+.eligNot {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+  border: 1px solid #ef4444;
+}
+
 .benefit {
   margin: 0;
   color: var(--color-text);
@@ -80,9 +113,32 @@
   padding-top: 0.5rem;
   border-top: 1px solid var(--color-surface-alt);
   font-size: 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sourceDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .sourceLink {
   word-break: break-all;
   font-weight: 600;
+}
+
+.detailLink {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.detailLink:hover {
+  background-color: var(--color-primary-hover);
 }

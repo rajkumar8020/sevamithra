@@ -24,3 +24,12 @@
 - **Decision:** Implement a lightweight thread-safe `InMemoryRateLimiter` in `app/core/rate_limit.py` for `/api/chat` (and later `/api/admin/login`).
 - **Reason:** Avoids external Redis infrastructure for local B.Tech team setups while enforcing configurable per-minute rate limits (`RATE_LIMIT_CHAT=20/minute`).
 
+## D007 — Explicit Consent and Strict Field Allow-List for Citizen Profiles (Phase 2)
+- **Decision:** Use Pydantic `extra="forbid"` plus regex validators rejecting Aadhaar/PAN-shaped strings in `CitizenProfileData`, and require `consent_given=true` on `PUT /api/profile/{session_id}` alongside `DELETE /api/profile/{session_id}`.
+- **Reason:** Guarantees no sensitive ID numbers are stored even by accident, and enforces explicit consent before writing session profiles to SQLAlchemy.
+
+## D008 — Optional Conversational Interrupt Mode with Inline Detail Check (Phase 2)
+- **Decision:** Support LangGraph `interrupt()` / `Command(resume=...)` in `profile` when `interactive_interrupt=True`, while keeping default `POST /api/chat` non-blocking (returning `More information needed` and `missing_fields`) and providing inline field completion on `SchemeDetailPage`.
+- **Reason:** Citizens get immediate ranked results on their first query while both LangGraph HITL resume and interactive missing-field resolution work seamlessly.
+
+

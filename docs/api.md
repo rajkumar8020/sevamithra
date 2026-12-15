@@ -66,10 +66,18 @@ Processes a plain-language citizen query via the LangGraph navigator (`intent ->
 
 ---
 
-## Planned Endpoints (Phases 2–3)
-- `PUT|DELETE /api/profile/{session_id}`
-- `POST /api/schemes/{id}/eligibility`
-- `GET /api/schemes/{id}/checklist`
+## `PUT|GET|DELETE /api/profile/{session_id}`
+Stores, retrieves, or deletes a non-sensitive citizen profile (`occupation`, `age`, `gender`, `social_category`, `income_band`, `state`, `district`, `mandal`, `crop_damaged`, `consent_given`). Saving (`PUT`) requires `consent_given: true` and rejects Aadhaar/PAN/bank ID fields.
+
+## `POST /api/schemes/{scheme_id}/eligibility`
+Evaluates deterministic Python eligibility rules (`met`, `unmet`, `unknown`) and overall status (`Likely eligible`, `More information needed`, `Not eligible`).
+
+## `GET /api/schemes/{scheme_id}/checklist` & `GET /api/checklist`
+Returns a personalised, de-duplicated document checklist in JSON or downloadable plain text (`?format=txt`).
+
+---
+
+## Planned Endpoints (Phase 3)
 - `POST /api/plans`
 - `GET /api/plans/{id}/pdf`
 - `POST /api/feedback`

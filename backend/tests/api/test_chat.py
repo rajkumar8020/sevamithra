@@ -12,6 +12,7 @@ def test_post_chat_farmer_query_returns_ranked_sample_scheme(
     monkeypatch,
 ) -> None:
     """POST /api/chat returns ranked SAMPLE farmer scheme with source_url & last_verified."""
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'chat_test.db'}")
     monkeypatch.setenv("CHROMA_DIR", str(tmp_path / "chroma"))
     monkeypatch.setenv("CHECKPOINT_DB_PATH", str(tmp_path / "checkpoints.sqlite"))
     get_settings.cache_clear()
@@ -36,6 +37,7 @@ def test_post_chat_farmer_query_returns_ranked_sample_scheme(
     assert payload["category"] == "agriculture"
     assert payload["language"] == "en"
     assert len(payload["schemes"]) >= 1
+    assert len(payload["document_checklist"]) >= 1
 
     top = payload["schemes"][0]
     assert top["id"] == "sample-farmer-crop-loss-relief"
@@ -45,8 +47,51 @@ def test_post_chat_farmer_query_returns_ranked_sample_scheme(
     assert top["score"] > 0
 
 
+def test_post_chat_interactive_interrupt_and_resume(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    """POST /api/chat pauses when fields are missing and resumes with resume_profile."""
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'chat_hitl.db'}")
+    monkeypatch.setenv("CHROMA_DIR", str(tmp_path / "chroma"))
+    monkeypatch.setenv("CHECKPOINT_DB_PATH", str(tmp_path / "checkpoints.sqlite"))
+    get_settings.cache_clear()
+    chat_rate_limiter.reset()
+
+    try:
+        client = TestClient(app)
+        paused = client.post(
+            "/api/chat",
+            json={
+                "session_id": "hitl-api-1",
+                "message": "I am a farmer and my crop failed",
+                "interactive_interrupt": True,
+            },
+        )
+        assert paused.status_code == 200
+        assert paused.json()["interrupted"] is True
+        assert "age" in paused.json()["missing_fields"]
+
+        resumed = client.post(
+            "/api/chat",
+            json={
+                "session_id": "hitl-api-1",
+                "message": "resume",
+                "resume_profile": {"age": 45, "state": "Telangana"},
+            },
+        )
+        assert resumed.status_code == 200
+        assert resumed.json()["interrupted"] is False
+        assert (
+            resumed.json()["schemes"][0]["eligibility_status"] == "Likely eligible"
+        )
+    finally:
+        get_settings.cache_clear()
+
+
 def test_post_chat_rate_limit(tmp_path: Path, monkeypatch) -> None:
     """POST /api/chat returns HTTP 429 when rate limit is exceeded."""
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'rate_test.db'}")
     monkeypatch.setenv("CHROMA_DIR", str(tmp_path / "chroma"))
     monkeypatch.setenv("CHECKPOINT_DB_PATH", str(tmp_path / "checkpoints.sqlite"))
     monkeypatch.setenv("RATE_LIMIT_CHAT", "1/minute")

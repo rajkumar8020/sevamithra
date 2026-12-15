@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { postChat } from '../api/client';
 import RankedSchemeCard from '../components/RankedSchemeCard';
+import { useAppContext } from '../hooks/useAppContext';
 import { useHealth } from '../hooks/useHealth';
+import { getOrCreateSessionId } from '../utils/session';
 import styles from './HomePage.module.css';
 
 const CATEGORY_TILES = [
@@ -28,22 +31,15 @@ const CATEGORY_TILES = [
   },
 ];
 
-function getOrCreateSessionId() {
-  const existing = window.sessionStorage.getItem('sevamitra_session_id');
-  if (existing) return existing;
-  const created = `citizen-${Date.now()}`;
-  window.sessionStorage.setItem('sevamitra_session_id', created);
-  return created;
-}
-
 export default function HomePage() {
   const { t, i18n } = useTranslation();
   const { status, data } = useHealth();
+  const { lastChatResult, setLastChatResult } = useAppContext();
 
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [chatResult, setChatResult] = useState(null);
+  const [chatResult, setChatResult] = useState(lastChatResult);
 
   const statusClass =
     status === 'connected'
@@ -68,6 +64,7 @@ export default function HomePage() {
         language: i18n.language,
       });
       setChatResult(response);
+      setLastChatResult(response);
     } catch {
       setErrorMsg(t('home.chatError'));
     } finally {
@@ -85,6 +82,10 @@ export default function HomePage() {
     setQuery(preset);
     runQuery(preset);
   }
+
+  const matchedIdsParam = (chatResult?.schemes || [])
+    .map((item) => item.id)
+    .join(',');
 
   return (
     <div className={styles.container}>
@@ -135,7 +136,22 @@ export default function HomePage() {
             <p className={styles.replyText}>{chatResult.reply}</p>
           </div>
 
-          <h2 className={styles.sectionTitle}>{t('home.resultsTitle')}</h2>
+          <div className={styles.resultsHeader}>
+            <h2 className={styles.sectionTitle}>{t('home.resultsTitle')}</h2>
+            <div className={styles.actionLinks}>
+              <Link to="/results" className={styles.secondaryLink}>
+                {t('home.openFullResults')}
+              </Link>
+              {matchedIdsParam && (
+                <Link
+                  to={`/checklist?schemes=${encodeURIComponent(matchedIdsParam)}`}
+                  className={styles.secondaryLink}
+                >
+                  {t('home.openChecklist')}
+                </Link>
+              )}
+            </div>
+          </div>
 
           {chatResult.schemes.length === 0 ? (
             <div className={styles.emptyCard}>{t('home.noResults')}</div>

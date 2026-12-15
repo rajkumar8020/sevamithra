@@ -41,6 +41,8 @@
     "advisoryReplyTitle": "Advisory Answer",
     "resultsTitle": "Ranked Matching Schemes",
     "noResults": "No matching schemes were found in our knowledge base for this query.",
+    "openFullResults": "View all results & filters",
+    "openChecklist": "Open document checklist",
     "categoriesTitle": "Target Citizen Categories",
     "categories": {
       "farmers": "Farmers",
@@ -60,28 +62,117 @@
       "state": "State Scheme",
       "central": "Central Scheme"
     },
+    "category": {
+      "all": "All Categories",
+      "agriculture": "Agriculture / Farmers",
+      "education": "Education / Students",
+      "women": "Women",
+      "senior_citizens": "Senior Citizens"
+    },
     "score": "Relevance: {{score}}%",
     "reasonLabel": "Why it matched:",
     "sourceLabel": "Official source:",
-    "verifiedLabel": "Last verified:"
+    "verifiedLabel": "Last verified:",
+    "viewDetails": "View details & eligibility",
+    "eligibilityBadge": {
+      "likely": "✓ Likely eligible",
+      "moreInfo": "? More information needed",
+      "notEligible": "✗ Not eligible"
+    }
+  },
+  "onboarding": {
+    "title": "Citizen Profile & Location",
+    "subtitle": "Share basic non-sensitive details so eligibility checks are accurate. Only needed fields are used.",
+    "privacyNote": "Privacy protection: Never enter Aadhaar, PAN, bank account, or government ID numbers.",
+    "loading": "Loading saved profile...",
+    "fields": {
+      "occupation": "Occupation",
+      "occupationPlaceholder": "e.g., farmer, student, artisan",
+      "age": "Age (years)",
+      "gender": "Gender",
+      "socialCategory": "Social Category",
+      "incomeBand": "Annual Household Income Band",
+      "state": "State",
+      "district": "District",
+      "districtPlaceholder": "e.g., Warangal",
+      "mandal": "Mandal / Block",
+      "mandalPlaceholder": "e.g., Hanamkonda",
+      "cropDamaged": "Experienced crop damage in the current season"
+    },
+    "options": {
+      "select": "Select an option",
+      "gender": {
+        "female": "Female",
+        "male": "Male",
+        "other": "Other"
+      },
+      "socialCategory": {
+        "general": "General",
+        "obc": "OBC",
+        "bc": "BC",
+        "sc": "SC",
+        "st": "ST",
+        "ews": "EWS",
+        "other": "Other"
+      },
+      "incomeBand": {
+        "below_1l": "Below 1 lakh",
+        "1l_to_2_5l": "1 lakh to 2.5 lakh",
+        "2_5l_to_8l": "2.5 lakh to 8 lakh",
+        "above_8l": "Above 8 lakh"
+      }
+    },
+    "consentLabel": "I consent to saving these non-sensitive profile details for this session so scheme eligibility can be checked.",
+    "consentRequired": "Please tick the consent box before saving your profile.",
+    "saveButton": "Save Profile",
+    "savingButton": "Saving...",
+    "deleteButton": "Delete Saved Profile",
+    "deletingButton": "Deleting...",
+    "saveSuccess": "Profile saved with your consent.",
+    "deleteSuccess": "Saved profile deleted.",
+    "error": "Unable to update profile. Please check your entries and ensure no ID numbers are included."
+  },
+  "results": {
+    "title": "Scheme Discovery Results",
+    "subtitle": "Browse ranked recommendations or filter all available schemes by category.",
+    "filterLabel": "Filter by category",
+    "loading": "Loading schemes...",
+    "error": "Could not load schemes. Please try again.",
+    "empty": "No schemes matched the selected filter.",
+    "matchedSection": "Latest Matched Schemes",
+    "catalogSection": "Available Scheme Catalogue"
+  },
+  "schemeDetail": {
+    "loading": "Loading scheme details...",
+    "error": "Could not load scheme details.",
+    "backToResults": "Back to Results",
+    "benefitTitle": "Scheme Benefit",
+    "eligibilityTitle": "Deterministic Eligibility Checklist",
+    "overallStatusLabel": "Overall Status:",
+    "criteriaStatus": {
+      "met": "✓ Met",
+      "unmet": "✗ Unmet",
+      "unknown": "? Unknown"
+    },
+    "missingPrompt": "Some details are missing. Enter them below to re-check eligibility:",
+    "recheckButton": "Re-check Eligibility",
+    "documentsTitle": "Required Documents",
+    "stepsTitle": "Application Steps",
+    "openChecklist": "Open Personalised Document Checklist"
+  },
+  "checklist": {
+    "title": "Personalised Document Checklist",
+    "subtitle": "De-duplicated list of documents across your selected schemes.",
+    "loading": "Building document checklist...",
+    "error": "Could not load document checklist.",
+    "empty": "Select at least one scheme to build a document checklist.",
+    "schemeSelectorTitle": "Included Schemes",
+    "totalCount": "Total unique documents: {{count}}",
+    "requiredFor": "Required for:",
+    "downloadButton": "Download Checklist (.txt)",
+    "markReady": "Mark {{doc}} as ready"
   },
   "pages": {
-    "onboarding": {
-      "title": "Citizen Profile & Location",
-      "description": "Guided profile and Telangana district/mandal onboarding will be implemented in Phase 2."
-    },
-    "results": {
-      "title": "Matching Schemes",
-      "description": "Detailed ranked scheme discovery view will be expanded in Phase 2."
-    },
-    "schemeDetail": {
-      "title": "Scheme Details & Eligibility",
-      "description": "Full scheme overview and deterministic eligibility checklist will be implemented in Phase 2."
-    },
-    "checklist": {
-      "title": "Document Checklist",
-      "description": "Personalised, de-duplicated document checklist will be implemented in Phase 2."
-    },
     "actionPlan": {
       "title": "Personalised Action Plan",
       "description": "Combined schemes, documents, local rules, steps, and PDF export will be implemented in Phase 3."

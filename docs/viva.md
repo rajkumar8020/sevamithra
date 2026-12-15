@@ -36,3 +36,22 @@
 ### Q10. Why are all Phase 1 schemes named `SAMPLE ...` with `"is_sample": true` and `example.gov.in` URLs?
 **Answer:** To uphold the non-negotiable anti-hallucination rule: government benefits, eligibility thresholds, and URLs must never be invented from memory. Placeholder records are explicitly flagged as `SAMPLE` in both JSON data and the UI badge until verified records are added.
 
+
+---
+
+## Phase 2: Core Modules (M3–M6 & Eligibility Engine)
+
+### Q11. How does the deterministic eligibility engine handle missing fields and conflicting rules?
+**Answer:** In `services/eligibility.py`, any missing or null profile field evaluates to `unknown` (`?`). Overall scheme status follows strict precedence: if any rule is `unmet` (`✗`), the scheme is `"Not eligible"`; else if any rule is `unknown` (`?`), it is `"More information needed"`; otherwise it is `"Likely eligible"`.
+
+### Q12. Why does the eligibility engine check `not isinstance(value, bool)` before numeric comparisons?
+**Answer:** In Python, `bool` subclasses `int` (`True == 1`, `False == 0`). Without explicitly rejecting booleans in `_is_number()`, a boolean profile value could accidentally pass `gte` or `between` age rules.
+
+### Q13. How does SevaMitra AI protect citizen privacy when storing profiles in SQLAlchemy?
+**Answer:** `CitizenProfileData` uses `extra="forbid"` and regex checks to block Aadhaar/PAN patterns, `PUT /api/profile/{session_id}` rejects saves unless `consent_given=true`, and `DELETE /api/profile/{session_id}` lets citizens erase their stored record at any time.
+
+### Q14. How does LangGraph's `interrupt()` and `Command(resume=...)` work across turns?
+**Answer:** When `profile` hits `interrupt(...)`, LangGraph snapshots the graph state into SQLite via `SqliteSaver` keyed by `thread_id`. On the next call with `Command(resume=...)` and the same `thread_id`, execution resumes inside the `profile` node with the citizen's supplied fields.
+
+### Q15. How does the UI make eligibility accessible without relying on colour alone?
+**Answer:** Every criterion pill and overall status banner pairs distinct symbols and explicit text (`✓ Met`, `✗ Unmet`, `? Unknown`, `✓ Likely eligible`, `? More information needed`, `✗ Not eligible`) alongside borders and high-contrast backgrounds.

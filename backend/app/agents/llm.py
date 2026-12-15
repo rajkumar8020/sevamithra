@@ -116,6 +116,37 @@ class LLMClient:
                 }
             )
 
+        if "EXTRACT_PROFILE_JSON" in system_prompt:
+            match = re.search(
+                r"<untrusted_user_query>\s*(.*?)\s*</untrusted_user_query>",
+                user_prompt,
+                re.DOTALL,
+            )
+            query = (match.group(1) if match else user_prompt).strip()
+            lowered = query.lower()
+            extracted: dict[str, Any] = {}
+
+            if any(w in lowered for w in ("farmer", "crop", "farm", "రైతు", "किसान")):
+                extracted["occupation"] = "farmer"
+            elif any(w in lowered for w in ("student", "scholarship", "college", "విద్యార్థి", "छात्र")):
+                extracted["occupation"] = "student"
+
+            crop_terms = ("crop failed", "crop loss", "crop damage", "పంట నష్టం", "फसल खराब")
+            if any(w in lowered for w in crop_terms):
+                extracted["crop_damaged"] = True
+
+            if any(w in lowered for w in ("woman", "women", "female", "pregnant", "మహిళ", "महिला")):
+                extracted["gender"] = "female"
+
+            if "telangana" in lowered or "తెలంగాణ" in query or "तेलंगाना" in query:
+                extracted["state"] = "Telangana"
+
+            age_match = re.search(r"\b(\d{2})\s*(?:years?|yrs?)\b", lowered)
+            if age_match:
+                extracted["age"] = int(age_match.group(1))
+
+            return json.dumps(extracted)
+
         # Explanation mock response: echo grounded top scheme names from untrusted data block.
         lang_match = re.search(r"TARGET_LANGUAGE:\s*(en|te|hi)", user_prompt)
         lang = lang_match.group(1) if lang_match else "en"
