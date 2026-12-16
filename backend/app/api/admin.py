@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import (
     create_admin_token,
+    find_admin_user_by_username,
     generate_reset_token,
     hash_password,
     hash_reset_token,
@@ -194,11 +195,13 @@ def admin_login(
             detail="Username or password is incorrect.",
         )
 
-    token = create_admin_token(payload.username, settings)
+    matched_user = find_admin_user_by_username(db, payload.username)
+    canonical_username = matched_user.username if matched_user else payload.username.strip()
+    token = create_admin_token(canonical_username, settings)
     return AdminTokenResponse(
         access_token=token,
         expires_in_minutes=settings.admin_token_expire_minutes,
-        username=payload.username,
+        username=canonical_username,
     )
 
 

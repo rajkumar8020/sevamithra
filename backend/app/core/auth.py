@@ -8,7 +8,7 @@ import bcrypt
 import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
@@ -106,6 +106,20 @@ def hash_reset_token(raw_token: str) -> str:
     return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
 
+def find_admin_user_by_username(db: Session, username: str) -> AdminUser | None:
+    """Case-insensitive trimmed lookup for an AdminUser by username."""
+    cleaned = username.strip().lower()
+    if not cleaned:
+        return None
+    return (
+        db.execute(
+            select(AdminUser).where(func.lower(func.trim(AdminUser.username)) == cleaned)
+        )
+        .scalars()
+        .first()
+    )
+
+
 def verify_admin_credentials(
     username: str,
     password: str,
@@ -116,11 +130,7 @@ def verify_admin_credentials(
     if db is not None:
         has_any = db.execute(select(AdminUser.id).limit(1)).first() is not None
         if has_any:
-            user = (
-                db.execute(select(AdminUser).where(AdminUser.username == username))
-                .scalars()
-                .first()
-            )
+            user = find_admin_user_by_username(db, username)
             if user is None:
                 # Constant-ish work so unknown usernames don't short-circuit visibly.
                 verify_password(password, hash_password("dummy-timing-guard"))
