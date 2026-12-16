@@ -90,3 +90,18 @@ Authenticates admin credentials against bcrypt hashes and returns an expiring Be
 - `GET|POST /api/admin/schemes`, `PUT|DELETE /api/admin/schemes/{scheme_id}`
 - `GET|POST /api/admin/permissions`, `PUT|DELETE /api/admin/permissions/{permission_id}`
 - `GET /api/admin/feedback`, `PATCH /api/admin/feedback/{feedback_id}`
+
+
+### Admin Setup & Password Reset Endpoints
+All responses below include `Cache-Control: no-store`.
+
+- `GET /api/admin/setup-status` → `{"needs_setup": true|false}`
+- `POST /api/admin/setup` (`201 Created`, rate-limited)
+  Request: `{"username": "firstadmin", "email": "admin@example.gov.in", "password": "...", "setup_key": "..."}`
+  Creates the first admin account inside a single transaction (`409` if any admin already exists; `403` if `ADMIN_SETUP_KEY` is missing in production or invalid). Returns `AdminTokenResponse`.
+- `POST /api/admin/password/forgot` (`200 OK`, rate-limited `5/hour` per IP, `3/hour` per email)
+  Request: `{"email": "admin@example.gov.in"}`
+  Always returns `{"message": "If an account exists for that email, a reset link has been sent."}` without revealing account existence.
+- `POST /api/admin/password/reset` (`200 OK`, rate-limited `10/hour`)
+  Request: `{"token": "...", "new_password": "..."}`
+  Enforces password policy (`>=10` chars, letter, digit), verifies SHA-256 hash / 15-min expiry / single-use, updates `password_changed_at` (revoking older JWTs), and returns `{"message": "Your password has been updated. You can now sign in."}`.

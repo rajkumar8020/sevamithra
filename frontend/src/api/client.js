@@ -106,6 +106,29 @@ export async function adminLogin(username, password) {
   return response.data;
 }
 
+export async function adminSetupStatus() {
+  const response = await apiClient.get('/api/admin/setup-status');
+  return response.data;
+}
+
+export async function adminSetup(payload) {
+  const response = await apiClient.post('/api/admin/setup', payload);
+  return response.data;
+}
+
+export async function adminForgotPassword(email) {
+  const response = await apiClient.post('/api/admin/password/forgot', { email });
+  return response.data;
+}
+
+export async function adminResetPassword(token, newPassword) {
+  const response = await apiClient.post('/api/admin/password/reset', {
+    token,
+    new_password: newPassword,
+  });
+  return response.data;
+}
+
 function authHeader(token) {
   return { Authorization: `Bearer ${token}` };
 }

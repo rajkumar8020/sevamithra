@@ -1,6 +1,6 @@
 from collections.abc import Generator
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.core.config import get_settings
@@ -26,12 +26,26 @@ def get_engine(database_url: str | None = None):
     return _engines[url]
 
 
+def _ensure_admin_columns(engine) -> None:
+    """Safely add email and password_changed_at columns if an older table exists."""
+    inspector = inspect(engine)
+    if "admin_users" not in inspector.get_table_names():
+        return
+    cols = {col["name"] for col in inspector.get_columns("admin_users")}
+    with engine.begin() as conn:
+        if "email" not in cols:
+            conn.execute(text("ALTER TABLE admin_users ADD COLUMN email VARCHAR(255)"))
+        if "password_changed_at" not in cols:
+            conn.execute(text("ALTER TABLE admin_users ADD COLUMN password_changed_at DATETIME"))
+
+
 def init_db(database_url: str | None = None) -> None:
     """Create database tables if they do not yet exist."""
-    from app.models import feedback, plan, profile  # noqa: F401
+    from app.models import admin, feedback, plan, profile  # noqa: F401
 
     engine = get_engine(database_url)
     Base.metadata.create_all(bind=engine)
+    _ensure_admin_columns(engine)
 
 
 def get_session_factory(database_url: str | None = None) -> sessionmaker[Session]:

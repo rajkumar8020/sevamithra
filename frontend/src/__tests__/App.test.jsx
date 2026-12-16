@@ -450,7 +450,7 @@ describe('SevaMitra AI shell and Phase 1 chat', () => {
     expect(fbSpy).toHaveBeenCalled();
     expect(await screen.findByRole('status')).toHaveTextContent('#7');
 
-    await user.click(screen.getByRole('link', { name: /admin/i }));
+    await user.click(screen.getByRole('link', { name: /login/i }));
     await user.type(screen.getByLabelText(/username/i), 'admin');
     await user.type(screen.getByLabelText(/password/i), 'secret');
     await user.click(screen.getByRole('button', { name: /sign in/i }));

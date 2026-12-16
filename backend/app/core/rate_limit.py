@@ -1,3 +1,4 @@
+import math
 import time
 from collections import defaultdict, deque
 from threading import Lock
@@ -25,7 +26,7 @@ class InMemoryRateLimiter:
         self._lock = Lock()
 
     def check(self, key: str, limit_spec: str) -> None:
-        """Raise HTTP 429 if key exceeded limit_spec within the current window."""
+        """Raise HTTP 429 with Retry-After if key exceeded limit_spec."""
         max_calls, window_seconds = parse_rate_limit(limit_spec)
         now = time.monotonic()
         cutoff = now - window_seconds
@@ -35,9 +36,11 @@ class InMemoryRateLimiter:
             while bucket and bucket[0] < cutoff:
                 bucket.popleft()
             if len(bucket) >= max_calls:
+                retry_after = max(1, math.ceil(bucket[0] + window_seconds - now))
                 raise HTTPException(
                     status_code=status.HTTP_429_TOO_MANY_REQUESTS,
                     detail="Too many requests. Please try again shortly.",
+                    headers={"Retry-After": str(retry_after)},
                 )
             bucket.append(now)
 
@@ -49,3 +52,7 @@ class InMemoryRateLimiter:
 
 chat_rate_limiter = InMemoryRateLimiter()
 login_rate_limiter = InMemoryRateLimiter()
+forgot_ip_rate_limiter = InMemoryRateLimiter()
+forgot_email_rate_limiter = InMemoryRateLimiter()
+reset_rate_limiter = InMemoryRateLimiter()
+setup_rate_limiter = InMemoryRateLimiter()

@@ -1,21 +1,43 @@
+import hmac
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
+from sqlalchemy import select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.auth import (
     create_admin_token,
+    generate_reset_token,
+    hash_password,
+    hash_reset_token,
     require_admin,
+    validate_password_policy,
     verify_admin_credentials,
 )
 from app.core.config import Settings, get_settings
-from app.core.rate_limit import login_rate_limiter
+from app.core.rate_limit import (
+    forgot_email_rate_limiter,
+    forgot_ip_rate_limiter,
+    login_rate_limiter,
+    reset_rate_limiter,
+    setup_rate_limiter,
+)
 from app.db.session import get_db
+from app.models.admin import AdminUser, PasswordResetToken
 from app.models.feedback import FeedbackRecord
 from app.rag.chroma_store import SchemeVectorStore
-from app.schemas.admin import AdminLoginRequest, AdminTokenResponse
+from app.schemas.admin import (
+    AdminLoginRequest,
+    AdminSetupRequest,
+    AdminTokenResponse,
+    ForgotPasswordRequest,
+    MessageResponse,
+    ResetPasswordRequest,
+    SetupStatusResponse,
+)
 from app.schemas.feedback import (
     FeedbackResponse,
     FeedbackStatus,
@@ -23,6 +45,7 @@ from app.schemas.feedback import (
 )
 from app.schemas.permission import PermissionRecord
 from app.schemas.scheme import Scheme
+from app.services.mailer import send_password_reset_email
 from app.services.scheme_loader import (
     DEFAULT_PERMISSIONS_DIR,
     DEFAULT_SCHEMES_DIR,
@@ -50,27 +73,248 @@ def _safe_json_path(directory: Path, slug_id: str) -> Path:
     return directory / f"{slug_id}.json"
 
 
+def _as_utc(dt: datetime) -> datetime:
+    return dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt
+
+
+@router.get("/setup-status", response_model=SetupStatusResponse)
+def admin_setup_status(
+    response: Response,
+    db: Annotated[Session, Depends(get_db)],
+) -> SetupStatusResponse:
+    """Return whether initial admin account setup is required."""
+    response.headers["Cache-Control"] = "no-store"
+    has_admin = db.execute(select(AdminUser.id).limit(1)).first() is not None
+    return SetupStatusResponse(needs_setup=not has_admin)
+
+
+@router.post(
+    "/setup",
+    response_model=AdminTokenResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def admin_first_setup(
+    payload: AdminSetupRequest,
+    request: Request,
+    response: Response,
+    settings: Annotated[Settings, Depends(get_settings)],
+    db: Annotated[Session, Depends(get_db)],
+) -> AdminTokenResponse:
+    """Create the very first admin account inside a single transaction."""
+    response.headers["Cache-Control"] = "no-store"
+    client_host = request.client.host if request.client else "unknown"
+    setup_rate_limiter.check(f"setup:{client_host}", settings.rate_limit_setup)
+
+    is_dev = settings.app_env.lower() == "development"
+    expected_key = settings.admin_setup_key.strip()
+    if not expected_key and not is_dev:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Setup is disabled. Ask the system owner.",
+        )
+    if expected_key and not hmac.compare_digest(payload.setup_key.strip(), expected_key):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Invalid setup key.",
+        )
+
+    validate_password_policy(payload.password)
+
+    existing = db.execute(select(AdminUser.id).limit(1)).first()
+    if existing is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An admin account already exists.",
+        )
+
+    normalized_email = payload.email.strip().lower()
+    if "@" not in normalized_email or "." not in normalized_email.split("@")[-1]:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enter a valid email address.",
+        )
+
+    now = datetime.now(UTC)
+    admin_user = AdminUser(
+        username=payload.username.strip(),
+        email=normalized_email,
+        password_hash=hash_password(payload.password),
+        password_changed_at=now,
+        must_change_password=False,
+    )
+    try:
+        db.add(admin_user)
+        db.flush()
+        # Verify atomically no concurrent setup inserted another admin first.
+        admin_ids = db.execute(select(AdminUser.id).order_by(AdminUser.id)).scalars().all()
+        if len(admin_ids) > 1 and admin_ids[0] != admin_user.id:
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="An admin account already exists.",
+            )
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An admin account already exists.",
+        ) from exc
+
+    token = create_admin_token(admin_user.username, settings)
+    return AdminTokenResponse(
+        access_token=token,
+        expires_in_minutes=settings.admin_token_expire_minutes,
+        username=admin_user.username,
+    )
+
+
 @router.post("/login", response_model=AdminTokenResponse)
 def admin_login(
     payload: AdminLoginRequest,
     request: Request,
+    response: Response,
     settings: Annotated[Settings, Depends(get_settings)],
+    db: Annotated[Session, Depends(get_db)],
 ) -> AdminTokenResponse:
     """Authenticate admin credentials and return an expiring Bearer JWT."""
+    response.headers["Cache-Control"] = "no-store"
     client_host = request.client.host if request.client else "unknown"
     login_rate_limiter.check(f"login:{client_host}", settings.rate_limit_login)
 
-    if not verify_admin_credentials(payload.username, payload.password, settings):
+    if not verify_admin_credentials(payload.username, payload.password, settings, db=db):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid admin credentials.",
+            detail="Username or password is incorrect.",
         )
 
     token = create_admin_token(payload.username, settings)
     return AdminTokenResponse(
         access_token=token,
         expires_in_minutes=settings.admin_token_expire_minutes,
+        username=payload.username,
     )
+
+
+@router.post("/password/forgot", response_model=MessageResponse)
+def admin_forgot_password(
+    payload: ForgotPasswordRequest,
+    request: Request,
+    response: Response,
+    settings: Annotated[Settings, Depends(get_settings)],
+    db: Annotated[Session, Depends(get_db)],
+) -> MessageResponse:
+    """Request a password reset link; always returns the same generic response."""
+    response.headers["Cache-Control"] = "no-store"
+    client_host = request.client.host if request.client else "unknown"
+    normalized_email = payload.email.strip().lower()
+
+    forgot_ip_rate_limiter.check(f"forgot-ip:{client_host}", settings.rate_limit_forgot_ip)
+    forgot_email_rate_limiter.check(
+        f"forgot-email:{normalized_email}", settings.rate_limit_forgot_email
+    )
+
+    user = (
+        db.execute(select(AdminUser).where(AdminUser.email == normalized_email))
+        .scalars()
+        .first()
+    )
+
+    if user is None:
+        # Constant-ish work when email is not found.
+        generate_reset_token()
+    else:
+        now = datetime.now(UTC)
+        db.execute(
+            update(PasswordResetToken)
+            .where(
+                PasswordResetToken.admin_id == user.id,
+                PasswordResetToken.used_at.is_(None),
+            )
+            .values(used_at=now)
+        )
+        raw_token, token_hash = generate_reset_token()
+        db.add(
+            PasswordResetToken(
+                admin_id=user.id,
+                token_hash=token_hash,
+                expires_at=now + timedelta(minutes=15),
+                request_ip=client_host,
+            )
+        )
+        db.commit()
+
+        base_url = settings.frontend_url.rstrip("/")
+        reset_url = f"{base_url}/admin/reset-password?token={raw_token}"
+        send_password_reset_email(normalized_email, reset_url, settings)
+
+    return MessageResponse(
+        message="If an account exists for that email, a reset link has been sent."
+    )
+
+
+@router.post("/password/reset", response_model=MessageResponse)
+def admin_reset_password(
+    payload: ResetPasswordRequest,
+    request: Request,
+    response: Response,
+    settings: Annotated[Settings, Depends(get_settings)],
+    db: Annotated[Session, Depends(get_db)],
+) -> MessageResponse:
+    """Verify reset token, enforce password policy, update password, revoke sessions."""
+    response.headers["Cache-Control"] = "no-store"
+    client_host = request.client.host if request.client else "unknown"
+    reset_rate_limiter.check(f"reset:{client_host}", settings.rate_limit_reset)
+
+    validate_password_policy(payload.new_password)
+
+    token_hash = hash_reset_token(payload.token.strip())
+    record = (
+        db.execute(
+            select(PasswordResetToken).where(PasswordResetToken.token_hash == token_hash)
+        )
+        .scalars()
+        .first()
+    )
+    now = datetime.now(UTC)
+    if (
+        record is None
+        or record.used_at is not None
+        or _as_utc(record.expires_at) <= now
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Reset link is invalid or has expired.",
+        )
+
+    admin_user = (
+        db.execute(select(AdminUser).where(AdminUser.id == record.admin_id))
+        .scalars()
+        .first()
+    )
+    if admin_user is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Reset link is invalid or has expired.",
+        )
+
+    admin_user.password_hash = hash_password(payload.new_password)
+    admin_user.password_changed_at = now
+    admin_user.must_change_password = False
+    record.used_at = now
+
+    # Invalidate any other outstanding unused reset tokens for this admin.
+    db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.admin_id == admin_user.id,
+            PasswordResetToken.used_at.is_(None),
+        )
+        .values(used_at=now)
+    )
+    db.commit()
+
+    return MessageResponse(message="Your password has been updated. You can now sign in.")
 
 
 @router.get("/schemes", response_model=list[Scheme])

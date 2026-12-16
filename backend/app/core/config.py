@@ -33,8 +33,20 @@ class Settings(BaseSettings):
     admin_password_hash: str = ""
     admin_jwt_secret: str = "change-me-in-env-use-32-plus-bytes-secret"
     admin_token_expire_minutes: int = 60
+    admin_setup_key: str = ""
     rate_limit_chat: str = "20/minute"
     rate_limit_login: str = "5/minute"
+    rate_limit_forgot_ip: str = "5/hour"
+    rate_limit_forgot_email: str = "3/hour"
+    rate_limit_reset: str = "10/hour"
+    rate_limit_setup: str = "5/hour"
+
+    frontend_url: str = "http://127.0.0.1:5173"
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    mail_from: str = "noreply@sevamitra.local"
 
     model_config = SettingsConfigDict(
         env_file=str(ROOT_ENV_FILE),

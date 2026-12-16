@@ -4,8 +4,101 @@
   gap: var(--sp-3);
 }
 
-.loginWrap {
-  max-width: 560px;
+.authGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.forgotRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.linkBtn {
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+  min-height: 44px;
+  color: var(--teal);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.linkBtn:hover {
+  color: var(--teal-dark);
+  text-decoration: underline;
+}
+
+.infoCard {
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-mist);
+  border-radius: var(--radius-card);
+  padding: var(--sp-4);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.infoTitle {
+  margin: 0;
+  font-size: var(--fs-h3);
+  color: var(--ink);
+}
+
+.infoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.infoList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.infoList svg {
+  flex-shrink: 0;
+  color: var(--teal);
+  margin-top: 4px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--surface);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .authGrid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
 }
 
 .card {

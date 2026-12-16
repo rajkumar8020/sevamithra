@@ -161,15 +161,26 @@
   color: var(--surface);
 }
 
-.profileBtn {
+.rightActions {
   margin-inline-start: auto;
   position: sticky;
   right: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+  padding-inline-start: 8px;
+  background-color: var(--bg-deep-ink);
+  box-shadow: -10px 0 16px rgba(31, 41, 38, 0.72);
+}
+
+.profileBtn,
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: 52px;
-  padding: 0 24px;
+  padding: 0 22px;
   border-radius: var(--radius-pill);
   text-decoration: none;
   background: var(--gradient-teal);
@@ -179,22 +190,57 @@
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: -10px 0 16px rgba(31, 41, 38, 0.65);
   transition:
     background var(--transition-fast),
     transform var(--transition-fast);
 }
 
-.profileBtn:hover {
+.profileBtn:hover,
+.loginBtn:hover {
   background: var(--gradient-teal-hover);
   color: var(--surface);
   transform: translateY(-1px);
 }
 
 .profileBtnActive {
-  box-shadow:
-    inset 0 -3px 0 var(--peach),
-    -10px 0 16px rgba(31, 41, 38, 0.65);
+  box-shadow: inset 0 -3px 0 var(--peach);
+}
+
+.userChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(209, 232, 226, 0.14);
+  border: 1px solid rgba(209, 232, 226, 0.35);
+  color: var(--mist);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logoutBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--sand);
+  background-color: var(--peach);
+  color: var(--ink);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.logoutBtn:hover {
+  background-color: var(--sand);
+  color: var(--ink);
 }
 
 @media (min-width: 1024px) {
@@ -203,14 +249,10 @@
     overflow-x: visible;
   }
 
-  .profileBtn {
+  .rightActions {
     position: static;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .profileBtnActive {
-    box-shadow:
-      inset 0 -3px 0 var(--peach),
-      var(--shadow-sm);
+    background-color: transparent;
+    box-shadow: none;
+    padding-inline-start: 0;
   }
 }

@@ -1,40 +1,90 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   adminCreatePermission,
   adminDeletePermission,
   adminDeleteScheme,
+  adminForgotPassword,
   adminListFeedback,
   adminListPermissions,
   adminListSchemes,
   adminLogin,
   adminSaveScheme,
+  adminSetup,
+  adminSetupStatus,
   adminUpdateFeedback,
 } from '../api/client';
 import Button from '../components/Button';
 import FormField from '../components/FormField';
+import Icon from '../components/Icon';
 import Notice from '../components/Notice';
+import PasswordField from '../components/ui/PasswordField';
+import PasswordStrength from '../components/ui/PasswordStrength';
+import { evaluatePassword } from '../components/ui/passwordPolicy';
+import { useAppContext } from '../hooks/useAppContext';
 import styles from './AdminPage.module.css';
 
 export default function AdminPage() {
   const { t } = useTranslation();
-  const [token, setToken] = useState(
-    () => window.sessionStorage.getItem('sevamitra_admin_token') || ''
-  );
+  const { adminToken: token, loginAdmin, logoutAdmin } = useAppContext();
+
+  const [view, setView] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('view') === 'forgot' ? 'forgot' : 'login';
+    } catch {
+      return 'login';
+    }
+  });
+  const [needsSetup, setNeedsSetup] = useState(false);
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
+
+  const [forgotEmail, setForgotEmail] = useState('');
+  const [sendingForgot, setSendingForgot] = useState(false);
+  const [forgotSent, setForgotSent] = useState(false);
+
+  const [setupUsername, setSetupUsername] = useState('');
+  const [setupEmail, setSetupEmail] = useState('');
+  const [setupPassword, setSetupPassword] = useState('');
+  const [setupConfirm, setSetupConfirm] = useState('');
+  const [setupKey, setSetupKey] = useState('');
+  const [settingUp, setSettingUp] = useState(false);
+  const [setupErrors, setSetupErrors] = useState({});
+
+  const setupPassRef = useRef(null);
+  const setupConfirmRef = useRef(null);
 
   const [activeTab, setActiveTab] = useState('schemes');
   const [schemes, setSchemes] = useState([]);
   const [permissions, setPermissions] = useState([]);
   const [feedbackList, setFeedbackList] = useState([]);
   const [jsonInput, setJsonInput] = useState('');
-  const [loadingData, setLoadingData] = useState(() =>
-    Boolean(window.sessionStorage.getItem('sevamitra_admin_token'))
-  );
+  const [loadingData, setLoadingData] = useState(() => Boolean(token));
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    if (token) return undefined;
+    let active = true;
+    adminSetupStatus()
+      .then((res) => {
+        if (!active) return;
+        const needed = Boolean(res?.needs_setup);
+        setNeedsSetup(needed);
+        if (needed) {
+          setView((prev) => (prev === 'forgot' ? 'forgot' : 'setup'));
+        }
+      })
+      .catch(() => {
+        /* Fallback to standard login if setup-status is unavailable */
+      });
+    return () => {
+      active = false;
+    };
+  }, [token]);
 
   const loadAll = useCallback(
     async (authToken) => {
@@ -92,20 +142,135 @@ export default function AdminPage() {
     setErrorMsg('');
     try {
       const resp = await adminLogin(username.trim(), password);
-      window.sessionStorage.setItem('sevamitra_admin_token', resp.access_token);
       setLoadingData(true);
-      setToken(resp.access_token);
+      loginAdmin(resp.access_token, resp.username || username.trim());
       setPassword('');
-    } catch {
-      setErrorMsg(t('admin.loginError'));
+    } catch (err) {
+      if (err?.response?.status === 429) {
+        const retrySec = Number(err.response?.headers?.['retry-after'] || 60);
+        const mins = Math.max(1, Math.ceil(retrySec / 60));
+        setErrorMsg(
+          t('admin.rateLimited', {
+            minutes: mins,
+            defaultValue: `Too many attempts. Try again in ${mins} minutes.`,
+          })
+        );
+      } else {
+        setErrorMsg(
+          t(
+            'admin.incorrectCredentials',
+            'Username or password is incorrect.'
+          )
+        );
+      }
     } finally {
       setLoggingIn(false);
     }
   }
 
+  async function handleForgotSubmit(event) {
+    event.preventDefault();
+    setSendingForgot(true);
+    setErrorMsg('');
+    try {
+      await adminForgotPassword(forgotEmail.trim());
+      setForgotSent(true);
+    } catch (err) {
+      if (err?.response?.status === 429) {
+        const retrySec = Number(err.response?.headers?.['retry-after'] || 60);
+        const mins = Math.max(1, Math.ceil(retrySec / 60));
+        setErrorMsg(
+          t('admin.rateLimited', {
+            minutes: mins,
+            defaultValue: `Too many attempts. Try again in ${mins} minutes.`,
+          })
+        );
+      } else {
+        setForgotSent(true);
+      }
+    } finally {
+      setSendingForgot(false);
+    }
+  }
+
+  async function handleSetupSubmit(event) {
+    event.preventDefault();
+    const errs = {};
+    if (setupUsername.trim().length < 3) {
+      errs.username = t('admin.usernameLabel', 'Username');
+    }
+    if (!setupEmail.includes('@') || !setupEmail.includes('.')) {
+      errs.email = t('admin.emailLabel', 'Email address');
+    }
+    const check = evaluatePassword(setupPassword);
+    if (!check.hasLength || !check.hasLetter || !check.hasNumber) {
+      errs.password = t('admin.ruleLength', 'At least 10 characters');
+    }
+    if (setupPassword !== setupConfirm) {
+      errs.confirm = t('admin.passwordsMismatch', 'Passwords do not match.');
+    }
+    setSetupErrors(errs);
+
+    if (errs.username) {
+      document.getElementById('setup-username')?.focus();
+      return;
+    }
+    if (errs.email) {
+      document.getElementById('setup-email')?.focus();
+      return;
+    }
+    if (errs.password) {
+      setupPassRef.current?.focus();
+      return;
+    }
+    if (errs.confirm) {
+      setupConfirmRef.current?.focus();
+      return;
+    }
+
+    setSettingUp(true);
+    setErrorMsg('');
+    try {
+      const resp = await adminSetup({
+        username: setupUsername.trim(),
+        email: setupEmail.trim(),
+        password: setupPassword,
+        setup_key: setupKey.trim(),
+      });
+      setNeedsSetup(false);
+      setStatusMsg(
+        t(
+          'admin.setupSuccess',
+          'Administrator account created and signed in.'
+        )
+      );
+      setLoadingData(true);
+      loginAdmin(resp.access_token, resp.username || setupUsername.trim());
+    } catch (err) {
+      const detail = err?.response?.data?.detail || '';
+      if (detail.toLowerCase().includes('disabled')) {
+        setErrorMsg(
+          t('admin.setupDisabled', 'Setup is disabled. Ask the system owner.')
+        );
+      } else if (err?.response?.status === 429) {
+        const retrySec = Number(err.response?.headers?.['retry-after'] || 60);
+        const mins = Math.max(1, Math.ceil(retrySec / 60));
+        setErrorMsg(
+          t('admin.rateLimited', {
+            minutes: mins,
+            defaultValue: `Too many attempts. Try again in ${mins} minutes.`,
+          })
+        );
+      } else {
+        setErrorMsg(detail || t('admin.error'));
+      }
+    } finally {
+      setSettingUp(false);
+    }
+  }
+
   function handleLogout() {
-    window.sessionStorage.removeItem('sevamitra_admin_token');
-    setToken('');
+    logoutAdmin();
     setSchemes([]);
     setPermissions([]);
     setFeedbackList([]);
@@ -179,43 +344,256 @@ export default function AdminPage() {
 
   if (!token) {
     return (
-      <div className={styles.loginWrap}>
+      <div className={styles.authGrid}>
         <section className={styles.card} aria-labelledby="admin-login-title">
-          <h1 id="admin-login-title" className={styles.title}>
-            {t('admin.title')}
-          </h1>
-          <p className={styles.subtitle}>{t('admin.loginSubtitle')}</p>
+          {view === 'setup' && needsSetup ? (
+            <>
+              <h1 id="admin-login-title" className={styles.title}>
+                {t('admin.setupTitle', 'Create the first admin account')}
+              </h1>
+              <p className={styles.subtitle}>
+                {t(
+                  'admin.setupSubtitle',
+                  'No administrator account exists yet. Set up the primary console account to get started.'
+                )}
+              </p>
 
-          <form className={styles.form} onSubmit={handleLogin}>
-            <FormField
-              id="admin-username"
-              label={t('admin.usernameLabel')}
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
+              <form
+                className={styles.form}
+                onSubmit={handleSetupSubmit}
+                noValidate
+              >
+                <FormField
+                  id="setup-username"
+                  label={t('admin.usernameLabel')}
+                  type="text"
+                  value={setupUsername}
+                  onChange={(e) => setSetupUsername(e.target.value)}
+                  error={setupErrors.username}
+                  required
+                />
 
-            <FormField
-              id="admin-password"
-              label={t('admin.passwordLabel')}
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+                <FormField
+                  id="setup-email"
+                  label={t('admin.emailLabel', 'Email address')}
+                  type="email"
+                  value={setupEmail}
+                  onChange={(e) => setSetupEmail(e.target.value)}
+                  error={setupErrors.email}
+                  required
+                />
 
-            {errorMsg && (
-              <Notice variant="warm" icon="alert" role="alert">
-                {errorMsg}
-              </Notice>
-            )}
+                <PasswordField
+                  id="setup-password"
+                  label={t('admin.passwordLabel')}
+                  value={setupPassword}
+                  onChange={(e) => setSetupPassword(e.target.value)}
+                  error={setupErrors.password}
+                  required
+                  autoComplete="new-password"
+                  inputRef={setupPassRef}
+                />
 
-            <div>
-              <Button type="submit" variant="primary" disabled={loggingIn}>
-                {loggingIn ? t('admin.loggingInButton') : t('admin.loginButton')}
-              </Button>
-            </div>
-          </form>
+                <PasswordStrength password={setupPassword} />
+
+                <PasswordField
+                  id="setup-confirm"
+                  label={t('admin.confirmPasswordLabel', 'Confirm password')}
+                  value={setupConfirm}
+                  onChange={(e) => setSetupConfirm(e.target.value)}
+                  error={setupErrors.confirm}
+                  required
+                  autoComplete="new-password"
+                  inputRef={setupConfirmRef}
+                />
+
+                <FormField
+                  id="setup-key"
+                  label={t('admin.setupKeyLabel', 'Setup key')}
+                  type="password"
+                  value={setupKey}
+                  onChange={(e) => setSetupKey(e.target.value)}
+                  helper={t(
+                    'admin.setupKeyHelper',
+                    'Required in production (ADMIN_SETUP_KEY). Optional in local development if unset.'
+                  )}
+                />
+
+                {errorMsg && (
+                  <Notice variant="warm" icon="alert" role="alert">
+                    {errorMsg}
+                  </Notice>
+                )}
+
+                <div>
+                  <Button type="submit" variant="primary" disabled={settingUp}>
+                    {settingUp && <span className={styles.spinner} aria-hidden="true" />}
+                    <span>
+                      {settingUp
+                        ? t('admin.creatingAdminButton', 'Creating account...')
+                        : t('admin.createAdminButton', 'Create admin account')}
+                    </span>
+                  </Button>
+                </div>
+              </form>
+            </>
+          ) : view === 'forgot' ? (
+            <>
+              <h1 id="admin-login-title" className={styles.title}>
+                {t('admin.forgotTitle', 'Reset your password')}
+              </h1>
+              <p className={styles.subtitle}>
+                {t(
+                  'admin.forgotSubtitle',
+                  'Enter the email address associated with your administrator account.'
+                )}
+              </p>
+
+              <form className={styles.form} onSubmit={handleForgotSubmit}>
+                <FormField
+                  id="forgot-email"
+                  label={t('admin.emailLabel', 'Email address')}
+                  type="email"
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                  required
+                />
+
+                {forgotSent && (
+                  <Notice variant="success" icon="check" role="status">
+                    {t(
+                      'admin.forgotSuccess',
+                      'If an account exists for that email, a reset link has been sent.'
+                    )}
+                  </Notice>
+                )}
+
+                {errorMsg && (
+                  <Notice variant="warm" icon="alert" role="alert">
+                    {errorMsg}
+                  </Notice>
+                )}
+
+                <div className={styles.actionsRow}>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    disabled={sendingForgot}
+                  >
+                    {sendingForgot && <span className={styles.spinner} aria-hidden="true" />}
+                    <span>
+                      {sendingForgot
+                        ? t('admin.sendingResetButton', 'Sending...')
+                        : t('admin.sendResetButton', 'Send reset link')}
+                    </span>
+                  </Button>
+                  <button
+                    type="button"
+                    className={styles.linkBtn}
+                    onClick={() => {
+                      setErrorMsg('');
+                      setForgotSent(false);
+                      setView('login');
+                    }}
+                  >
+                    {t('admin.backToSignIn', 'Back to sign in')}
+                  </button>
+                </div>
+              </form>
+            </>
+          ) : (
+            <>
+              <h1 id="admin-login-title" className={styles.title}>
+                {t('admin.title')}
+              </h1>
+              <p className={styles.subtitle}>{t('admin.loginSubtitle')}</p>
+
+              <form className={styles.form} onSubmit={handleLogin}>
+                <FormField
+                  id="admin-username"
+                  label={t('admin.usernameLabel')}
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                />
+
+                <PasswordField
+                  id="admin-password"
+                  label={t('admin.passwordLabel')}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                />
+
+                <div className={styles.forgotRow}>
+                  <button
+                    type="button"
+                    className={styles.linkBtn}
+                    onClick={() => {
+                      setErrorMsg('');
+                      setForgotSent(false);
+                      setView('forgot');
+                    }}
+                  >
+                    {t('admin.forgotLink', 'Forgot password?')}
+                  </button>
+                </div>
+
+                {errorMsg && (
+                  <Notice variant="warm" icon="alert" role="alert">
+                    {errorMsg}
+                  </Notice>
+                )}
+
+                <div>
+                  <Button type="submit" variant="primary" disabled={loggingIn}>
+                    {loggingIn && <span className={styles.spinner} aria-hidden="true" />}
+                    <span>
+                      {loggingIn
+                        ? t('admin.loggingInButton')
+                        : t('admin.loginButton')}
+                    </span>
+                  </Button>
+                </div>
+              </form>
+            </>
+          )}
         </section>
+
+        <aside className={styles.infoCard}>
+          <h2 className={styles.infoTitle}>
+            {t('admin.consoleInfoTitle', 'What you can do in the console')}
+          </h2>
+          <ul className={styles.infoList}>
+            <li>
+              <Icon name="check" size={20} />
+              <span>
+                {t(
+                  'admin.consoleInfo1',
+                  'Manage schemes and verify sample or official scheme records'
+                )}
+              </span>
+            </li>
+            <li>
+              <Icon name="check" size={20} />
+              <span>
+                {t(
+                  'admin.consoleInfo2',
+                  'Manage local rules, NOCs, and permissions'
+                )}
+              </span>
+            </li>
+            <li>
+              <Icon name="check" size={20} />
+              <span>
+                {t(
+                  'admin.consoleInfo3',
+                  'Review and resolve citizen feedback'
+                )}
+              </span>
+            </li>
+          </ul>
+        </aside>
       </div>
     );
   }

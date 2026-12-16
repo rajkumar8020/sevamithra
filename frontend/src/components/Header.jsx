@@ -6,13 +6,12 @@ import TextSizeControl from './ui/TextSizeControl';
 import { ScrollProgressBar } from './ui/ScrollUtilities';
 import styles from './Header.module.css';
 
-const NAV_ITEMS = [
+const PUBLIC_NAV_ITEMS = [
   { to: '/', labelKey: 'nav.home', icon: 'home', end: true },
   { to: '/results', labelKey: 'nav.results', icon: 'list' },
   { to: '/checklist', labelKey: 'nav.checklist', icon: 'checklist' },
   { to: '/action-plan', labelKey: 'nav.actionPlan', icon: 'route' },
   { to: '/feedback', labelKey: 'nav.feedback', icon: 'message' },
-  { to: '/admin', labelKey: 'nav.admin', icon: 'shield' },
 ];
 
 const LANG_OPTIONS = [
@@ -23,7 +22,16 @@ const LANG_OPTIONS = [
 
 export default function Header() {
   const { t } = useTranslation();
-  const { language, changeLanguage } = useAppContext();
+  const { language, changeLanguage, adminToken, adminUsername, logoutAdmin } =
+    useAppContext();
+
+  const isSignedIn = Boolean(adminToken);
+  const navItems = isSignedIn
+    ? [
+        ...PUBLIC_NAV_ITEMS,
+        { to: '/admin', labelKey: 'nav.admin', icon: 'shield' },
+      ]
+    : PUBLIC_NAV_ITEMS;
 
   return (
     <header className={styles.header}>
@@ -74,7 +82,7 @@ export default function Header() {
             aria-label={t('app.name')}
             className={styles.nav}
           >
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -90,18 +98,49 @@ export default function Header() {
               </NavLink>
             ))}
 
-            <NavLink
-              to="/onboarding"
-              className={({ isActive }) =>
-                isActive
-                  ? `${styles.profileBtn} ${styles.profileBtnActive}`
-                  : styles.profileBtn
-              }
-            >
-              <Icon name="user" size={20} />
-              <span>{t('nav.onboarding')}</span>
-              <Icon name="chevronRight" size={18} />
-            </NavLink>
+            <div className={styles.rightActions}>
+              <NavLink
+                to="/onboarding"
+                className={({ isActive }) =>
+                  isActive
+                    ? `${styles.profileBtn} ${styles.profileBtnActive}`
+                    : styles.profileBtn
+                }
+              >
+                <Icon name="user" size={20} />
+                <span>{t('nav.onboarding')}</span>
+                <Icon name="chevronRight" size={18} />
+              </NavLink>
+
+              {isSignedIn ? (
+                <>
+                  <span className={styles.userChip}>
+                    <Icon name="shield" size={18} />
+                    <span>{adminUsername || 'admin'}</span>
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.logoutBtn}
+                    onClick={logoutAdmin}
+                  >
+                    <Icon name="logout" size={18} />
+                    <span>{t('admin.headerLogout', 'Logout')}</span>
+                  </button>
+                </>
+              ) : (
+                <NavLink
+                  to="/admin"
+                  className={({ isActive }) =>
+                    isActive
+                      ? `${styles.loginBtn} ${styles.profileBtnActive}`
+                      : styles.loginBtn
+                  }
+                >
+                  <Icon name="user" size={20} />
+                  <span>{t('admin.headerLogin', 'Login')}</span>
+                </NavLink>
+              )}
+            </div>
           </nav>
         </div>
       </div>

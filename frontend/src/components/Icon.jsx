@@ -253,6 +253,30 @@ export default function Icon({ name, size = 20, className = '' }) {
           <path d="m6 11 6-6 6 6" />
         </svg>
       );
+    case 'eye':
+      return (
+        <svg {...shared}>
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      );
+    case 'eyeOff':
+      return (
+        <svg {...shared}>
+          <path d="M3 3l18 18" />
+          <path d="M10.6 10.6a3 3 0 0 0 4.2 4.2" />
+          <path d="M9.9 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.4" />
+          <path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10.4 10.4 0 0 0 4.4-.9" />
+        </svg>
+      );
+    case 'logout':
+      return (
+        <svg {...shared}>
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <path d="m16 17 5-5-5-5" />
+          <path d="M21 12H9" />
+        </svg>
+      );
     default:
       return null;
   }

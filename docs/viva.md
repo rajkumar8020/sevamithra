@@ -93,3 +93,23 @@
 
 ### Q25. If an interviewer asks you to prove eligibility cannot be hallucinated by the AI, where do you point?
 **Answer:** `services/eligibility.py` evaluates every rule deterministically in Python (`equals`, `not_equals`, `in`, `gte`, `lte`, `between`, `is_true`), `nodes/eligibility.py` executes it inside LangGraph before `explanation`, and `tests/unit/test_eligibility.py` tests every operator, inclusive boundary, boolean guard, and missing-field case.
+
+
+---
+
+## Admin Auth, Reset Tokens & First-Run Setup
+
+### Q26. How are password reset tokens protected if the database is leaked?
+**Answer:** Only the **SHA-256 hex digest** (`token_hash`) of the 32-byte `secrets.token_urlsafe(32)` token is stored in `password_reset_tokens` (`core/auth.py`). Even with read access to SQLite, an attacker cannot reconstruct the raw token needed by `POST /api/admin/password/reset`.
+
+### Q27. How do you prevent password reset links from being reused, guessed, or leaked in browser history/referrers?
+**Answer:** Tokens expire in 15 minutes (`expires_at`), are marked `used_at` on first use and when any newer reset is requested, and are rate-limited (`5/hour` per IP, `3/hour` per email, `10/hour` on reset). On the frontend, `ResetPasswordPage.jsx` sets `<meta name="referrer" content="no-referrer">` and strips `?token=` from the URL bar with `window.history.replaceState`.
+
+### Q28. What prevents an attacker from enumerating admin emails or usernames via Forgot Password or Login?
+**Answer:** `POST /api/admin/password/forgot` always returns the exact same `200` message (`"If an account exists for that email, a reset link has been sent."`) and performs dummy token work when an email is absent; `POST /api/admin/login` always returns `"Username or password is incorrect."` without indicating which field failed.
+
+### Q29. What happens to active admin sessions after a password reset?
+**Answer:** Every `AdminUser` tracks `password_changed_at`, and every JWT includes `issued_ts`. `require_admin` rejects any JWT whose `issued_ts < password_changed_at`, immediately revoking all prior sessions upon password change.
+
+### Q30. How is the first-time admin setup protected against race conditions and unauthorized takeover?
+**Answer:** `POST /api/admin/setup` validates `ADMIN_SETUP_KEY` using constant-time `hmac.compare_digest` (and disables setup completely in production if `ADMIN_SETUP_KEY` is unset), checks and inserts inside a database transaction (`409 Conflict` if any admin already exists), and enforces the server-side password policy (`>=10` chars, letter, number).

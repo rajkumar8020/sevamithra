@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import { AppProvider } from './context/AppContext';
 import ActionPlanPage from './pages/ActionPlanPage';
 import AdminPage from './pages/AdminPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
 import ChecklistPage from './pages/ChecklistPage';
 import FeedbackPage from './pages/FeedbackPage';
 import HomePage from './pages/HomePage';
@@ -22,6 +23,7 @@ export function AppRoutes() {
         <Route path="action-plan" element={<ActionPlanPage />} />
         <Route path="feedback" element={<FeedbackPage />} />
         <Route path="admin" element={<AdminPage />} />
+        <Route path="admin/reset-password" element={<ResetPasswordPage />} />
       </Route>
     </Routes>
   );

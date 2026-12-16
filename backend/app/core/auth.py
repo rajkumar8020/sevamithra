@@ -1,3 +1,6 @@
+import hashlib
+import re
+import secrets
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
@@ -5,11 +8,20 @@ import bcrypt
 import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
+from app.db.session import get_db
+from app.models.admin import AdminUser
 
 _bearer_scheme = HTTPBearer(auto_error=False)
 _cached_hashes: dict[str, bytes] = {}
+
+
+def _as_utc(dt: datetime) -> datetime:
+    """Normalize naive SQLite datetimes to UTC."""
+    return dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt
 
 
 def hash_password(plain_password: str) -> str:
@@ -25,12 +37,57 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     )
 
 
+def validate_password_policy(password: str) -> None:
+    """Enforce server-side password complexity: >=10 chars, 1 letter, 1 digit."""
+    if len(password) < 10:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must be at least 10 characters long.",
+        )
+    if not re.search(r"[A-Za-z]", password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must contain at least one letter.",
+        )
+    if not re.search(r"\d", password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must contain at least one number.",
+        )
+
+
+def generate_reset_token() -> tuple[str, str]:
+    """Return (raw_token, sha256_hex_hash) for single-use password reset."""
+    raw = secrets.token_urlsafe(32)
+    return raw, hash_reset_token(raw)
+
+
+def hash_reset_token(raw_token: str) -> str:
+    """Return SHA-256 hex digest of a raw reset token."""
+    return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
+
+
 def verify_admin_credentials(
     username: str,
     password: str,
     settings: Settings,
+    db: Session | None = None,
 ) -> bool:
-    """Validate admin username and password against bcrypt hash."""
+    """Validate admin username/password against DB first, then .env fallback if DB has no admins."""
+    if db is not None:
+        has_any = db.execute(select(AdminUser.id).limit(1)).first() is not None
+        if has_any:
+            user = (
+                db.execute(select(AdminUser).where(AdminUser.username == username))
+                .scalars()
+                .first()
+            )
+            if user is None:
+                # Constant-ish work so unknown usernames don't short-circuit visibly.
+                verify_password(password, hash_password("dummy-timing-guard"))
+                return False
+            return verify_password(password, user.password_hash)
+
     if username != settings.admin_username:
         return False
 
@@ -50,6 +107,7 @@ def create_admin_token(username: str, settings: Settings) -> str:
         "sub": username,
         "role": "admin",
         "iat": now,
+        "issued_ts": now.timestamp(),
         "exp": now + timedelta(minutes=settings.admin_token_expire_minutes),
     }
     return jwt.encode(payload, settings.admin_jwt_secret, algorithm="HS256")
@@ -58,8 +116,9 @@ def create_admin_token(username: str, settings: Settings) -> str:
 def require_admin(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer_scheme)],
     settings: Annotated[Settings, Depends(get_settings)],
+    db: Annotated[Session, Depends(get_db)],
 ) -> str:
-    """FastAPI dependency enforcing a valid, non-expired admin Bearer JWT."""
+    """FastAPI dependency enforcing a valid, non-expired, non-revoked admin Bearer JWT."""
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -88,4 +147,15 @@ def require_admin(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Insufficient permissions.",
         )
-    return str(payload["sub"])
+
+    username = str(payload["sub"])
+    user = db.execute(select(AdminUser).where(AdminUser.username == username)).scalars().first()
+    if user is not None and user.password_changed_at is not None:
+        issued_ts = float(payload.get("issued_ts") or payload.get("iat") or 0)
+        if issued_ts < _as_utc(user.password_changed_at).timestamp():
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Session revoked after password change.",
+            )
+
+    return username
