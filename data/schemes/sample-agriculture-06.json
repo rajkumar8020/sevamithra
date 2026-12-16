@@ -1,0 +1,35 @@
+{
+  "id": "sample-agriculture-06",
+  "name": "SAMPLE Farmer Cold Storage Subsidy",
+  "is_sample": true,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "Sample advisory benefit for cold storage subsidy (central level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "Occupation is farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Age is 18 or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land record / Pattadar passbook",
+    "Soil / crop cycle record",
+    "Farmer group or residency proof"
+  ],
+  "steps": [
+    "Collect your land and cropping details for Farmer Cold Storage Subsidy.",
+    "Submit the application through the Mandal Agriculture Office or official portal.",
+    "Collect inputs or support per verification schedule."
+  ],
+  "source_url": "https://example.gov.in/sample-agriculture-06",
+  "last_verified": "2026-12-16"
+}

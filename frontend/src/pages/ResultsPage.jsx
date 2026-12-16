@@ -11,6 +11,7 @@ export default function ResultsPage() {
   const { lastChatResult } = useAppContext();
 
   const [category, setCategory] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
   const [schemes, setSchemes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
@@ -41,6 +42,17 @@ export default function ResultsPage() {
     setCategory(nextCategory);
   }
 
+  const normalizedQuery = searchTerm.trim().toLowerCase();
+  const filteredSchemes = normalizedQuery
+    ? schemes.filter((item) => {
+        const haystack =
+          `${item.name} ${item.benefit} ${item.category} ${item.level}`.toLowerCase();
+        return normalizedQuery
+          .split(/\s+/)
+          .every((word) => haystack.includes(word));
+      })
+    : schemes;
+
   return (
     <div className={styles.container}>
       <section className={styles.headerCard}>
@@ -49,26 +61,49 @@ export default function ResultsPage() {
           <p className={styles.subtitle}>{t('results.subtitle')}</p>
         </div>
 
-        <div className={styles.filterGroup}>
-          <label htmlFor="category-filter" className={styles.filterLabel}>
-            {t('results.filterLabel')}
-          </label>
-          <select
-            id="category-filter"
-            className={styles.select}
-            value={category}
-            onChange={(e) => handleCategoryChange(e.target.value)}
-          >
-            <option value="">{t('scheme.category.all')}</option>
-            <option value="agriculture">{t('scheme.category.agriculture')}</option>
-            <option value="education">{t('scheme.category.education')}</option>
-            <option value="women">{t('scheme.category.women')}</option>
-            <option value="senior_citizens">{t('scheme.category.senior_citizens')}</option>
-          </select>
+        <div className={styles.filtersRow}>
+          <div className={styles.filterGroup}>
+            <label htmlFor="results-search" className={styles.filterLabel}>
+              {t('results.searchLabel', 'Search by keyword')}
+            </label>
+            <input
+              id="results-search"
+              type="search"
+              className={styles.select}
+              placeholder={t(
+                'results.searchPlaceholder',
+                'Filter schemes by name or topic...'
+              )}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+
+          <div className={styles.filterGroup}>
+            <label htmlFor="category-filter" className={styles.filterLabel}>
+              {t('results.filterLabel')}
+            </label>
+            <select
+              id="category-filter"
+              className={styles.select}
+              value={category}
+              onChange={(e) => handleCategoryChange(e.target.value)}
+            >
+              <option value="">{t('scheme.category.all')}</option>
+              <option value="agriculture">
+                {t('scheme.category.agriculture')}
+              </option>
+              <option value="education">{t('scheme.category.education')}</option>
+              <option value="women">{t('scheme.category.women')}</option>
+              <option value="senior_citizens">
+                {t('scheme.category.senior_citizens')}
+              </option>
+            </select>
+          </div>
         </div>
       </section>
 
-      {lastChatResult?.schemes?.length > 0 && !category && (
+      {lastChatResult?.schemes?.length > 0 && !category && !normalizedQuery && (
         <section className={styles.list} aria-labelledby="matched-heading">
           <h2 id="matched-heading" className={styles.sectionTitle}>
             {t('results.matchedSection')}
@@ -81,7 +116,7 @@ export default function ResultsPage() {
 
       <section className={styles.list} aria-labelledby="catalog-heading">
         <h2 id="catalog-heading" className={styles.sectionTitle}>
-          {t('results.catalogSection')}
+          {t('results.catalogSection')} ({filteredSchemes.length})
         </h2>
 
         {loading && (
@@ -98,13 +133,13 @@ export default function ResultsPage() {
           </Notice>
         )}
 
-        {!loading && !errorMsg && schemes.length === 0 && (
+        {!loading && !errorMsg && filteredSchemes.length === 0 && (
           <div className={styles.emptyCard}>{t('results.empty')}</div>
         )}
 
         {!loading &&
           !errorMsg &&
-          schemes.map((scheme) => (
+          filteredSchemes.map((scheme) => (
             <SchemeCard key={scheme.id} scheme={scheme} />
           ))}
       </section>

@@ -1,0 +1,35 @@
+{
+  "id": "sample-agriculture-04",
+  "name": "SAMPLE Farmer Soil Health Card Assistance",
+  "is_sample": true,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "Sample advisory benefit for soil health card assistance (central level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "Occupation is farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Age is 18 or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land record / Pattadar passbook",
+    "Soil / crop cycle record",
+    "Farmer group or residency proof"
+  ],
+  "steps": [
+    "Collect your land and cropping details for Farmer Soil Health Card Assistance.",
+    "Submit the application through the Mandal Agriculture Office or official portal.",
+    "Collect inputs or support per verification schedule."
+  ],
+  "source_url": "https://example.gov.in/sample-agriculture-04",
+  "last_verified": "2026-12-16"
+}

@@ -208,12 +208,20 @@ export default function HomePage() {
                 {t('home.openFullResults')}
               </Button>
               {matchedIdsParam && (
-                <Button
-                  variant="secondary"
-                  to={`/checklist?schemes=${encodeURIComponent(matchedIdsParam)}`}
-                >
-                  {t('home.openChecklist')}
-                </Button>
+                <>
+                  <Button
+                    variant="secondary"
+                    to={`/checklist?schemes=${encodeURIComponent(matchedIdsParam)}`}
+                  >
+                    {t('home.openChecklist')}
+                  </Button>
+                  <Button
+                    variant="primary"
+                    to={`/action-plan?schemes=${encodeURIComponent(matchedIdsParam)}`}
+                  >
+                    {t('home.buildPlanButton', 'View step-by-step plan')}
+                  </Button>
+                </>
               )}
             </div>
           </div>

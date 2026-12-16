@@ -30,8 +30,62 @@ def build_scheme_passage(scheme: Scheme) -> str:
     )
 
 
+_STOP_WORDS = frozenset(
+    {
+        "i",
+        "am",
+        "a",
+        "an",
+        "the",
+        "is",
+        "are",
+        "was",
+        "were",
+        "for",
+        "and",
+        "or",
+        "to",
+        "in",
+        "of",
+        "on",
+        "at",
+        "by",
+        "from",
+        "with",
+        "about",
+        "as",
+        "my",
+        "me",
+        "we",
+        "our",
+        "you",
+        "your",
+        "this",
+        "that",
+        "want",
+        "need",
+        "needs",
+        "looking",
+        "find",
+        "search",
+        "show",
+        "give",
+        "get",
+        "please",
+        "help",
+        "scheme",
+        "schemes",
+        "sample",
+        "level",
+        "benefit",
+        "eligibility",
+        "documents",
+    }
+)
+
+
 def _tokenize(text: str) -> set[str]:
-    return set(extract_multilingual_tokens(text))
+    return set(extract_multilingual_tokens(text)) - _STOP_WORDS
 
 
 class SchemeVectorStore:
@@ -114,23 +168,67 @@ class SchemeVectorStore:
         metas = raw["metadatas"][0]
         distances = raw["distances"][0]
         query_tokens = _tokenize(query)
+        clean_phrase = " ".join(
+            t for t in extract_multilingual_tokens(query) if t not in _STOP_WORDS
+        )
 
         ranked: list[RetrievedScheme] = []
         for scheme_id, doc, meta, dist in zip(ids, docs, metas, distances, strict=True):
             # Chroma cosine distance is in [0, 2]; convert to [0, 1] similarity.
             vector_sim = max(0.0, min(1.0, 1.0 - (dist / 2.0)))
             doc_tokens = _tokenize(doc)
-            overlap = len(query_tokens & doc_tokens)
-            lexical_bonus = min(0.25, overlap * 0.05)
-            category_bonus = 0.25 if category and meta.get("category") == category else 0.0
+            name_text = str(meta.get("name", ""))
+            name_tokens = _tokenize(name_text)
 
-            combined = round(min(1.0, vector_sim * 0.6 + lexical_bonus + category_bonus), 4)
+            name_hits = len(query_tokens & name_tokens)
+            doc_hits = len(query_tokens & doc_tokens)
+            phrase_match = bool(
+                clean_phrase and len(clean_phrase) >= 4 and clean_phrase in name_text.lower()
+            )
+
+            # Strict accuracy guard: if user entered meaningful keywords and zero match
+            # name/doc/phrase (and vector similarity isn't very high), skip unrelated items.
+            if (
+                query_tokens
+                and not phrase_match
+                and name_hits == 0
+                and doc_hits == 0
+                and vector_sim < 0.72
+            ):
+                continue
+
+            denom = max(len(query_tokens), 1)
+            name_coverage = name_hits / denom
+            doc_coverage = doc_hits / denom
+            phrase_bonus = 0.25 if phrase_match else 0.0
+            category_bonus = (
+                0.10
+                if category
+                and meta.get("category") == category
+                and (doc_hits > 0 or name_hits > 0 or not query_tokens)
+                else 0.0
+            )
+
+            combined = round(
+                min(
+                    1.0,
+                    vector_sim * 0.25
+                    + name_coverage * 0.45
+                    + doc_coverage * 0.25
+                    + phrase_bonus
+                    + category_bonus,
+                ),
+                4,
+            )
+
             reason_parts = []
-            if category and meta.get("category") == category:
-                reason_parts.append(f"Matches {category} category")
-            if overlap > 0:
-                matched_terms = sorted(query_tokens & doc_tokens)[:3]
-                reason_parts.append(f"Relevant keywords: {', '.join(matched_terms)}")
+            if phrase_match:
+                reason_parts.append("Direct match to your search")
+            if name_hits > 0 or doc_hits > 0:
+                matched_terms = sorted(query_tokens & (name_tokens | doc_tokens))[:4]
+                reason_parts.append(f"Matched terms: {', '.join(matched_terms)}")
+            if category and meta.get("category") == category and reason_parts:
+                reason_parts.append(f"Category: {category}")
             if not reason_parts:
                 reason_parts.append("Semantic match to your query")
 

@@ -1,0 +1,34 @@
+{
+  "id": "sample-social-welfare-17",
+  "name": "SAMPLE Senior Citizen Senior Skill and Hobby Grant",
+  "is_sample": true,
+  "level": "state",
+  "category": "senior_citizens",
+  "benefit": "Sample advisory benefit for senior skill and hobby grant (state level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "senior_citizen",
+      "label": "Occupation is senior_citizen"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 60,
+      "label": "Age is 60 or older"
+    }
+  ],
+  "documents": [
+    "Senior citizen age proof",
+    "Telangana residence proof",
+    "Declaration / application form"
+  ],
+  "steps": [
+    "Review support details for Senior Citizen Senior Skill and Hobby Grant.",
+    "Enroll through the Senior Citizen Welfare desk or local community centre.",
+    "Follow updates using your registration receipt."
+  ],
+  "source_url": "https://example.gov.in/sample-social-welfare-17",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "sample-social-welfare-21",
+  "name": "SAMPLE Senior Citizen Wheelchair and Walker Grant",
+  "is_sample": true,
+  "level": "state",
+  "category": "senior_citizens",
+  "benefit": "Sample advisory benefit for wheelchair and walker grant (state level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "senior_citizen",
+      "label": "Occupation is senior_citizen"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 60,
+      "label": "Age is 60 or older"
+    }
+  ],
+  "documents": [
+    "Senior citizen age proof",
+    "Medical evaluation or specialist prescription",
+    "Telangana residence proof",
+    "Family income certificate"
+  ],
+  "steps": [
+    "Obtain a government clinic or district hospital checkup note for Senior Citizen Wheelchair and Walker Grant.",
+    "Submit the request at the district medical camp or Welfare office.",
+    "Collect assistive device or medical support on the scheduled date."
+  ],
+  "source_url": "https://example.gov.in/sample-social-welfare-21",
+  "last_verified": "2026-12-16"
+}

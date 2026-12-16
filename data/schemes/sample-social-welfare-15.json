@@ -1,0 +1,34 @@
+{
+  "id": "sample-social-welfare-15",
+  "name": "SAMPLE Senior Citizen Community Kitchen Meal Pass",
+  "is_sample": true,
+  "level": "state",
+  "category": "senior_citizens",
+  "benefit": "Sample advisory benefit for community kitchen meal pass (state level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "senior_citizen",
+      "label": "Occupation is senior_citizen"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 60,
+      "label": "Age is 60 or older"
+    }
+  ],
+  "documents": [
+    "Senior citizen age proof",
+    "Telangana residence proof",
+    "Declaration / application form"
+  ],
+  "steps": [
+    "Review support details for Senior Citizen Community Kitchen Meal Pass.",
+    "Enroll through the Senior Citizen Welfare desk or local community centre.",
+    "Follow updates using your registration receipt."
+  ],
+  "source_url": "https://example.gov.in/sample-social-welfare-15",
+  "last_verified": "2026-12-16"
+}

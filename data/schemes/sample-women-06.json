@@ -1,0 +1,35 @@
+{
+  "id": "sample-women-06",
+  "name": "SAMPLE Women Dairy and Livestock Grant",
+  "is_sample": true,
+  "level": "central",
+  "category": "women",
+  "benefit": "Sample advisory benefit for dairy and livestock grant (central level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "woman",
+      "label": "Occupation is woman"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Age is 18 or older"
+    }
+  ],
+  "documents": [
+    "Applicant identity proof",
+    "SHG or cooperative membership certificate",
+    "Small enterprise activity note",
+    "Telangana residence proof"
+  ],
+  "steps": [
+    "Prepare a short unit activity note for Women Dairy and Livestock Grant.",
+    "Submit through your Mandal Samakhya / SHG federation or Women Welfare office.",
+    "Track sanction status and training schedule."
+  ],
+  "source_url": "https://example.gov.in/sample-women-06",
+  "last_verified": "2026-12-16"
+}

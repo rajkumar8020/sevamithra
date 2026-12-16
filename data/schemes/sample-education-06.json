@@ -1,0 +1,38 @@
+{
+  "id": "sample-education-06",
+  "name": "SAMPLE Student Coaching Fee Reimbursement",
+  "is_sample": true,
+  "level": "central",
+  "category": "education",
+  "benefit": "Sample advisory benefit for coaching fee reimbursement (central level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "student",
+      "label": "Occupation is student"
+    },
+    {
+      "field": "age",
+      "op": "between",
+      "value": [
+        16,
+        35
+      ],
+      "label": "Age is between 16 and 35"
+    }
+  ],
+  "documents": [
+    "Student identity proof",
+    "Institution admission or bonafide letter",
+    "Fee or hostel allotment receipt",
+    "Family income certificate"
+  ],
+  "steps": [
+    "Collect admission and fee receipts required for Student Coaching Fee Reimbursement.",
+    "Register on the education scholarship portal within the academic cycle.",
+    "Track institution verification and sanction status online."
+  ],
+  "source_url": "https://example.gov.in/sample-education-06",
+  "last_verified": "2026-12-16"
+}

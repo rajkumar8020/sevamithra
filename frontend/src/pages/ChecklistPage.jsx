@@ -15,6 +15,7 @@ export default function ChecklistPage() {
   const { lastChatResult } = useAppContext();
 
   const [allSchemes, setAllSchemes] = useState([]);
+  const [filterText, setFilterText] = useState('');
   const [selectedIds, setSelectedIds] = useState(() => {
     const fromQuery = searchParams.get('schemes');
     if (fromQuery) {
@@ -148,17 +149,41 @@ export default function ChecklistPage() {
                 <Icon name="book" size={22} />
                 <span>{t('checklist.schemeSelectorTitle')}</span>
               </h2>
+              <input
+                type="search"
+                className={styles.filterInput}
+                aria-label={t('results.searchLabel', 'Search by keyword')}
+                placeholder={t(
+                  'results.searchPlaceholder',
+                  'Filter schemes by name or topic...'
+                )}
+                value={filterText}
+                onChange={(e) => setFilterText(e.target.value)}
+              />
               <div className={styles.schemeSelector}>
-                {allSchemes.map((scheme) => (
-                  <label key={scheme.id} className={styles.schemeOption}>
-                    <input
-                      type="checkbox"
-                      checked={selectedIds.includes(scheme.id)}
-                      onChange={() => toggleScheme(scheme.id)}
-                    />
-                    <span>{scheme.name}</span>
-                  </label>
-                ))}
+                {[...allSchemes]
+                  .sort((a, b) => {
+                    const aSel = selectedIds.includes(a.id) ? 0 : 1;
+                    const bSel = selectedIds.includes(b.id) ? 0 : 1;
+                    return aSel - bSel;
+                  })
+                  .filter((scheme) => {
+                    const q = filterText.trim().toLowerCase();
+                    if (!q) return true;
+                    return `${scheme.name} ${scheme.category}`
+                      .toLowerCase()
+                      .includes(q);
+                  })
+                  .map((scheme) => (
+                    <label key={scheme.id} className={styles.schemeOption}>
+                      <input
+                        type="checkbox"
+                        checked={selectedIds.includes(scheme.id)}
+                        onChange={() => toggleScheme(scheme.id)}
+                      />
+                      <span>{scheme.name}</span>
+                    </label>
+                  ))}
               </div>
             </section>
           )}

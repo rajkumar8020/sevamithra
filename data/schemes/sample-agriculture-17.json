@@ -1,0 +1,35 @@
+{
+  "id": "sample-agriculture-17",
+  "name": "SAMPLE Farmer Tractor Custom Hiring Aid",
+  "is_sample": true,
+  "level": "state",
+  "category": "agriculture",
+  "benefit": "Sample advisory benefit for tractor custom hiring aid (state level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "Occupation is farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Age is 18 or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land record / Pattadar passbook",
+    "Equipment or layout quotation",
+    "Water/electricity connection note"
+  ],
+  "steps": [
+    "Prepare your land passbook and quotation for Farmer Tractor Custom Hiring Aid.",
+    "Apply via the Agriculture Department portal or local Rythu Vedika / Mandal office.",
+    "Complete field verification and track subsidy sanction via acknowledgement ID."
+  ],
+  "source_url": "https://example.gov.in/sample-agriculture-17",
+  "last_verified": "2026-12-16"
+}

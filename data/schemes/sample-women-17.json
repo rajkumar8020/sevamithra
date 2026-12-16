@@ -1,0 +1,35 @@
+{
+  "id": "sample-women-17",
+  "name": "SAMPLE Women Anganwadi Helper Welfare",
+  "is_sample": true,
+  "level": "state",
+  "category": "women",
+  "benefit": "Sample advisory benefit for anganwadi helper welfare (state level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "woman",
+      "label": "Occupation is woman"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Age is 18 or older"
+    }
+  ],
+  "documents": [
+    "Applicant identity proof",
+    "Mother & Child Protection (MCP) health card",
+    "Telangana residence proof",
+    "Hospital or PHC checkup record"
+  ],
+  "steps": [
+    "Register at your nearest Anganwadi or PHC for Women Anganwadi Helper Welfare.",
+    "Submit antenatal / health checkup records with residence proof.",
+    "Receive scheduled advisory support instalments after verification."
+  ],
+  "source_url": "https://example.gov.in/sample-women-17",
+  "last_verified": "2026-12-16"
+}

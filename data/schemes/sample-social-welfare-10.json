@@ -1,0 +1,35 @@
+{
+  "id": "sample-social-welfare-10",
+  "name": "SAMPLE Senior Citizen Dental and Prosthetic Support",
+  "is_sample": true,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "Sample advisory benefit for dental and prosthetic support (central level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "senior_citizen",
+      "label": "Occupation is senior_citizen"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 60,
+      "label": "Age is 60 or older"
+    }
+  ],
+  "documents": [
+    "Senior citizen age proof",
+    "Medical evaluation or specialist prescription",
+    "Telangana residence proof",
+    "Family income certificate"
+  ],
+  "steps": [
+    "Obtain a government clinic or district hospital checkup note for Senior Citizen Dental and Prosthetic Support.",
+    "Submit the request at the district medical camp or Welfare office.",
+    "Collect assistive device or medical support on the scheduled date."
+  ],
+  "source_url": "https://example.gov.in/sample-social-welfare-10",
+  "last_verified": "2026-12-16"
+}

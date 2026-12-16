@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router';
 import {
   createActionPlan,
   fetchSchemes,
@@ -15,14 +16,23 @@ import styles from './ActionPlanPage.module.css';
 
 export default function ActionPlanPage() {
   const { t, i18n } = useTranslation();
+  const [searchParams] = useSearchParams();
   const { lastChatResult } = useAppContext();
+  const querySchemeIds = searchParams.get('schemes');
 
   const [schemes, setSchemes] = useState([]);
-  const [selectedIds, setSelectedIds] = useState(() =>
-    lastChatResult?.schemes?.length
+  const [filterText, setFilterText] = useState('');
+  const [selectedIds, setSelectedIds] = useState(() => {
+    if (querySchemeIds) {
+      return querySchemeIds
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+    return lastChatResult?.schemes?.length
       ? lastChatResult.schemes.map((s) => s.id)
-      : []
-  );
+      : [];
+  });
   const [plan, setPlan] = useState(null);
   const [loadingSchemes, setLoadingSchemes] = useState(true);
   const [generating, setGenerating] = useState(false);
@@ -99,17 +109,41 @@ export default function ActionPlanPage() {
                   <Icon name="book" size={22} />
                   <span>{t('actionPlan.selectSchemes')}</span>
                 </h2>
+                <input
+                  type="search"
+                  className={styles.filterInput}
+                  aria-label={t('results.searchLabel', 'Search by keyword')}
+                  placeholder={t(
+                    'results.searchPlaceholder',
+                    'Filter schemes by name or topic...'
+                  )}
+                  value={filterText}
+                  onChange={(e) => setFilterText(e.target.value)}
+                />
                 <div className={styles.schemeGrid}>
-                  {schemes.map((scheme) => (
-                    <label key={scheme.id} className={styles.schemeOption}>
-                      <input
-                        type="checkbox"
-                        checked={selectedIds.includes(scheme.id)}
-                        onChange={() => toggleScheme(scheme.id)}
-                      />
-                      <span>{scheme.name}</span>
-                    </label>
-                  ))}
+                  {[...schemes]
+                    .sort((a, b) => {
+                      const aSel = selectedIds.includes(a.id) ? 0 : 1;
+                      const bSel = selectedIds.includes(b.id) ? 0 : 1;
+                      return aSel - bSel;
+                    })
+                    .filter((scheme) => {
+                      const q = filterText.trim().toLowerCase();
+                      if (!q) return true;
+                      return `${scheme.name} ${scheme.category}`
+                        .toLowerCase()
+                        .includes(q);
+                    })
+                    .map((scheme) => (
+                      <label key={scheme.id} className={styles.schemeOption}>
+                        <input
+                          type="checkbox"
+                          checked={selectedIds.includes(scheme.id)}
+                          onChange={() => toggleScheme(scheme.id)}
+                        />
+                        <span>{scheme.name}</span>
+                      </label>
+                    ))}
                 </div>
               </>
             )}

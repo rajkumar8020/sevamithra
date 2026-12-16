@@ -27,11 +27,11 @@ def test_ingest_and_retrieve_farmer_crop_loss(tmp_path: Path) -> None:
     """Ingesting the 8 sample schemes ranks crop loss relief for a farmer query."""
     chroma_path = tmp_path / "chroma"
     ingested_count = ingest_schemes(chroma_dir=chroma_path)
-    assert ingested_count == 8
+    assert ingested_count == 108
 
     # Re-running ingestion should be idempotent.
     store = ensure_ingested(chroma_dir=chroma_path)
-    assert store.count() == 8
+    assert store.count() == 108
 
     hits = store.search(
         query="I am a farmer and my crop failed",
@@ -41,3 +41,17 @@ def test_ingest_and_retrieve_farmer_crop_loss(tmp_path: Path) -> None:
     assert len(hits) == 3
     assert hits[0].scheme_id == "sample-farmer-crop-loss-relief"
     assert hits[0].score > 0.5
+
+
+def test_search_specific_scheme_and_empty_when_not_found(tmp_path: Path) -> None:
+    """Exact scheme query ranks #1; unknown query returns no fallback schemes."""
+    chroma_path = tmp_path / "chroma_strict"
+    ingest_schemes(chroma_dir=chroma_path)
+    store = ensure_ingested(chroma_dir=chroma_path)
+
+    drip_hits = store.search(query="Drip Irrigation Subsidy", top_k=5)
+    assert len(drip_hits) >= 1
+    assert drip_hits[0].scheme_id == "sample-agriculture-02"
+
+    none_hits = store.search(query="quantum spaceship fuel license", top_k=5)
+    assert none_hits == []

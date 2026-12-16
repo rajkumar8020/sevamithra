@@ -13,12 +13,12 @@ def test_list_schemes_returns_all_sample_schemes() -> None:
     all_resp = client.get("/api/schemes")
     assert all_resp.status_code == 200
     all_schemes = all_resp.json()
-    assert len(all_schemes) == 8
+    assert len(all_schemes) == 108
 
     agri_resp = client.get("/api/schemes", params={"category": "agriculture"})
     assert agri_resp.status_code == 200
     agri_schemes = agri_resp.json()
-    assert len(agri_schemes) == 3
+    assert len(agri_schemes) == 28
     assert all(item["category"] == "agriculture" for item in agri_schemes)
 
 

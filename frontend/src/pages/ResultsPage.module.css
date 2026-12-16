@@ -27,6 +27,12 @@
   color: var(--ink-muted);
 }
 
+.filtersRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
 .filterGroup {
   display: flex;
   flex-direction: column;

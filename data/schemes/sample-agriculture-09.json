@@ -1,0 +1,35 @@
+{
+  "id": "sample-agriculture-09",
+  "name": "SAMPLE Farmer Kharif Input Relief",
+  "is_sample": true,
+  "level": "state",
+  "category": "agriculture",
+  "benefit": "Sample advisory benefit for kharif input relief (state level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "Occupation is farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Age is 18 or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land record / Pattadar passbook",
+    "Seasonal crop sowing certificate",
+    "Crop loss / procurement receipt"
+  ],
+  "steps": [
+    "Verify seasonal crop details for Farmer Kharif Input Relief.",
+    "Submit crop record and declaration at the Mandal Agriculture Office or MeeSeva.",
+    "Track assessment and payout status with your acknowledgement number."
+  ],
+  "source_url": "https://example.gov.in/sample-agriculture-09",
+  "last_verified": "2026-12-16"
+}

@@ -11,7 +11,7 @@ from app.services.scheme_loader import load_schemes
 def test_load_eight_sample_schemes() -> None:
     """All 8 SAMPLE schemes in data/schemes/ must validate and follow sample rules."""
     schemes = load_schemes()
-    assert len(schemes) == 8
+    assert len(schemes) == 108
 
     categories = {scheme.category for scheme in schemes}
     assert {"agriculture", "education", "women", "senior_citizens"} <= categories

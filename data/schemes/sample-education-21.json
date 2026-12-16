@@ -1,0 +1,38 @@
+{
+  "id": "sample-education-21",
+  "name": "SAMPLE Student Sports Quota Education Aid",
+  "is_sample": true,
+  "level": "state",
+  "category": "education",
+  "benefit": "Sample advisory benefit for sports quota education aid (state level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "student",
+      "label": "Occupation is student"
+    },
+    {
+      "field": "age",
+      "op": "between",
+      "value": [
+        16,
+        35
+      ],
+      "label": "Age is between 16 and 35"
+    }
+  ],
+  "documents": [
+    "Student identity proof",
+    "Institution enrollment proof",
+    "Annual family income certificate",
+    "Attendance / previous pass memo"
+  ],
+  "steps": [
+    "Confirm enrollment and attendance details for Student Sports Quota Education Aid.",
+    "Apply through the state or central student portal or college desk.",
+    "Save your application ID to track approval."
+  ],
+  "source_url": "https://example.gov.in/sample-education-21",
+  "last_verified": "2026-12-16"
+}

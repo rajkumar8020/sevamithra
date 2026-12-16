@@ -1,0 +1,34 @@
+{
+  "id": "sample-social-welfare-12",
+  "name": "SAMPLE Senior Citizen Legal and Property Protection",
+  "is_sample": true,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "Sample advisory benefit for legal and property protection (central level).",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "senior_citizen",
+      "label": "Occupation is senior_citizen"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 60,
+      "label": "Age is 60 or older"
+    }
+  ],
+  "documents": [
+    "Senior citizen age proof",
+    "Telangana residence proof",
+    "Declaration / application form"
+  ],
+  "steps": [
+    "Review support details for Senior Citizen Legal and Property Protection.",
+    "Enroll through the Senior Citizen Welfare desk or local community centre.",
+    "Follow updates using your registration receipt."
+  ],
+  "source_url": "https://example.gov.in/sample-social-welfare-12",
+  "last_verified": "2026-12-16"
+}

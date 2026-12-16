@@ -67,6 +67,20 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--sp-1);
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.filterInput {
+  width: 100%;
+  min-height: var(--ctrl-height);
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-body);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-sage-deep);
+  color: var(--ink);
 }
 
 .schemeOption {
