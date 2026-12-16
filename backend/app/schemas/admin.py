@@ -26,7 +26,7 @@ class SetupStatusResponse(BaseModel):
 class AdminSetupRequest(BaseModel):
     """First-time admin account creation payload."""
 
-    username: str = Field(..., min_length=3, max_length=64, pattern=r"^[a-zA-Z0-9_.-]+$")
+    username: str = Field(..., min_length=4, max_length=20, pattern=r"^[a-zA-Z0-9_]+$")
     email: str = Field(..., min_length=5, max_length=255)
     password: str = Field(..., min_length=10, max_length=128)
     setup_key: str = Field(default="", max_length=128)

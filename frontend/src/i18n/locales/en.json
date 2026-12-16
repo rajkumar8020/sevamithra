@@ -332,7 +332,23 @@
     "consoleInfoTitle": "What you can do in the console",
     "consoleInfo1": "Manage schemes and verify sample or official scheme records",
     "consoleInfo2": "Manage local rules, NOCs, and permissions",
-    "consoleInfo3": "Review and resolve citizen feedback"
+    "consoleInfo3": "Review and resolve citizen feedback",
+    "alreadyHaveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "noAdminNotice": "No administrator exists yet.",
+    "firstTimeHere": "First time here?",
+    "createFirstAdminLink": "Create the first admin account",
+    "passwordsMatch": "Passwords match",
+    "capsLockOn": "Caps Lock is on",
+    "strengthGood": "Good",
+    "usernameRulesHelper": "4 to 20 characters: letters, numbers, underscore",
+    "usernameRulesError": "Use 4 to 20 characters (letters, numbers, or underscore).",
+    "setupKeyDevHelper": "Provided by the system owner. In development it is ADMIN_SETUP_KEY in .env. Not required in development.",
+    "setupKeyProdHelper": "Provided by the system owner. In development it is ADMIN_SETUP_KEY in .env.",
+    "setupSuccessTitle": "Admin account created. You are signed in",
+    "openConsoleButton": "Open the console",
+    "showCharacters": "Show characters",
+    "hideCharacters": "Hide characters"
   },
   "pages": {
     "actionPlan": {

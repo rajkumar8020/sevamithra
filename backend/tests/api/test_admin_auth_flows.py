@@ -303,3 +303,60 @@ def test_auth_rate_limits_return_retry_after(tmp_path: Path, monkeypatch) -> Non
     )
     assert login_limited.status_code == 429
     assert login_limited.headers.get("retry-after")
+
+
+def test_setup_rejects_common_personal_passwords_and_bad_usernames(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Reject short/invalid usernames, common passwords, and username/email in password."""
+    _configure_env(tmp_path, monkeypatch)
+    client = TestClient(app)
+
+    # Invalid username (<4 chars or hyphen)
+    for bad_user in ("abc", "bad-user"):
+        resp = client.post(
+            "/api/admin/setup",
+            json={
+                "username": bad_user,
+                "email": "ok@example.gov.in",
+                "password": "StrongPass123",
+                "setup_key": "test-setup-secret",
+            },
+        )
+        assert resp.status_code == 422
+
+    # Common password
+    common_resp = client.post(
+        "/api/admin/setup",
+        json={
+            "username": "good_admin",
+            "email": "chief@example.gov.in",
+            "password": "Password123",
+            "setup_key": "test-setup-secret",
+        },
+    )
+    assert common_resp.status_code == 400
+
+    # Password containing username
+    user_in_pass = client.post(
+        "/api/admin/setup",
+        json={
+            "username": "good_admin",
+            "email": "chief@example.gov.in",
+            "password": "Mygood_admin99",
+            "setup_key": "test-setup-secret",
+        },
+    )
+    assert user_in_pass.status_code == 400
+
+    # Password containing email local part
+    email_in_pass = client.post(
+        "/api/admin/setup",
+        json={
+            "username": "good_admin",
+            "email": "chief@example.gov.in",
+            "password": "Strongchief99",
+            "setup_key": "test-setup-secret",
+        },
+    )
+    assert email_in_pass.status_code == 400

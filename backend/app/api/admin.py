@@ -118,7 +118,11 @@ def admin_first_setup(
             detail="Invalid setup key.",
         )
 
-    validate_password_policy(payload.password)
+    validate_password_policy(
+        payload.password,
+        username=payload.username,
+        email=payload.email,
+    )
 
     existing = db.execute(select(AdminUser.id).limit(1)).first()
     if existing is not None:
@@ -266,8 +270,6 @@ def admin_reset_password(
     client_host = request.client.host if request.client else "unknown"
     reset_rate_limiter.check(f"reset:{client_host}", settings.rate_limit_reset)
 
-    validate_password_policy(payload.new_password)
-
     token_hash = hash_reset_token(payload.token.strip())
     record = (
         db.execute(
@@ -297,6 +299,12 @@ def admin_reset_password(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Reset link is invalid or has expired.",
         )
+
+    validate_password_policy(
+        payload.new_password,
+        username=admin_user.username,
+        email=admin_user.email,
+    )
 
     admin_user.password_hash = hash_password(payload.new_password)
     admin_user.password_changed_at = now

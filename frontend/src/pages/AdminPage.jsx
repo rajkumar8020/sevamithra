@@ -53,6 +53,7 @@ export default function AdminPage() {
   const [setupKey, setSetupKey] = useState('');
   const [settingUp, setSettingUp] = useState(false);
   const [setupErrors, setSetupErrors] = useState({});
+  const [justCreatedAdmin, setJustCreatedAdmin] = useState(false);
 
   const setupPassRef = useRef(null);
   const setupConfirmRef = useRef(null);
@@ -196,8 +197,11 @@ export default function AdminPage() {
   async function handleSetupSubmit(event) {
     event.preventDefault();
     const errs = {};
-    if (setupUsername.trim().length < 3) {
-      errs.username = t('admin.usernameLabel', 'Username');
+    if (!/^[a-zA-Z0-9_]{4,20}$/.test(setupUsername.trim())) {
+      errs.username = t(
+        'admin.usernameRulesError',
+        'Use 4 to 20 characters (letters, numbers, or underscore).'
+      );
     }
     if (!setupEmail.includes('@') || !setupEmail.includes('.')) {
       errs.email = t('admin.emailLabel', 'Email address');
@@ -238,6 +242,7 @@ export default function AdminPage() {
         setup_key: setupKey.trim(),
       });
       setNeedsSetup(false);
+      setJustCreatedAdmin(true);
       setStatusMsg(
         t(
           'admin.setupSuccess',
@@ -367,8 +372,13 @@ export default function AdminPage() {
                   id="setup-username"
                   label={t('admin.usernameLabel')}
                   type="text"
+                  autoComplete="username"
                   value={setupUsername}
                   onChange={(e) => setSetupUsername(e.target.value)}
+                  helperText={t(
+                    'admin.usernameRulesHelper',
+                    '4 to 20 characters: letters, numbers, underscore'
+                  )}
                   error={setupErrors.username}
                   required
                 />
@@ -377,6 +387,7 @@ export default function AdminPage() {
                   id="setup-email"
                   label={t('admin.emailLabel', 'Email address')}
                   type="email"
+                  autoComplete="email"
                   value={setupEmail}
                   onChange={(e) => setSetupEmail(e.target.value)}
                   error={setupErrors.email}
@@ -401,6 +412,13 @@ export default function AdminPage() {
                   label={t('admin.confirmPasswordLabel', 'Confirm password')}
                   value={setupConfirm}
                   onChange={(e) => setSetupConfirm(e.target.value)}
+                  matchStatus={
+                    setupConfirm
+                      ? setupPassword === setupConfirm
+                        ? 'match'
+                        : 'mismatch'
+                      : undefined
+                  }
                   error={setupErrors.confirm}
                   required
                   autoComplete="new-password"
@@ -411,12 +429,20 @@ export default function AdminPage() {
                   id="setup-key"
                   label={t('admin.setupKeyLabel', 'Setup key')}
                   type="password"
+                  autoComplete="off"
                   value={setupKey}
                   onChange={(e) => setSetupKey(e.target.value)}
-                  helper={t(
-                    'admin.setupKeyHelper',
-                    'Required in production (ADMIN_SETUP_KEY). Optional in local development if unset.'
-                  )}
+                  helperText={
+                    import.meta.env.DEV
+                      ? t(
+                          'admin.setupKeyDevHelper',
+                          'Provided by the system owner. In development it is ADMIN_SETUP_KEY in .env. Not required in development.'
+                        )
+                      : t(
+                          'admin.setupKeyProdHelper',
+                          'Provided by the system owner. In development it is ADMIN_SETUP_KEY in .env.'
+                        )
+                  }
                 />
 
                 {errorMsg && (
@@ -434,6 +460,22 @@ export default function AdminPage() {
                         : t('admin.createAdminButton', 'Create admin account')}
                     </span>
                   </Button>
+                </div>
+
+                <div className={styles.switchFooter}>
+                  <span>
+                    {t('admin.alreadyHaveAccount', 'Already have an account?')}
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.linkBtn}
+                    onClick={() => {
+                      setErrorMsg('');
+                      setView('login');
+                    }}
+                  >
+                    {t('admin.signInLink', 'Sign in')}
+                  </button>
                 </div>
               </form>
             </>
@@ -508,11 +550,35 @@ export default function AdminPage() {
               </h1>
               <p className={styles.subtitle}>{t('admin.loginSubtitle')}</p>
 
+              {needsSetup && (
+                <Notice variant="warm" icon="info" role="status">
+                  <div className={styles.noticeRow}>
+                    <span>
+                      {t('admin.noAdminNotice', 'No administrator exists yet.')}
+                    </span>
+                    <button
+                      type="button"
+                      className={styles.linkBtn}
+                      onClick={() => {
+                        setErrorMsg('');
+                        setView('setup');
+                      }}
+                    >
+                      {t(
+                        'admin.createFirstAdminLink',
+                        'Create the first admin account'
+                      )}
+                    </button>
+                  </div>
+                </Notice>
+              )}
+
               <form className={styles.form} onSubmit={handleLogin}>
                 <FormField
                   id="admin-username"
                   label={t('admin.usernameLabel')}
                   type="text"
+                  autoComplete="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                 />
@@ -555,6 +621,25 @@ export default function AdminPage() {
                     </span>
                   </Button>
                 </div>
+
+                {needsSetup && (
+                  <div className={styles.switchFooter}>
+                    <span>{t('admin.firstTimeHere', 'First time here?')}</span>
+                    <button
+                      type="button"
+                      className={styles.linkBtn}
+                      onClick={() => {
+                        setErrorMsg('');
+                        setView('setup');
+                      }}
+                    >
+                      {t(
+                        'admin.createFirstAdminLink',
+                        'Create the first admin account'
+                      )}
+                    </button>
+                  </div>
+                )}
               </form>
             </>
           )}
@@ -594,6 +679,36 @@ export default function AdminPage() {
             </li>
           </ul>
         </aside>
+      </div>
+    );
+  }
+
+  if (justCreatedAdmin) {
+    return (
+      <div className={styles.authGrid}>
+        <section className={styles.card} aria-labelledby="setup-success-title">
+          <h1 id="setup-success-title" className={styles.title}>
+            {t(
+              'admin.setupSuccessTitle',
+              'Admin account created. You are signed in'
+            )}
+          </h1>
+          <Notice variant="success" icon="check" role="status">
+            {t(
+              'admin.setupSuccess',
+              'Administrator account created and signed in.'
+            )}
+          </Notice>
+          <div>
+            <Button
+              type="button"
+              variant="primary"
+              onClick={() => setJustCreatedAdmin(false)}
+            >
+              {t('admin.openConsoleButton', 'Open the console')}
+            </Button>
+          </div>
+        </section>
       </div>
     );
   }

@@ -12,14 +12,22 @@ export default function PasswordField({
   autoComplete,
   error,
   helper,
+  matchStatus,
   inputRef,
 }) {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
+  const [capsLockOn, setCapsLockOn] = useState(false);
 
   const errorId = error ? `${id}-error` : undefined;
   const helperId = helper ? `${id}-helper` : undefined;
   const describedBy = [helperId, errorId].filter(Boolean).join(' ') || undefined;
+
+  function checkCapsLock(event) {
+    if (typeof event.getModifierState === 'function') {
+      setCapsLockOn(event.getModifierState('CapsLock'));
+    }
+  }
 
   return (
     <div className={styles.field}>
@@ -35,6 +43,8 @@ export default function PasswordField({
           className={styles.input}
           value={value}
           onChange={onChange}
+          onKeyDown={checkCapsLock}
+          onKeyUp={checkCapsLock}
           required={required}
           autoComplete={autoComplete}
           aria-invalid={Boolean(error)}
@@ -54,6 +64,29 @@ export default function PasswordField({
           <Icon name={visible ? 'eyeOff' : 'eye'} size={22} />
         </button>
       </div>
+
+      {capsLockOn && (
+        <div className={styles.capsWarning} role="status">
+          <Icon name="alert" size={18} />
+          <span>{t('admin.capsLockOn', 'Caps Lock is on')}</span>
+        </div>
+      )}
+
+      {matchStatus && (
+        <div
+          className={
+            matchStatus === 'match' ? styles.matchOk : styles.matchBad
+          }
+          role="status"
+        >
+          <Icon name={matchStatus === 'match' ? 'check' : 'alert'} size={18} />
+          <span>
+            {matchStatus === 'match'
+              ? t('admin.passwordsMatch', 'Passwords match')
+              : t('admin.passwordsMismatch', 'Passwords do not match.')}
+          </span>
+        </div>
+      )}
 
       {helper && (
         <p id={helperId} className={styles.helper}>

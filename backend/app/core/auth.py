@@ -37,8 +37,28 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     )
 
 
-def validate_password_policy(password: str) -> None:
-    """Enforce server-side password complexity: >=10 chars, 1 letter, 1 digit."""
+COMMON_PASSWORDS = frozenset(
+    {
+        "password123",
+        "password1234",
+        "admin12345",
+        "admin123456",
+        "1234567890",
+        "qwerty1234",
+        "welcome123",
+        "changeme123",
+        "sevamitra1",
+        "sevamitra123",
+    }
+)
+
+
+def validate_password_policy(
+    password: str,
+    username: str | None = None,
+    email: str | None = None,
+) -> None:
+    """Enforce server-side password policy: length, letter, digit, not common/personal."""
     if len(password) < 10:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -54,6 +74,25 @@ def validate_password_policy(password: str) -> None:
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Password must contain at least one number.",
         )
+
+    lowered = password.lower()
+    if lowered in COMMON_PASSWORDS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Choose a less common password.",
+        )
+    if username and len(username.strip()) >= 3 and username.strip().lower() in lowered:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must not contain your username.",
+        )
+    if email and "@" in email:
+        local_part = email.split("@", maxsplit=1)[0].strip().lower()
+        if len(local_part) >= 3 and local_part in lowered:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Password must not contain your email name.",
+            )
 
 
 def generate_reset_token() -> tuple[str, str]:

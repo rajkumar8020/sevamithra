@@ -332,7 +332,23 @@
     "consoleInfoTitle": "आप कंसोल में क्या कर सकते हैं",
     "consoleInfo1": "योजनाओं का प्रबंधन करें और रिकॉर्ड सत्यापित करें",
     "consoleInfo2": "स्थानीय नियम, NOC और अनुमतियाँ प्रबंधित करें",
-    "consoleInfo3": "नागरिकों की प्रतिक्रिया की समीक्षा और समाधान करें"
+    "consoleInfo3": "नागरिकों की प्रतिक्रिया की समीक्षा और समाधान करें",
+    "alreadyHaveAccount": "क्या आपका पहले से खाता है?",
+    "signInLink": "साइन इन करें",
+    "noAdminNotice": "अभी तक कोई एडमिनिस्ट्रेटर मौजूद नहीं है।",
+    "firstTimeHere": "यहाँ पहली बार आए हैं?",
+    "createFirstAdminLink": "पहला एडमिन खाता बनाएँ",
+    "passwordsMatch": "पासवर्ड मेल खाते हैं",
+    "capsLockOn": "कैप्स लॉक चालू है",
+    "strengthGood": "अच्छा",
+    "usernameRulesHelper": "4 से 20 अक्षर: अक्षर, अंक, अंडरस्कोर",
+    "usernameRulesError": "4 से 20 अक्षर दर्ज करें (अक्षर, अंक या अंडरस्कोर)।",
+    "setupKeyDevHelper": "सिस्टम स्वामी द्वारा दिया जाता है। डेवलपमेंट में यह .env में ADMIN_SETUP_KEY है। डेवलपमेंट में आवश्यक नहीं है।",
+    "setupKeyProdHelper": "सिस्टम स्वामी द्वारा दिया जाता है। डेवलपमेंट में यह .env में ADMIN_SETUP_KEY है।",
+    "setupSuccessTitle": "एडमिन खाता बन गया। आप साइन इन हैं",
+    "openConsoleButton": "कंसोल खोलें",
+    "showCharacters": "अक्षर दिखाएँ",
+    "hideCharacters": "अक्षर छिपाएँ"
   },
   "pages": {
     "actionPlan": {

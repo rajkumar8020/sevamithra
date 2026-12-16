@@ -152,6 +152,13 @@ export default function ResetPasswordPage() {
               label={t('admin.confirmPasswordLabel', 'Confirm password')}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              matchStatus={
+                confirmPassword
+                  ? newPassword === confirmPassword
+                    ? 'match'
+                    : 'mismatch'
+                  : undefined
+              }
               required
               autoComplete="new-password"
               error={fieldErrors.confirmPassword}

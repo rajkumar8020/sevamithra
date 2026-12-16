@@ -27,13 +27,31 @@
   background: transparent;
   border: none;
   padding: 6px 4px;
-  min-height: 44px;
+  min-height: 48px;
   color: var(--teal);
   font-size: var(--fs-small);
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   text-underline-offset: 4px;
+}
+
+.switchFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--border-mist);
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+
+.noticeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .linkBtn:hover {

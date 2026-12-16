@@ -5,12 +5,13 @@ import styles from './PasswordStrength.module.css';
 
 export default function PasswordStrength({ password }) {
   const { t } = useTranslation();
-  const { hasLength, hasLetter, hasNumber, metCount, level } =
+  const { hasLength, hasLetter, hasNumber, level, segments } =
     evaluatePassword(password);
 
   const labelMap = {
     weak: t('admin.strengthWeak', 'Weak'),
     fair: t('admin.strengthFair', 'Fair'),
+    good: t('admin.strengthGood', 'Good'),
     strong: t('admin.strengthStrong', 'Strong'),
   };
 
@@ -32,8 +33,6 @@ export default function PasswordStrength({ password }) {
     },
   ];
 
-  const barWidth = level === 'strong' ? '100%' : level === 'fair' ? '66%' : metCount > 0 ? '33%' : '8%';
-
   return (
     <div className={styles.wrap} aria-live="polite">
       <div className={styles.meterRow}>
@@ -45,11 +44,17 @@ export default function PasswordStrength({ password }) {
         </span>
       </div>
 
-      <div className={styles.track} aria-hidden="true">
-        <div
-          className={`${styles.fill} ${styles[`fill_${level}`]}`}
-          style={{ width: barWidth }}
-        />
+      <div className={styles.segments} aria-hidden="true">
+        {[1, 2, 3, 4].map((idx) => (
+          <div
+            key={idx}
+            className={
+              idx <= segments
+                ? `${styles.segment} ${styles[`seg_${level}`]}`
+                : styles.segment
+            }
+          />
+        ))}
       </div>
 
       <ul className={styles.rules}>
