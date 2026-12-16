@@ -101,7 +101,9 @@ All responses below include `Cache-Control: no-store`.
   Creates the first admin account inside a single transaction (`409` if any admin already exists; `403` if `ADMIN_SETUP_KEY` is missing in production or invalid). Returns `AdminTokenResponse`.
 - `POST /api/admin/password/forgot` (`200 OK`, rate-limited `5/hour` per IP, `3/hour` per email)
   Request: `{"email": "admin@example.gov.in"}`
-  Always returns `{"message": "If an account exists for that email, a reset link has been sent."}` without revealing account existence.
+  Validates email format (`422` if invalid). When `RESET_REVEAL_EMAIL_MATCH=true` (dev/demo default): returns `404 {"detail": "Email not matched"}` if no admin matches, or `200 {"message": "A reset link has been sent to your email.", "masked_email": "ad***@example.gov.in"}` (plus `"delivery": "console"` in development when SMTP is unset); returns `502` if SMTP delivery fails. When `RESET_REVEAL_EMAIL_MATCH=false` (recommended for production): returns the generic non-revealing `200` message for both known and unknown emails.
+- `GET /api/admin/account` (Bearer JWT required) → `{"username": "...", "email": "..."}`
+- `POST /api/admin/account/email` (Bearer JWT required) → verifies `current_password`, normalizes & validates `new_email`, and updates the signed-in admin's saved email.
 - `POST /api/admin/password/reset` (`200 OK`, rate-limited `10/hour`)
   Request: `{"token": "...", "new_password": "..."}`
   Enforces password policy (`>=10` chars, letter, digit), verifies SHA-256 hash / 15-min expiry / single-use, updates `password_changed_at` (revoking older JWTs), and returns `{"message": "Your password has been updated. You can now sign in."}`.

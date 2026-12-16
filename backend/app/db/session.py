@@ -37,6 +37,12 @@ def _ensure_admin_columns(engine) -> None:
             conn.execute(text("ALTER TABLE admin_users ADD COLUMN email VARCHAR(255)"))
         if "password_changed_at" not in cols:
             conn.execute(text("ALTER TABLE admin_users ADD COLUMN password_changed_at DATETIME"))
+        conn.execute(
+            text(
+                "UPDATE admin_users SET email = LOWER(TRIM(email)) "
+                "WHERE email IS NOT NULL AND email != LOWER(TRIM(email))"
+            )
+        )
 
 
 def init_db(database_url: str | None = None) -> None:

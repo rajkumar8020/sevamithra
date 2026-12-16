@@ -273,7 +273,8 @@
     "tabs": {
       "schemes": "Schemes",
       "permissions": "Permissions",
-      "feedback": "Feedback Queue"
+      "feedback": "Feedback Queue",
+      "account": "Account"
     },
     "loading": "Loading admin data...",
     "error": "Admin request failed. Please check JSON formatting or re-authenticate.",
@@ -348,7 +349,19 @@
     "setupSuccessTitle": "Admin account created. You are signed in",
     "openConsoleButton": "Open the console",
     "showCharacters": "Show characters",
-    "hideCharacters": "Hide characters"
+    "hideCharacters": "Hide characters",
+    "emailNotMatched": "Email not matched",
+    "invalidEmail": "Enter a valid email address",
+    "forgotSentMasked": "Reset link sent to {{email}}",
+    "forgotDevConsole": "Email is not configured. Check the backend console for the link.",
+    "forgotSmtpError": "Could not send the email. Please try again later.",
+    "accountTitle": "Administrator Account",
+    "currentEmailLabel": "Saved email",
+    "noEmailSaved": "No email address saved yet.",
+    "newEmailLabel": "New email address",
+    "currentPasswordLabel": "Current password",
+    "changeEmailButton": "Change email",
+    "emailUpdatedMsg": "Email address updated."
   },
   "pages": {
     "actionPlan": {

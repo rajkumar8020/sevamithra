@@ -113,3 +113,10 @@
 
 ### Q30. How is the first-time admin setup protected against race conditions and unauthorized takeover?
 **Answer:** `POST /api/admin/setup` validates `ADMIN_SETUP_KEY` using constant-time `hmac.compare_digest` (and disables setup completely in production if `ADMIN_SETUP_KEY` is unset), checks and inserts inside a database transaction (`409 Conflict` if any admin already exists), and enforces the server-side password policy (`>=10` chars, letter, number).
+
+
+### Q31. Why is revealing `"Email not matched"` (`RESET_REVEAL_EMAIL_MATCH`) a security trade-off, and how is it mitigated?
+**Answer:** Returning `404 "Email not matched"` makes typo feedback friendlier for legitimate admins in demos, but lets an attacker probe which emails belong to admin accounts (account enumeration). To limit risk, SevaMitra AI enforces strict sliding-window rate limits (`5/hour` per IP, `3/hour` per email), keeps password reset restricted to `/admin`, and exposes `RESET_REVEAL_EMAIL_MATCH` (`true` in dev/demo, recommended `false` in production to restore identical `200` responses).
+
+### Q32. How do Gmail App Passwords and SMTP `STARTTLS` work in `services/mailer.py`?
+**Answer:** Google rejects regular account passwords for third-party SMTP logins. Enabling 2-Step Verification and creating a 16-character **App Password** issues a dedicated credential for `SMTP_PASSWORD`. `mailer.py` connects to `smtp.gmail.com:587`, runs `ehlo()` and `starttls()` to upgrade the plain TCP socket into an encrypted TLS tunnel before calling `login()` and `send_message()` (or connects directly via `SMTP_SSL` on port `465`), with a 15-second timeout and masked email addresses in logs.

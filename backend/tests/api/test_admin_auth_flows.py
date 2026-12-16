@@ -110,12 +110,13 @@ def test_first_time_setup_flow_and_protection(tmp_path: Path, monkeypatch) -> No
 
 
 def test_forgot_and_reset_password_security_rules(tmp_path: Path, monkeypatch) -> None:
-    """Generic forgot response, hashed token, expiry, single-use, session revocation."""
-    _configure_env(tmp_path, monkeypatch)
+    """Test reveal=false generic forgot response, hashed token, expiry, and revocation."""
+    _configure_env(tmp_path, monkeypatch, RESET_REVEAL_EMAIL_MATCH="false")
     sent_links: list[str] = []
 
-    def fake_send(_to: str, url: str, _settings) -> None:
+    def fake_send(_to: str, url: str, _settings) -> str:
         sent_links.append(url)
+        return "smtp"
 
     monkeypatch.setattr("app.api.admin.send_password_reset_email", fake_send)
     client = TestClient(app)
@@ -282,7 +283,7 @@ def test_auth_rate_limits_return_retry_after(tmp_path: Path, monkeypatch) -> Non
                 "/api/admin/password/forgot",
                 json={"email": "someone@example.gov.in"},
             ).status_code
-            == 200
+            in (200, 404)
         )
     forgot_limited = client.post(
         "/api/admin/password/forgot",
@@ -360,3 +361,146 @@ def test_setup_rejects_common_personal_passwords_and_bad_usernames(
         },
     )
     assert email_in_pass.status_code == 400
+
+
+def test_forgot_reveal_match_smtp_delivery_errors_and_account_email(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Test 404 Email not matched, 422 format, case-insensitive lookup, SMTP, and account email."""
+    _configure_env(tmp_path, monkeypatch, RESET_REVEAL_EMAIL_MATCH="true")
+    client = TestClient(app)
+
+    setup_resp = client.post(
+        "/api/admin/setup",
+        json={
+            "username": "mailadmin",
+            "email": "CharanUser@Gmail.com",
+            "password": "StrongPass123",
+            "setup_key": "test-setup-secret",
+        },
+    )
+    assert setup_resp.status_code == 201
+    token = setup_resp.json()["access_token"]
+
+    # Invalid email format -> 422 before lookup
+    bad_fmt = client.post("/api/admin/password/forgot", json={"email": "not-an-email"})
+    assert bad_fmt.status_code == 422
+    assert "valid email" in bad_fmt.json()["detail"].lower()
+
+    # Unknown email -> 404 Email not matched
+    unmatched = client.post(
+        "/api/admin/password/forgot",
+        json={"email": "nobody@gmail.com"},
+    )
+    assert unmatched.status_code == 404
+    assert unmatched.json()["detail"] == "Email not matched"
+
+    # Known email with different case & whitespace -> 200 + delivery="console"
+    console_resp = client.post(
+        "/api/admin/password/forgot",
+        json={"email": "  charanuser@gmail.com  "},
+    )
+    assert console_resp.status_code == 200
+    body = console_resp.json()
+    assert body["masked_email"] == "ch***@gmail.com"
+    assert body["delivery"] == "console"
+
+    # Fake SMTP delivery -> calls starttls, login, send_message once and stores hashed token
+    sent_messages = []
+
+    class FakeSMTP:
+        def __init__(self, host, port, timeout=15):
+            self.host = host
+            self.port = port
+            self.timeout = timeout
+            self.started_tls = False
+            self.logged_in = None
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def ehlo(self):
+            pass
+
+        def starttls(self):
+            self.started_tls = True
+
+        def login(self, user, pwd):
+            self.logged_in = (user, pwd)
+
+        def send_message(self, msg):
+            sent_messages.append((self, msg))
+
+    monkeypatch.setenv("SMTP_HOST", "smtp.gmail.com")
+    monkeypatch.setenv("SMTP_PORT", "587")
+    monkeypatch.setenv("SMTP_USER", "sender@gmail.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "app-pass-16chars")
+    monkeypatch.setenv("MAIL_FROM", "SevaMitra AI <sender@gmail.com>")
+    get_settings.cache_clear()
+    monkeypatch.setattr("app.services.mailer.smtplib.SMTP", FakeSMTP)
+
+    smtp_resp = client.post(
+        "/api/admin/password/forgot",
+        json={"email": "CHARANUSER@gmail.com"},
+    )
+    assert smtp_resp.status_code == 200
+    assert smtp_resp.json()["masked_email"] == "ch***@gmail.com"
+    assert "delivery" not in smtp_resp.json()
+    assert len(sent_messages) == 1
+    fake_inst, sent_msg = sent_messages[0]
+    assert fake_inst.started_tls is True
+    assert fake_inst.logged_in == ("sender@gmail.com", "app-pass-16chars")
+    assert sent_msg["To"] == "charanuser@gmail.com"
+    assert sent_msg["Subject"] == "Reset your SevaMitra AI admin password"
+    plain_part = sent_msg.get_body(preferencelist=("plain",)).get_content()
+    html_part = sent_msg.get_body(preferencelist=("html",)).get_content()
+    assert "token=" in plain_part
+    assert "token=" in html_part
+    raw_tok = plain_part.split("token=")[-1].splitlines()[0].strip()
+    session_local = get_session_factory()
+    db = session_local()
+    try:
+        tokens = db.execute(select(PasswordResetToken)).scalars().all()
+        assert all(t.token_hash != raw_tok for t in tokens)
+    finally:
+        db.close()
+
+    # SMTP failure returns 502 and never false 200
+    class FailingSMTP:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            raise OSError("SMTP connection refused")
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr("app.services.mailer.smtplib.SMTP", FailingSMTP)
+    failed_resp = client.post(
+        "/api/admin/password/forgot",
+        json={"email": "charanuser@gmail.com"},
+    )
+    assert failed_resp.status_code == 502
+    assert failed_resp.json()["detail"] == "Could not send the email. Please try again later."
+
+    # Account email update requires current password
+    headers = {"Authorization": f"Bearer {token}"}
+    acct = client.get("/api/admin/account", headers=headers).json()
+    assert acct["email"] == "charanuser@gmail.com"
+    wrong_pw = client.post(
+        "/api/admin/account/email",
+        headers=headers,
+        json={"current_password": "wrong", "new_email": "NewMail@Gmail.com"},
+    )
+    assert wrong_pw.status_code == 401
+    ok_email = client.post(
+        "/api/admin/account/email",
+        headers=headers,
+        json={"current_password": "StrongPass123", "new_email": "  NewMail@Gmail.com "},
+    )
+    assert ok_email.status_code == 200
+    assert ok_email.json()["email"] == "newmail@gmail.com"

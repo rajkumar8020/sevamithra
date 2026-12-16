@@ -194,3 +194,17 @@ export async function adminUpdateFeedback(token, feedbackId, payload) {
   });
   return response.data;
 }
+
+export async function adminGetAccount(token) {
+  const response = await apiClient.get('/api/admin/account', {
+    headers: authHeader(token),
+  });
+  return response.data;
+}
+
+export async function adminUpdateAccountEmail(token, payload) {
+  const response = await apiClient.post('/api/admin/account/email', payload, {
+    headers: authHeader(token),
+  });
+  return response.data;
+}

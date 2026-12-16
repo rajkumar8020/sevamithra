@@ -5,6 +5,7 @@ import {
   adminDeletePermission,
   adminDeleteScheme,
   adminForgotPassword,
+  adminGetAccount,
   adminListFeedback,
   adminListPermissions,
   adminListSchemes,
@@ -12,6 +13,7 @@ import {
   adminSaveScheme,
   adminSetup,
   adminSetupStatus,
+  adminUpdateAccountEmail,
   adminUpdateFeedback,
 } from '../api/client';
 import Button from '../components/Button';
@@ -44,7 +46,13 @@ export default function AdminPage() {
 
   const [forgotEmail, setForgotEmail] = useState('');
   const [sendingForgot, setSendingForgot] = useState(false);
-  const [forgotSent, setForgotSent] = useState(false);
+  const [forgotResult, setForgotResult] = useState(null);
+  const [forgotEmailError, setForgotEmailError] = useState('');
+
+  const [accountInfo, setAccountInfo] = useState(null);
+  const [accountNewEmail, setAccountNewEmail] = useState('');
+  const [accountCurrentPass, setAccountCurrentPass] = useState('');
+  const [updatingEmail, setUpdatingEmail] = useState(false);
 
   const [setupUsername, setSetupUsername] = useState('');
   const [setupEmail, setSetupEmail] = useState('');
@@ -132,6 +140,16 @@ export default function AdminPage() {
         if (active) setLoadingData(false);
       });
 
+    if (typeof adminGetAccount === 'function') {
+      adminGetAccount(token)
+        .then((acct) => {
+          if (active && acct) setAccountInfo(acct);
+        })
+        .catch(() => {
+          /* optional account fetch */
+        });
+    }
+
     return () => {
       active = false;
     };
@@ -171,13 +189,36 @@ export default function AdminPage() {
 
   async function handleForgotSubmit(event) {
     event.preventDefault();
-    setSendingForgot(true);
+    const cleaned = forgotEmail.trim();
     setErrorMsg('');
+    setForgotEmailError('');
+    setForgotResult(null);
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
+      setForgotEmailError(
+        t('admin.invalidEmail', 'Enter a valid email address')
+      );
+      document.getElementById('forgot-email')?.focus();
+      return;
+    }
+
+    setSendingForgot(true);
     try {
-      await adminForgotPassword(forgotEmail.trim());
-      setForgotSent(true);
+      const resp = await adminForgotPassword(cleaned);
+      setForgotResult(resp);
     } catch (err) {
-      if (err?.response?.status === 429) {
+      const status = err?.response?.status;
+      if (status === 404) {
+        setForgotEmailError(
+          t('admin.emailNotMatched', 'Email not matched')
+        );
+        document.getElementById('forgot-email')?.focus();
+      } else if (status === 422) {
+        setForgotEmailError(
+          t('admin.invalidEmail', 'Enter a valid email address')
+        );
+        document.getElementById('forgot-email')?.focus();
+      } else if (status === 429) {
         const retrySec = Number(err.response?.headers?.['retry-after'] || 60);
         const mins = Math.max(1, Math.ceil(retrySec / 60));
         setErrorMsg(
@@ -187,10 +228,37 @@ export default function AdminPage() {
           })
         );
       } else {
-        setForgotSent(true);
+        setErrorMsg(
+          err?.response?.data?.detail ||
+            t(
+              'admin.forgotSmtpError',
+              'Could not send the email. Please try again later.'
+            )
+        );
       }
     } finally {
       setSendingForgot(false);
+    }
+  }
+
+  async function handleUpdateAccountEmail(event) {
+    event.preventDefault();
+    setStatusMsg('');
+    setErrorMsg('');
+    setUpdatingEmail(true);
+    try {
+      const updated = await adminUpdateAccountEmail(token, {
+        current_password: accountCurrentPass,
+        new_email: accountNewEmail.trim(),
+      });
+      setAccountInfo(updated);
+      setAccountNewEmail('');
+      setAccountCurrentPass('');
+      setStatusMsg(t('admin.emailUpdatedMsg', 'Email address updated.'));
+    } catch (err) {
+      setErrorMsg(err?.response?.data?.detail || t('admin.error'));
+    } finally {
+      setUpdatingEmail(false);
     }
   }
 
@@ -491,22 +559,42 @@ export default function AdminPage() {
                 )}
               </p>
 
-              <form className={styles.form} onSubmit={handleForgotSubmit}>
+              <form className={styles.form} onSubmit={handleForgotSubmit} noValidate>
                 <FormField
                   id="forgot-email"
                   label={t('admin.emailLabel', 'Email address')}
                   type="email"
+                  autoComplete="email"
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
+                  error={forgotEmailError}
                   required
                 />
 
-                {forgotSent && (
+                {forgotResult && (
                   <Notice variant="success" icon="check" role="status">
-                    {t(
-                      'admin.forgotSuccess',
-                      'If an account exists for that email, a reset link has been sent.'
-                    )}
+                    <div>
+                      <p style={{ margin: 0, fontWeight: 600 }}>
+                        {forgotResult.masked_email
+                          ? t('admin.forgotSentMasked', {
+                              email: forgotResult.masked_email,
+                              defaultValue: `Reset link sent to ${forgotResult.masked_email}`,
+                            })
+                          : forgotResult.message ||
+                            t(
+                              'admin.forgotSuccess',
+                              'If an account exists for that email, a reset link has been sent.'
+                            )}
+                      </p>
+                      {forgotResult.delivery === 'console' && (
+                        <p style={{ margin: '6px 0 0' }}>
+                          {t(
+                            'admin.forgotDevConsole',
+                            'Email is not configured. Check the backend console for the link.'
+                          )}
+                        </p>
+                      )}
+                    </div>
                   </Notice>
                 )}
 
@@ -534,7 +622,8 @@ export default function AdminPage() {
                     className={styles.linkBtn}
                     onClick={() => {
                       setErrorMsg('');
-                      setForgotSent(false);
+                      setForgotEmailError('');
+                      setForgotResult(null);
                       setView('login');
                     }}
                   >
@@ -597,7 +686,8 @@ export default function AdminPage() {
                     className={styles.linkBtn}
                     onClick={() => {
                       setErrorMsg('');
-                      setForgotSent(false);
+                      setForgotEmailError('');
+                      setForgotResult(null);
                       setView('forgot');
                     }}
                   >
@@ -757,6 +847,17 @@ export default function AdminPage() {
           >
             {t('admin.tabs.feedback')} ({feedbackList.length})
           </button>
+          <button
+            type="button"
+            className={
+              activeTab === 'account'
+                ? `${styles.tabBtn} ${styles.tabBtnActive}`
+                : styles.tabBtn
+            }
+            onClick={() => setActiveTab('account')}
+          >
+            {t('admin.tabs.account', 'Account')}
+          </button>
         </div>
       </section>
 
@@ -846,6 +947,45 @@ export default function AdminPage() {
               </span>
             </div>
           ))}
+        </section>
+      ) : activeTab === 'account' ? (
+        <section className={styles.card}>
+          <h2 className={styles.infoTitle}>
+            {t('admin.accountTitle', 'Administrator Account')}
+          </h2>
+          <p className={styles.meta}>
+            <strong>{t('admin.currentEmailLabel', 'Saved email')}:</strong>{' '}
+            {accountInfo?.email ||
+              t('admin.noEmailSaved', 'No email address saved yet.')}
+          </p>
+          <form className={styles.form} onSubmit={handleUpdateAccountEmail}>
+            <FormField
+              id="account-new-email"
+              label={t('admin.newEmailLabel', 'New email address')}
+              type="email"
+              autoComplete="email"
+              value={accountNewEmail}
+              onChange={(e) => setAccountNewEmail(e.target.value)}
+              required
+            />
+            <PasswordField
+              id="account-current-password"
+              label={t('admin.currentPasswordLabel', 'Current password')}
+              value={accountCurrentPass}
+              onChange={(e) => setAccountCurrentPass(e.target.value)}
+              autoComplete="current-password"
+              required
+            />
+            <div>
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={updatingEmail}
+              >
+                {t('admin.changeEmailButton', 'Change email')}
+              </Button>
+            </div>
+          </form>
         </section>
       ) : (
         <section className={styles.card}>

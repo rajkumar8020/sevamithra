@@ -35,7 +35,15 @@ class AdminSetupRequest(BaseModel):
 class ForgotPasswordRequest(BaseModel):
     """Password reset request payload."""
 
-    email: str = Field(..., min_length=3, max_length=255)
+    email: str = Field(..., min_length=1, max_length=255)
+
+
+class ForgotPasswordResponse(BaseModel):
+    """Password reset response with optional masked email and dev delivery hint."""
+
+    message: str
+    masked_email: str | None = None
+    delivery: str | None = None
 
 
 class ResetPasswordRequest(BaseModel):
@@ -43,6 +51,20 @@ class ResetPasswordRequest(BaseModel):
 
     token: str = Field(..., min_length=10, max_length=256)
     new_password: str = Field(..., min_length=10, max_length=128)
+
+
+class AccountEmailUpdateRequest(BaseModel):
+    """Authenticated admin email update payload."""
+
+    current_password: str = Field(..., min_length=1, max_length=128)
+    new_email: str = Field(..., min_length=1, max_length=255)
+
+
+class AccountInfoResponse(BaseModel):
+    """Current signed-in administrator profile summary."""
+
+    username: str
+    email: str | None = None
 
 
 class MessageResponse(BaseModel):

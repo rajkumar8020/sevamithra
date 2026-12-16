@@ -4,6 +4,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
+BACKEND_ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
@@ -47,9 +48,10 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
     mail_from: str = "noreply@sevamitra.local"
+    reset_reveal_email_match: bool = True
 
     model_config = SettingsConfigDict(
-        env_file=str(ROOT_ENV_FILE),
+        env_file=(str(ROOT_ENV_FILE), str(BACKEND_ENV_FILE)),
         env_file_encoding="utf-8",
         extra="ignore",
     )

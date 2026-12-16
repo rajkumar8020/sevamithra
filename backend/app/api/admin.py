@@ -1,10 +1,11 @@
 import hmac
+import re
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -30,10 +31,13 @@ from app.models.admin import AdminUser, PasswordResetToken
 from app.models.feedback import FeedbackRecord
 from app.rag.chroma_store import SchemeVectorStore
 from app.schemas.admin import (
+    AccountEmailUpdateRequest,
+    AccountInfoResponse,
     AdminLoginRequest,
     AdminSetupRequest,
     AdminTokenResponse,
     ForgotPasswordRequest,
+    ForgotPasswordResponse,
     MessageResponse,
     ResetPasswordRequest,
     SetupStatusResponse,
@@ -45,7 +49,7 @@ from app.schemas.feedback import (
 )
 from app.schemas.permission import PermissionRecord
 from app.schemas.scheme import Scheme
-from app.services.mailer import send_password_reset_email
+from app.services.mailer import mask_email, send_password_reset_email
 from app.services.scheme_loader import (
     DEFAULT_PERMISSIONS_DIR,
     DEFAULT_SCHEMES_DIR,
@@ -131,12 +135,10 @@ def admin_first_setup(
             detail="An admin account already exists.",
         )
 
-    normalized_email = payload.email.strip().lower()
-    if "@" not in normalized_email or "." not in normalized_email.split("@")[-1]:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Enter a valid email address.",
-        )
+    normalized_email = _normalize_valid_email(
+        payload.email,
+        status_code=status.HTTP_400_BAD_REQUEST,
+    )
 
     now = datetime.now(UTC)
     admin_user = AdminUser(
@@ -200,18 +202,36 @@ def admin_login(
     )
 
 
-@router.post("/password/forgot", response_model=MessageResponse)
+def _normalize_valid_email(
+    raw_email: str,
+    status_code: int = status.HTTP_422_UNPROCESSABLE_CONTENT,
+) -> str:
+    """Trim, lower-case, and validate basic email format."""
+    cleaned = raw_email.strip().lower()
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", cleaned):
+        raise HTTPException(
+            status_code=status_code,
+            detail="Enter a valid email address.",
+        )
+    return cleaned
+
+
+@router.post(
+    "/password/forgot",
+    response_model=ForgotPasswordResponse,
+    response_model_exclude_none=True,
+)
 def admin_forgot_password(
     payload: ForgotPasswordRequest,
     request: Request,
     response: Response,
     settings: Annotated[Settings, Depends(get_settings)],
     db: Annotated[Session, Depends(get_db)],
-) -> MessageResponse:
-    """Request a password reset link; always returns the same generic response."""
+) -> ForgotPasswordResponse:
+    """Request a password reset link with explicit or generic reveal based on env config."""
     response.headers["Cache-Control"] = "no-store"
+    normalized_email = _normalize_valid_email(payload.email)
     client_host = request.client.host if request.client else "unknown"
-    normalized_email = payload.email.strip().lower()
 
     forgot_ip_rate_limiter.check(f"forgot-ip:{client_host}", settings.rate_limit_forgot_ip)
     forgot_email_rate_limiter.check(
@@ -219,7 +239,11 @@ def admin_forgot_password(
     )
 
     user = (
-        db.execute(select(AdminUser).where(AdminUser.email == normalized_email))
+        db.execute(
+            select(AdminUser).where(
+                func.lower(func.trim(AdminUser.email)) == normalized_email
+            )
+        )
         .scalars()
         .first()
     )
@@ -227,34 +251,134 @@ def admin_forgot_password(
     if user is None:
         # Constant-ish work when email is not found.
         generate_reset_token()
-    else:
-        now = datetime.now(UTC)
-        db.execute(
-            update(PasswordResetToken)
-            .where(
-                PasswordResetToken.admin_id == user.id,
-                PasswordResetToken.used_at.is_(None),
+        if settings.reset_reveal_email_match:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Email not matched",
             )
-            .values(used_at=now)
+        return ForgotPasswordResponse(
+            message="If an account exists for that email, a reset link has been sent."
         )
-        raw_token, token_hash = generate_reset_token()
-        db.add(
-            PasswordResetToken(
-                admin_id=user.id,
-                token_hash=token_hash,
-                expires_at=now + timedelta(minutes=15),
-                request_ip=client_host,
-            )
+
+    now = datetime.now(UTC)
+    db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.admin_id == user.id,
+            PasswordResetToken.used_at.is_(None),
         )
-        db.commit()
-
-        base_url = settings.frontend_url.rstrip("/")
-        reset_url = f"{base_url}/admin/reset-password?token={raw_token}"
-        send_password_reset_email(normalized_email, reset_url, settings)
-
-    return MessageResponse(
-        message="If an account exists for that email, a reset link has been sent."
+        .values(used_at=now)
     )
+    raw_token, token_hash = generate_reset_token()
+    db.add(
+        PasswordResetToken(
+            admin_id=user.id,
+            token_hash=token_hash,
+            expires_at=now + timedelta(minutes=15),
+            request_ip=client_host,
+        )
+    )
+    db.commit()
+
+    base_url = settings.frontend_url.rstrip("/")
+    reset_url = f"{base_url}/admin/reset-password?token={raw_token}"
+    try:
+        delivery = send_password_reset_email(normalized_email, reset_url, settings)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Could not send the email. Please try again later.",
+        ) from exc
+
+    dev_delivery = (
+        "console"
+        if delivery == "console" and settings.app_env.lower() == "development"
+        else None
+    )
+
+    if settings.reset_reveal_email_match:
+        return ForgotPasswordResponse(
+            message="A reset link has been sent to your email.",
+            masked_email=mask_email(normalized_email),
+            delivery=dev_delivery,
+        )
+
+    return ForgotPasswordResponse(
+        message="If an account exists for that email, a reset link has been sent.",
+        delivery=dev_delivery,
+    )
+
+
+@router.get("/account", response_model=AccountInfoResponse)
+def admin_get_account(
+    admin_username: Annotated[str, Depends(require_admin)],
+    db: Annotated[Session, Depends(get_db)],
+) -> AccountInfoResponse:
+    """Return the signed-in admin's username and masked/saved email."""
+    user = (
+        db.execute(select(AdminUser).where(AdminUser.username == admin_username))
+        .scalars()
+        .first()
+    )
+    return AccountInfoResponse(
+        username=admin_username,
+        email=user.email if user else None,
+    )
+
+
+@router.post("/account/email", response_model=AccountInfoResponse)
+def admin_update_account_email(
+    payload: AccountEmailUpdateRequest,
+    response: Response,
+    admin_username: Annotated[str, Depends(require_admin)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    db: Annotated[Session, Depends(get_db)],
+) -> AccountInfoResponse:
+    """Update the signed-in admin's email after verifying their current password."""
+    response.headers["Cache-Control"] = "no-store"
+    normalized_email = _normalize_valid_email(payload.new_email)
+
+    if not verify_admin_credentials(admin_username, payload.current_password, settings, db=db):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Current password is incorrect.",
+        )
+
+    other = (
+        db.execute(
+            select(AdminUser).where(
+                func.lower(func.trim(AdminUser.email)) == normalized_email,
+                AdminUser.username != admin_username,
+            )
+        )
+        .scalars()
+        .first()
+    )
+    if other is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="That email is already in use.",
+        )
+
+    user = (
+        db.execute(select(AdminUser).where(AdminUser.username == admin_username))
+        .scalars()
+        .first()
+    )
+    if user is None:
+        user = AdminUser(
+            username=admin_username,
+            email=normalized_email,
+            password_hash=hash_password(payload.current_password),
+            password_changed_at=datetime.now(UTC),
+            must_change_password=False,
+        )
+        db.add(user)
+    else:
+        user.email = normalized_email
+    db.commit()
+
+    return AccountInfoResponse(username=admin_username, email=user.email)
 
 
 @router.post("/password/reset", response_model=MessageResponse)

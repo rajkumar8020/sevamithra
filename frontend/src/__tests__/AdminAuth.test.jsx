@@ -104,6 +104,59 @@ describe('Admin auth, forgot password, setup, and header login state', () => {
     );
   });
 
+  it('shows Email not matched on 404, masked address on 200, and SMTP error card on 502', async () => {
+    vi.spyOn(apiClient, 'adminSetupStatus').mockResolvedValue({
+      needs_setup: false,
+    });
+    const forgotSpy = vi
+      .spyOn(apiClient, 'adminForgotPassword')
+      .mockRejectedValueOnce({
+        response: { status: 404, data: { detail: 'Email not matched' } },
+      })
+      .mockRejectedValueOnce({
+        response: {
+          status: 502,
+          data: { detail: 'Could not send the email. Please try again later.' },
+        },
+      })
+      .mockResolvedValueOnce({
+        message: 'A reset link has been sent to your email.',
+        masked_email: 'ch***@gmail.com',
+        delivery: 'console',
+      });
+
+    const user = userEvent.setup();
+    renderWithRouter(['/admin']);
+
+    await user.click(screen.getByRole('button', { name: /forgot password/i }));
+    const emailInput = screen.getByLabelText(/email address/i);
+    await user.type(emailInput, 'wrong@gmail.com');
+    await user.click(screen.getByRole('button', { name: /send reset link/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /email not matched/i
+    );
+    expect(emailInput).toHaveValue('wrong@gmail.com');
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+
+    // Retry with 502 SMTP failure
+    await user.clear(emailInput);
+    await user.type(emailInput, 'charan@gmail.com');
+    await user.click(screen.getByRole('button', { name: /send reset link/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /could not send the email/i
+    );
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+
+    // Retry with 200 masked success + console delivery hint
+    await user.click(screen.getByRole('button', { name: /send reset link/i }));
+    const okCard = await screen.findByRole('status');
+    expect(okCard).toHaveTextContent(/reset link sent to ch\*\*\*@gmail\.com/i);
+    expect(okCard).toHaveTextContent(/check the backend console/i);
+    expect(forgotSpy).toHaveBeenCalledTimes(3);
+  });
+
   it('renders first-time setup only when needs_setup is true and validates inputs', async () => {
     vi.spyOn(apiClient, 'adminSetupStatus').mockResolvedValue({
       needs_setup: true,

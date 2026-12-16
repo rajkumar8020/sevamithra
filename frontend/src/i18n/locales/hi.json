@@ -273,7 +273,8 @@
     "tabs": {
       "schemes": "योजनाएँ",
       "permissions": "अनुमतियाँ",
-      "feedback": "प्रतिक्रिया कतार"
+      "feedback": "प्रतिक्रिया कतार",
+      "account": "खाता"
     },
     "loading": "एडमिन डेटा लोड हो रहा है...",
     "error": "एडमिन अनुरोध विफल रहा। कृपया JSON फ़ॉर्मेट या लॉगिन जाँचें।",
@@ -348,7 +349,19 @@
     "setupSuccessTitle": "एडमिन खाता बन गया। आप साइन इन हैं",
     "openConsoleButton": "कंसोल खोलें",
     "showCharacters": "अक्षर दिखाएँ",
-    "hideCharacters": "अक्षर छिपाएँ"
+    "hideCharacters": "अक्षर छिपाएँ",
+    "emailNotMatched": "ईमेल मेल नहीं खाया",
+    "invalidEmail": "वैध ईमेल पता दर्ज करें",
+    "forgotSentMasked": "{{email}} पर रीसेट लिंक भेजा गया",
+    "forgotDevConsole": "ईमेल कॉन्फ़िगर नहीं है। लिंक के लिए बैकएंड कंसोल देखें।",
+    "forgotSmtpError": "ईमेल भेजा नहीं जा सका। कृपया बाद में पुनः प्रयास करें।",
+    "accountTitle": "एडमिनिस्ट्रेटर खाता",
+    "currentEmailLabel": "सहेजा गया ईमेल",
+    "noEmailSaved": "अभी तक कोई ईमेल पता सहेजा नहीं गया है।",
+    "newEmailLabel": "नया ईमेल पता",
+    "currentPasswordLabel": "वर्तमान पासवर्ड",
+    "changeEmailButton": "ईमेल बदलें",
+    "emailUpdatedMsg": "ईमेल पता अपडेट हो गया।"
   },
   "pages": {
     "actionPlan": {
