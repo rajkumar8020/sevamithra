@@ -12,7 +12,7 @@
 
 .control {
   width: 100%;
-  min-height: 52px;
+  min-height: var(--ctrl-height);
   padding: 0 var(--sp-2);
   font-size: var(--fs-body);
   border: 1.5px solid var(--border-subtle);

@@ -58,7 +58,7 @@
   align-items: center;
   padding: 5px 14px;
   border-radius: var(--radius-pill);
-  background-color: var(--mist);
+  background-color: var(--bg-sage);
   color: var(--ink);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -86,7 +86,7 @@
   max-width: 340px;
   height: 10px;
   border-radius: var(--radius-pill);
-  background-color: var(--mist);
+  background-color: var(--bg-sage);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
 }
@@ -126,7 +126,7 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background-color: var(--bg);
+  background-color: var(--bg-sage-deep);
   border: 1px solid var(--border-mist);
   color: var(--ink);
 }

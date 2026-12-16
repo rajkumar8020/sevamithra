@@ -3,9 +3,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--sp-1);
-  min-height: 52px;
+  min-height: var(--ctrl-height);
   min-width: 120px;
-  padding: 0 var(--sp-3);
+  padding: 12px 32px;
   border-radius: var(--radius-control);
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -62,7 +62,7 @@
   background-color: transparent;
   color: var(--teal);
   min-width: auto;
-  min-height: 44px;
+  min-height: var(--ctrl-height-sm);
   padding: 0 var(--sp-1);
   text-decoration: underline;
   text-underline-offset: 4px;

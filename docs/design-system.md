@@ -18,41 +18,42 @@
 ### Background System (Surfaces Only)
 | Token | Value | Role |
 |---|---|---|
-| `--bg-page` | `#FBF7F1` | Default warm ivory page background, Categories & Results sections |
-| `--bg-cream` | `#F3EBDD` | Hero gradient start, warm feature panels |
+| `--bg-page` | `#FBF7F1` | Default warm ivory page background, FeatureHighlights & Results sections |
+| `--bg-cream` | `#F3EBDD` | Hero gradient start, Categories & FAQ bands |
 | `--bg-sage` | `#EAF3F0` | Hero gradient end, How It Works band, sticky summary panels |
-| `--bg-sage-deep` | `#DCEBE6` | Form input fills, quick example chips, subtle panels |
+| `--bg-sage-deep` | `#DCEBE6` | Form input fills, quick example chips, nav hover fill, subtle panels |
 | `--bg-peach-tint` | `#FFF1E0` | Advisory banner, warm notices, error alerts |
 | `--bg-deep-teal` | `#0B3B3D` | Trust band dark surface |
 | `--bg-deep-ink` | `#1F2926` | Two-tier header and footer dark surface |
 | `--surface` | `#FFFFFF` | Elevated cards sitting on tinted backgrounds |
 
-### Contrast Guardrails
-- Light backgrounds (`--bg-page`, `--bg-cream`, `--bg-sage`, `--bg-sage-deep`, `--bg-peach-tint`, `--surface`): always use `--ink` (`#2C3531`) or `--teal` / `--teal-dark` text.
-- Dark backgrounds (`--bg-deep-teal`, `--bg-deep-ink`): always use `--surface` (`#FFFFFF`), `--mist`, `--peach`, or `--sand` text. Never place `--ink` or `--teal` on dark surfaces.
-- Eligibility never relies on colour alone: `EligibilityChip` renders an inline SVG icon + text (`Likely eligible`, `More information needed`, `Not eligible`, `Met`, `Unmet`, `Unknown`).
-
 ---
 
-## 2. Typography V2 (`frontend/src/styles/tokens.css` & `base.css`)
+## 2. Typography V3 (`html { font-size: 112.5%; }` — 18px root)
 - **Self-hosted `@fontsource` fonts:** `Plus Jakarta Sans` (`600`, `700`, `800`), `Inter` (`400`, `500`, `600`), `Noto Sans Telugu` (`400`, `600`), `Noto Sans Devanagari` (`400`, `600`).
-- **Fluid Scale:**
-  - `--fs-display`: `clamp(2.5rem, 4.5vw, 3.5rem)` · weight `800` · line-height `1.1` (Hero title only)
-  - `--fs-h1`: `clamp(2rem, 3.4vw, 2.5rem)` · weight `700` · line-height `1.2`
-  - `--fs-h2`: `clamp(1.625rem, 2.6vw, 2rem)` · weight `700` · line-height `1.25` (with `48×4px` `--peach` underline bar)
-  - `--fs-h3`: `1.375rem` · weight `700` · line-height `1.3`
-  - `--fs-lead`: `1.3125rem` · weight `400` · line-height `1.6`
-  - `--fs-body`: `1.125rem` · weight `400` · line-height `1.65` (`68ch` max width, `text-wrap: pretty`)
-  - `--fs-ui`: `1.0625rem` · weight `600` · line-height `1.4`
-  - `--fs-small`: `1rem` · weight `400` · line-height `1.55`
-  - `--fs-eyebrow`: `0.9375rem` · weight `700` · line-height `1.3` · uppercase `0.1em` tracking in `--teal-dark`
-- **Indic scripts (`html[lang='te']`, `html[lang='hi']`):** line-height `1.8`, heading weight `600`, `0` letter-spacing, `+1px` body size.
+- **Fluid Scale (all in `rem`, zero `px` font-sizes):**
+  - `--fs-display`: `clamp(2.75rem, 4.6vw, 4rem)` · weight `800` · Hero title
+  - `--fs-h1`: `clamp(2.25rem, 3.6vw, 2.875rem)` · weight `700` · Page titles
+  - `--fs-h2`: `clamp(1.875rem, 2.8vw, 2.25rem)` · weight `700` · Section titles (with `48×4px` `--peach` bar)
+  - `--fs-h3`: `1.5rem` · weight `700` · Card titles
+  - `--fs-lead`: `1.4rem` · weight `400` · Intro paragraphs
+  - `--fs-body`: `1.2rem` (`~21.6px`) · weight `400` · Body paragraphs (`72ch` max measure)
+  - `--fs-ui`: `1.15rem` · weight `600` · Nav, buttons, labels, inputs
+  - `--fs-small`: `1.05rem` · weight `400` · Helper copy, meta, footer, chips
+  - `--fs-eyebrow`: `1rem` · weight `700` · Uppercase `0.1em` tracking in `--teal-dark`
+- **Indic scripts (`html[lang='te']`, `html[lang='hi']`):** line-height `1.8`, heading weight `600`, `0` tracking, `+1px` body/UI/small size.
 
 ---
 
-## 3. Spacing, Radii, Shadows, Motion & Components
-- **8px Spacing grid:** `--sp-1` (`8px`) through `--sp-12` (`96px`), max container `1200px`.
-- **Radii:** `--radius-card: 20px`, `--radius-control: 14px`, `--radius-pill: 999px`.
-- **Shadows:** Layered soft `--ink` shadows (`6–12%` alpha) for `--shadow-sm`, `--shadow-md`, `--shadow-lg`; `--search-halo` (`0 0 0 4px rgba(17, 100, 102, 0.22)`) on search bar focus.
-- **Section Rhythm:** Header (`--bg-deep-ink`) → Hero (`--bg-cream` → `--bg-sage` with radial `--peach` glow and curved `--bg-page` SVG divider) → Categories (`--bg-page`) → How It Works (`--bg-sage`) → Trust Band (`--bg-deep-teal`) → Footer (`--bg-deep-ink`).
-- **Motion:** Hero staggered entry (`60ms` stagger), `4px` card hover lift, `2px` primary button hover lift, `180ms ease-out` transitions, disabled automatically under `@media (prefers-reduced-motion: reduce)`.
+## 3. Container, Control Dimensions & Components
+- **Fluid Container:** `--container-max: 1680px`, `--container-pad: clamp(24px, 4vw, 72px)`. Shared by Header (`topTier` + `navInner`), Notice banner, Layout `main`, Hero `inner`, HomePage bands, and Footer `inner`.
+- **Header & Nav:** `--topbar-height: 88px` (`56px` lotus, `1.75rem` wordmark), `--nav-height: 72px` (`52px` pills with `24px` horizontal padding & `20px` icons). **Profile** (`/onboarding`) sits at the far right end (`margin-inline-start: auto`, teal fill, white text, user icon, chevron) and stays pinned right on `< 1024px`.
+- **Controls:** `--ctrl-height: 60px` (buttons, inputs, selects), `--ctrl-height-sm: 48px`, `--ctrl-height-search: 72px` (hero pill bar, `1.3rem` input text), `28px` checkboxes/radios with `48px` hit areas.
+- **Presentational UI Features (`frontend/src/components/ui/`):**
+  - `TextSizeControl`: Header `A- / A / A+` root size switcher (`localStorage` persisted).
+  - `ScrollUtilities`: `3px` teal scroll progress bar fixed under the header + `56px` Back-to-Top circle button after `600px` scroll.
+  - `Breadcrumbs`: URL-derived breadcrumb bar on inner pages.
+  - `FeatureHighlights`: 4-card icon strip on Home.
+  - `FaqAccordion`: 5 factual advisory-only Q&A items on Home.
+  - `StickyMobileAction`: `< 768px` primary action bar via `IntersectionObserver`.
+  - `UiPrimitives.module.css` + `.pageTransition`: Skeleton, empty/error card, toast/tooltip classes, and `200ms` route transition (`prefers-reduced-motion` compliant).

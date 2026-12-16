@@ -7,6 +7,8 @@ import Hero from '../components/Hero';
 import Icon from '../components/Icon';
 import Notice from '../components/Notice';
 import RankedSchemeCard from '../components/RankedSchemeCard';
+import FeatureHighlights from '../components/ui/FeatureHighlights';
+import FaqAccordion from '../components/ui/FaqAccordion';
 import { useAppContext } from '../hooks/useAppContext';
 import { getOrCreateSessionId } from '../utils/session';
 import styles from './HomePage.module.css';
@@ -256,6 +258,8 @@ export default function HomePage() {
         </section>
       )}
 
+      <FeatureHighlights />
+
       <section
         className={styles.bandWhite}
         aria-labelledby="categories-heading"
@@ -300,6 +304,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FaqAccordion />
 
       <section className={styles.bandInk} aria-labelledby="trust-heading">
         <div className={styles.bandInner}>

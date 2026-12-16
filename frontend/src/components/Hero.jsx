@@ -79,6 +79,7 @@ export default function Hero({
                 type="submit"
                 className={styles.submitBtn}
                 disabled={loading}
+                data-primary-action="true"
               >
                 <Icon name="search" size={20} />
                 <span>

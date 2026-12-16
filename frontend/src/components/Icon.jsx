@@ -234,6 +234,25 @@ export default function Icon({ name, size = 20, className = '' }) {
           <path d="M12 3a13 13 0 0 0 0 18" />
         </svg>
       );
+    case 'chevronRight':
+      return (
+        <svg {...shared}>
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      );
+    case 'chevronDown':
+      return (
+        <svg {...shared}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      );
+    case 'arrowUp':
+      return (
+        <svg {...shared}>
+          <path d="M12 19V5" />
+          <path d="m6 11 6-6 6 6" />
+        </svg>
+      );
     default:
       return null;
   }

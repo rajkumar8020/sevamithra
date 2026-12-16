@@ -16,16 +16,17 @@
   border-top: none;
   border-bottom: 1px solid var(--sand);
   background-color: var(--bg-peach-tint);
-  padding: 10px var(--sp-3);
+  padding: 12px 0;
 }
 
 .bannerInner {
   max-width: var(--container-max);
   width: 100%;
-  margin: 0 auto;
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--sp-1);
   font-weight: 500;
 }

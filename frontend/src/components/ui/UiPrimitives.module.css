@@ -1,0 +1,60 @@
+/* Token-aligned reusable state & feedback primitives */
+
+.skeletonCard {
+  height: 128px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-mist);
+  background: linear-gradient(
+    90deg,
+    var(--bg-sage) 25%,
+    var(--bg-sage-deep) 50%,
+    var(--bg-sage) 75%
+  );
+  background-size: 200% 100%;
+  animation: mistShimmer 1.4s ease-in-out infinite;
+}
+
+.emptyCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-card);
+  padding: var(--sp-6) var(--sp-4);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.errorCard {
+  background-color: var(--bg-peach-tint);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-card);
+  padding: var(--sp-3);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.toast {
+  background-color: var(--bg-deep-ink);
+  color: var(--surface);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-control);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-small);
+  box-shadow: var(--shadow-lg);
+}
+
+.tooltip {
+  background-color: var(--bg-deep-ink);
+  color: var(--surface);
+  border: 1px solid rgba(255, 203, 154, 0.45);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: var(--fs-small);
+  box-shadow: var(--shadow-md);
+}

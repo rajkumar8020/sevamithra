@@ -28,7 +28,7 @@
   --gradient-teal-hover: linear-gradient(180deg, #116466 0%, #093a3c 100%);
 
   /* Borders (Sand or Mist tints, never grey) */
-  --border-subtle: rgba(17, 100, 102, 0.16);
+  --border-subtle: rgba(17, 100, 102, 0.18);
   --border-mist: #d1e8e2;
   --border-warm: #d9b08c;
   --border-warm-soft: rgba(217, 176, 140, 0.55);
@@ -41,24 +41,24 @@
   --status-unmet-bg: #f6ebe1;
   --status-unmet-border: #d9b08c;
 
-  /* Typography V2 */
+  /* Typography V3 (+12-15% scale over 18px / 112.5% root) */
   --font-heading: 'Plus Jakarta Sans', 'Noto Sans Telugu',
     'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui,
     -apple-system, sans-serif;
 
-  --fs-display: clamp(2.5rem, 4.5vw, 3.5rem);
+  --fs-display: clamp(2.75rem, 4.6vw, 4rem);
   --fs-hero: var(--fs-display);
-  --fs-h1: clamp(2rem, 3.4vw, 2.5rem);
-  --fs-h2: clamp(1.625rem, 2.6vw, 2rem);
-  --fs-h3: 1.375rem;
-  --fs-lead: 1.3125rem;
-  --fs-body: 1.125rem;
-  --fs-ui: 1.0625rem;
+  --fs-h1: clamp(2.25rem, 3.6vw, 2.875rem);
+  --fs-h2: clamp(1.875rem, 2.8vw, 2.25rem);
+  --fs-h3: 1.5rem;
+  --fs-lead: 1.4rem;
+  --fs-body: 1.2rem;
+  --fs-ui: 1.15rem;
   --fs-label: var(--fs-ui);
-  --fs-small: 1rem;
+  --fs-small: 1.05rem;
   --fs-sm: var(--fs-small);
-  --fs-eyebrow: 0.9375rem;
+  --fs-eyebrow: 1rem;
 
   --lh-display: 1.1;
   --lh-h1: 1.2;
@@ -73,7 +73,7 @@
   --lh-heading: var(--lh-h1);
   --lh-indic: 1.8;
 
-  /* 8px Spacing Grid */
+  /* 8px Spacing Grid & Full-Width Container */
   --sp-1: 8px;
   --sp-2: 16px;
   --sp-3: 24px;
@@ -82,11 +82,18 @@
   --sp-8: 64px;
   --sp-12: 96px;
 
-  /* Radii & Layout */
-  --container-max: 1200px;
+  --container-max: 1680px;
+  --container-pad: clamp(24px, 4vw, 72px);
   --radius-card: 20px;
   --radius-control: 14px;
   --radius-pill: 999px;
+
+  /* Control Dimensions */
+  --topbar-height: 88px;
+  --nav-height: 72px;
+  --ctrl-height: 60px;
+  --ctrl-height-sm: 48px;
+  --ctrl-height-search: 72px;
 
   /* Layered Soft Ink Shadows (6-12% alpha) */
   --shadow-sm: 0 1px 2px rgba(44, 53, 49, 0.06),

@@ -1,13 +1,13 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 import { useAppContext } from '../hooks/useAppContext';
 import Icon from './Icon';
+import TextSizeControl from './ui/TextSizeControl';
+import { ScrollProgressBar } from './ui/ScrollUtilities';
 import styles from './Header.module.css';
 
 const NAV_ITEMS = [
   { to: '/', labelKey: 'nav.home', icon: 'home', end: true },
-  { to: '/onboarding', labelKey: 'nav.onboarding', icon: 'user' },
   { to: '/results', labelKey: 'nav.results', icon: 'list' },
   { to: '/checklist', labelKey: 'nav.checklist', icon: 'checklist' },
   { to: '/action-plan', labelKey: 'nav.actionPlan', icon: 'route' },
@@ -24,17 +24,12 @@ const LANG_OPTIONS = [
 export default function Header() {
   const { t } = useTranslation();
   const { language, changeLanguage } = useAppContext();
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className={styles.header}>
       <div className={styles.topTier}>
-        <NavLink
-          to="/"
-          className={styles.brand}
-          onClick={() => setMenuOpen(false)}
-        >
-          <Icon name="lotus" size={40} />
+        <NavLink to="/" className={styles.brand}>
+          <Icon name="lotus" size={56} />
           <span className={styles.brandText}>
             <span className={styles.brandTitle}>{t('app.name')}</span>
             <span className={styles.brandTagline}>{t('app.tagline')}</span>
@@ -42,6 +37,8 @@ export default function Header() {
         </NavLink>
 
         <div className={styles.controls}>
+          <TextSizeControl />
+
           <div
             role="group"
             aria-label={t('language.label')}
@@ -67,17 +64,6 @@ export default function Header() {
               );
             })}
           </div>
-
-          <button
-            type="button"
-            className={styles.menuToggle}
-            aria-expanded={menuOpen}
-            aria-controls="primary-navigation"
-            aria-label={menuOpen ? t('app.menuClose') : t('app.menuOpen')}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <Icon name={menuOpen ? 'close' : 'menu'} size={24} />
-          </button>
         </div>
       </div>
 
@@ -86,27 +72,40 @@ export default function Header() {
           <nav
             id="primary-navigation"
             aria-label={t('app.name')}
-            className={menuOpen ? `${styles.nav} ${styles.navOpen}` : styles.nav}
+            className={styles.nav}
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.end}
-                onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   isActive
                     ? `${styles.navLink} ${styles.navLinkActive}`
                     : styles.navLink
                 }
               >
-                <Icon name={item.icon} size={18} />
+                <Icon name={item.icon} size={20} />
                 <span>{t(item.labelKey)}</span>
               </NavLink>
             ))}
+
+            <NavLink
+              to="/onboarding"
+              className={({ isActive }) =>
+                isActive
+                  ? `${styles.profileBtn} ${styles.profileBtnActive}`
+                  : styles.profileBtn
+              }
+            >
+              <Icon name="user" size={20} />
+              <span>{t('nav.onboarding')}</span>
+              <Icon name="chevronRight" size={18} />
+            </NavLink>
           </nav>
         </div>
       </div>
+      <ScrollProgressBar />
     </header>
   );
 }

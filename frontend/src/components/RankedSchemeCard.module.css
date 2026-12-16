@@ -1,11 +1,12 @@
 .card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border-warm-soft);
+  border-radius: var(--radius-card);
+  padding: var(--sp-3);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: var(--sp-2);
 }
 
 .header {
@@ -13,106 +14,95 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--sp-2);
 }
 
 .title {
   margin: 0;
-  font-size: 1.15rem;
-  color: var(--color-text);
+  font-size: var(--fs-h3);
+  color: var(--ink);
 }
 
 .badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: var(--sp-1);
   align-items: center;
 }
 
 .sampleBadge {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.85rem;
+  padding: 6px 14px;
+  font-size: var(--fs-small);
   font-weight: 700;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-warning-bg);
-  color: var(--color-warning-text);
-  border: 1px solid #f59e0b;
+  border-radius: var(--radius-pill);
+  background-color: var(--sand);
+  color: var(--ink);
 }
 
 .levelBadge {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.85rem;
+  padding: 6px 14px;
+  font-size: var(--fs-small);
   font-weight: 600;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-alt);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-sage);
+  color: var(--ink);
+  border: 1px solid var(--border-mist);
 }
 
-.scoreBadge {
-  display: inline-block;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-success-bg);
-  color: var(--color-success-text);
-  border: 1px solid #10b981;
-}
-
+.scoreBadge,
 .eligLikely {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.85rem;
+  padding: 6px 14px;
+  font-size: var(--fs-small);
   font-weight: 700;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-success-bg);
-  color: var(--color-success-text);
-  border: 1px solid #10b981;
+  border-radius: var(--radius-pill);
+  background-color: var(--status-eligible-bg);
+  color: var(--ink);
+  border: 1px solid var(--status-eligible-border);
 }
 
 .eligInfo {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.85rem;
+  padding: 6px 14px;
+  font-size: var(--fs-small);
   font-weight: 700;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-warning-bg);
-  color: var(--color-warning-text);
-  border: 1px solid #f59e0b;
+  border-radius: var(--radius-pill);
+  background-color: var(--status-info-bg);
+  color: var(--ink);
+  border: 1px solid var(--status-info-border);
 }
 
 .eligNot {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.85rem;
+  padding: 6px 14px;
+  font-size: var(--fs-small);
   font-weight: 700;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-error-bg);
-  color: var(--color-error-text);
-  border: 1px solid #ef4444;
+  border-radius: var(--radius-pill);
+  background-color: var(--status-unmet-bg);
+  color: var(--ink);
+  border: 1px solid var(--status-unmet-border);
 }
 
 .benefit {
   margin: 0;
-  color: var(--color-text);
+  color: var(--ink);
 }
 
 .meta {
   margin: 0;
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
 }
 
 .sourceRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--color-surface-alt);
-  font-size: 0.9rem;
+  gap: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--border-mist);
+  font-size: var(--fs-small);
   align-items: center;
   justify-content: space-between;
 }
@@ -120,7 +110,7 @@
 .sourceDetails {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--sp-2);
 }
 
 .sourceLink {
@@ -129,16 +119,19 @@
 }
 
 .detailLink {
-  display: inline-block;
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-primary);
-  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ctrl-height);
+  padding: 0 32px;
+  border-radius: var(--radius-control);
+  background: var(--gradient-teal);
+  color: var(--surface);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
 }
 
 .detailLink:hover {
-  background-color: var(--color-primary-hover);
+  background: var(--gradient-teal-hover);
+  color: var(--surface);
 }

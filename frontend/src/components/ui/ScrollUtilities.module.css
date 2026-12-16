@@ -1,0 +1,42 @@
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background-color: rgba(209, 232, 226, 0.22);
+  pointer-events: none;
+  z-index: 60;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--teal);
+  transition: width 80ms linear;
+}
+
+.backToTop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--peach);
+  background: var(--gradient-teal);
+  color: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.backToTop:hover {
+  background: var(--gradient-teal-hover);
+  transform: translateY(-2px);
+}

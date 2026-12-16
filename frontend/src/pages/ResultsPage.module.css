@@ -41,7 +41,7 @@
 }
 
 .select {
-  min-height: 52px;
+  min-height: var(--ctrl-height);
   padding: 0 var(--sp-2);
   font-size: var(--fs-body);
   border: 1.5px solid var(--border-subtle);
@@ -56,9 +56,9 @@
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: var(--sp-3);
 }
 
 .skeletonCard {

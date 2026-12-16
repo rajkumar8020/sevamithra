@@ -1,0 +1,39 @@
+.group {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(209, 232, 226, 0.28);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 2px;
+}
+
+.btn {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--mist);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn:hover {
+  background-color: rgba(209, 232, 226, 0.16);
+  color: var(--surface);
+}
+
+.btnActive {
+  background-color: var(--peach);
+  color: var(--ink);
+}
+
+.btnActive:hover {
+  background-color: var(--peach);
+  color: var(--ink);
+}
