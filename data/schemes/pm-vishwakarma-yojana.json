@@ -1,0 +1,32 @@
+{
+  "id": "pm-vishwakarma-yojana",
+  "name": "PM Vishwakarma Yojana",
+  "name_te": "పీఎం విశ్వకర్మ యోజన",
+  "name_hi": "पीएम विश्वकर्मा योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "employment",
+  "benefit": "PM Vishwakarma Yojana (Employment & Skill Development). Refer to the official portal (https://pmvishwakarma.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Traditional artisan / trade activity declaration",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmvishwakarma.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmvishwakarma.gov.in/",
+  "deadlines": "Open continuously through 2028",
+  "last_verified": "2026-12-16"
+}

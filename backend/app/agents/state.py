@@ -6,7 +6,11 @@ SupportedLanguage = Literal["en", "te", "hi"]
 IntentCategory = Literal[
     "agriculture",
     "education",
+    "employment",
     "women",
+    "health",
+    "housing",
+    "finance",
     "senior_citizens",
     "general",
 ]
@@ -38,6 +42,8 @@ class RankedSchemeItem(BaseModel):
 
     id: str
     name: str
+    name_te: str | None = None
+    name_hi: str | None = None
     is_sample: bool
     level: str
     category: str
@@ -46,6 +52,7 @@ class RankedSchemeItem(BaseModel):
     reason: str
     source_url: str
     last_verified: str
+    deadlines: str | None = None
     eligibility_status: str | None = None
     missing_fields: list[str] = Field(default_factory=list)
 

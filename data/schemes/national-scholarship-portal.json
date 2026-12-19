@@ -1,0 +1,39 @@
+{
+  "id": "national-scholarship-portal",
+  "name": "National Scholarship Portal",
+  "name_te": "జాతీయ స్కాలర్‌షిప్ పోర్టల్",
+  "name_hi": "राष्ट्रीय छात्रवृत्ति पोर्टल",
+  "is_sample": false,
+  "level": "central",
+  "category": "education",
+  "benefit": "National Scholarship Portal (Education & Scholarship). Refer to the official portal (https://scholarships.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "student",
+      "label": "You are a student"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 10,
+      "label": "You meet minimum school/college age criteria"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Student institution bonafide & admission proof",
+    "Previous academic marksheet",
+    "Income certificate (if applicable)",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://scholarships.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://scholarships.gov.in/",
+  "deadlines": "2026-12-31 (Central schemes 2026-27 cycle)",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "pradhan-mantri-jan-dhan-yojana",
+  "name": "Pradhan Mantri Jan Dhan Yojana",
+  "name_te": "ప్రధానమంత్రి జన్ ధన్ యోజన",
+  "name_hi": "प्रधानमंत्री जन धन योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "Pradhan Mantri Jan Dhan Yojana (Finance, Enterprise & Insurance). Refer to the official portal (https://pmjdy.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Passport-size photographs"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmjdy.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmjdy.gov.in/",
+  "deadlines": "Open year-round (no closing date)",
+  "last_verified": "2026-12-16"
+}

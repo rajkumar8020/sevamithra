@@ -1,0 +1,31 @@
+{
+  "id": "startup-india",
+  "name": "Startup India",
+  "name_te": "స్టార్టప్ ఇండియా",
+  "name_hi": "स्टार्टअप इंडिया",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "Startup India (Finance, Enterprise & Insurance). Refer to the official portal (https://www.startupindia.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Founder identity proof",
+    "Entity incorporation / partnership registration",
+    "Startup pitch / innovation brief"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.startupindia.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.startupindia.gov.in/",
+  "deadlines": "Open indefinitely (year-round DPIIT recognition)",
+  "last_verified": "2026-12-16"
+}

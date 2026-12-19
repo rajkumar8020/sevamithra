@@ -1,0 +1,39 @@
+{
+  "id": "namo-drone-didi",
+  "name": "Namo Drone Didi",
+  "name_te": "నమో డ్రోన్ దీదీ",
+  "name_hi": "नमो ड्रोन दीदी",
+  "is_sample": false,
+  "level": "central",
+  "category": "women",
+  "benefit": "Namo Drone Didi (Women & Child Welfare). Refer to the official portal (https://www.myscheme.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "gender",
+      "op": "equals",
+      "value": "female",
+      "label": "Applicant is a woman or girl child"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Women Self-Help Group (SHG) membership record",
+    "Drone training nomination / endorsement",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.myscheme.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.myscheme.gov.in/",
+  "deadlines": "2026-03-31 initial phase (SHG rollout)",
+  "last_verified": "2026-12-16"
+}

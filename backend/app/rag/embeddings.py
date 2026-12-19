@@ -10,52 +10,121 @@ from app.core.config import get_settings
 # MockHashEmbedder and lexical scorer when EMBEDDING_PROVIDER=mock.
 MULTILINGUAL_CONCEPT_MAP: tuple[tuple[tuple[str, ...], tuple[str, ...]], ...] = (
     (
-        ("రైతు", "किसान", "कृषि", "खेती", "వ్యవసాయ"),
-        ("farmer", "agriculture"),
+        ("రైతు", "किसान", "कृषि", "खेती", "వ్యవసాయ", "krishi", "kisan"),
+        ("farmer", "agriculture", "farming"),
     ),
     (
-        ("పంట", "फसल"),
-        ("crop", "cultivation"),
+        ("పంట", "फसल", "fasal"),
+        ("crop", "cultivation", "fasal"),
     ),
     (
-        ("నష్ట", "దెబ్బతి", "खराब", "नुकसान", "क्षति", "बर्बाद"),
-        ("loss", "damage", "damaged", "relief", "failed"),
+        (
+            "నష్ట", "దెబ్బతి", "खराब", "नुकसान", "क्षति", "बर्बाद",
+            "loss", "damage", "damaged", "failed",
+        ),
+        ("loss", "damage", "damaged", "relief", "failed", "bima", "fasal"),
     ),
     (
-        ("విత్తన", "ఎరువు", "పెట్టుబడి", "बीज", "खाद", "निवेश"),
-        ("input", "seasonal", "seeds", "cultivation"),
+        (
+            "విత్తన", "ఎరువు", "పెట్టుబడి", "बीज", "खाद", "निवेश",
+            "seed", "seeds", "soil",
+        ),
+        ("input", "seasonal", "seeds", "cultivation", "sinchayee", "fertilizer", "soil"),
     ),
     (
-        ("ఆదాయ", "చిన్న", "సన్నకారు", "आय", "अनुदान", "छोटे"),
-        ("income", "grant", "small", "marginal"),
+        ("ఆదాయ", "చిన్న", "సన్నకారు", "आय", "अनुदान", "छोटे", "samman", "nidhi"),
+        ("income", "grant", "small", "marginal", "samman", "nidhi"),
+    ),
+    (
+        ("sinchayee", "irrigation", "నీటిపారుదల", "सिंचाई"),
+        ("irrigation", "sinchayee", "water"),
+    ),
+    (
+        ("matsya", "fisheries", "fish", "మత్స్య", "मत्स्य"),
+        ("fisheries", "matsya", "aquaculture"),
+    ),
+    (
+        ("bima", "insurance", "బీమా", "बीमा"),
+        ("bima", "insurance", "suraksha"),
     ),
     (
         ("విద్యార్థి", "కళాశాల", "చదువు", "छात्र", "कॉलेज", "पढ़ाई", "शिक्षा"),
-        ("student", "education", "institution"),
+        ("student", "education", "institution", "scholarship"),
     ),
     (
-        ("స్కాలర్", "ఉపకార", "ఫీజు", "छात्रवृत्ति", "शुल्क", "फीस"),
-        ("scholarship", "tuition", "merit", "post", "matric"),
+        (
+            "స్కాలర్", "ఉపకార", "ఫీజు", "छात्रवृत्ति", "शुल्क", "फीस",
+            "scholarship", "fellowship",
+        ),
+        ("scholarship", "tuition", "merit", "post", "matric", "fellowship"),
     ),
     (
-        ("మెరిట్", "డిగ్రీ", "ఇంజనీరింగ్", "योग्यता", "मेधावी", "स्नातक"),
-        ("merit", "higher", "undergraduate", "central"),
+        (
+            "మెరిట్", "డిగ్రీ", "ఇంజనీరింగ్", "योग्यता", "मेधावी", "स्नातक",
+            "sector", "inspire", "merit",
+        ),
+        ("merit", "higher", "undergraduate", "central", "sector", "inspire"),
     ),
     (
-        ("మహిళ", "స్త్రీ", "महिला", "नारी", "औरत"),
-        ("women", "female"),
+        (
+            "ఉద్యోగ", "నైపుణ్య", "ఉపాధి", "रोजगार", "कौशल", "नौकरी", "प्रशिक्षण",
+            "kaushal", "kaushalya", "vishwakarma",
+        ),
+        (
+            "skill", "training", "employment", "livelihood",
+            "kaushal", "internship", "apprenticeship",
+        ),
     ),
     (
-        ("స్వయం", "ఉపాధి", "వ్యాపార", "రుణ", "उद्यम", "स्वयं", "व्यापार", "ऋण"),
-        ("self", "help", "enterprise", "loan", "subsidy"),
+        ("మహిళ", "స్త్రీ", "महिला", "नारी", "औरत", "mahila", "didi", "woman", "women"),
+        ("women", "female", "woman"),
     ),
     (
-        ("గర్భిణి", "మాతృ", "పోషణ", "ప్రసూతి", "గర్భవతి", "गर्भवती", "मातृत्व", "पोषण"),
-        ("maternal", "maternity", "nutrition", "pregnant", "health"),
+        (
+            "స్వయం", "ఉపాధి", "వ్యాపార", "రుణ", "उद्यम", "स्वयं", "व्यापार", "ऋण",
+            "mudra", "svanidhi", "lakhpati",
+        ),
+        (
+            "self", "help", "enterprise", "loan", "subsidy",
+            "business", "mudra", "lakhpati", "startup",
+        ),
     ),
     (
-        ("వృద్ధ", "సీనియర్", "పెన్షన్", "పింఛన్", "ముసలి", "वरिष्ठ", "वृद्ध", "पेंशन", "बुजुर्ग"),
-        ("senior", "citizen", "pension", "old", "age", "social", "security"),
+        (
+            "గర్భిణి", "మాతృ", "పోషణ", "ప్రసూతి", "గర్భవతి",
+            "गर्भवती", "मातृत्व", "पोषण", "matru", "janani", "poshan",
+        ),
+        (
+            "maternal", "maternity", "nutrition", "pregnant",
+            "health", "matru", "janani", "poshan",
+        ),
+    ),
+    (
+        (
+            "ఆరోగ్య", "ఆసుపత్రి", "వైద్య", "మందు",
+            "स्वास्थ्य", "अस्पताल", "चिकित्सा", "दवा",
+            "ayushman", "janaushadhi", "swasthya", "nikshay",
+        ),
+        ("health", "hospital", "medical", "medicine", "ayushman", "treatment"),
+    ),
+    (
+        (
+            "ఇల్లు", "గృహ", "నీరు", "విద్యుత్", "పారిశుధ్య",
+            "आवास", "घर", "पानी", "बिजली", "सोलर", "स्वच्छ",
+            "awas", "swachh", "jal", "bijli", "surya", "saubhagya", "sadak",
+        ),
+        ("housing", "house", "water", "sanitation", "electricity", "solar", "awas", "road"),
+    ),
+    (
+        (
+            "వృద్ధ", "సీనియర్", "పెన్షన్", "పింఛన్", "ముసలి",
+            "वरिष्ठ", "वृद्ध", "पेंशन", "बुजुर्ग", "maandhan",
+        ),
+        ("senior", "citizen", "pension", "old", "age", "social", "security", "elderly"),
+    ),
+    (
+        ("annapurna", "anna", "nfsa", "garib"),
+        ("food", "grain", "ration", "security", "senior"),
     ),
     (
         ("తెలంగాణ", "तेलंगाना"),
@@ -63,7 +132,7 @@ MULTILINGUAL_CONCEPT_MAP: tuple[tuple[tuple[str, ...], tuple[str, ...]], ...] = 
     ),
     (
         ("కేంద్ర", "केंद्र", "राष्ट्रीय"),
-        ("central",),
+        ("central", "national"),
     ),
 )
 
@@ -72,9 +141,13 @@ def extract_multilingual_tokens(text: str) -> list[str]:
     """Tokenize text and append canonical English concepts for TE/HI stems."""
     lowered = text.lower()
     tokens = re.findall(r"[\w\u0900-\u097f\u0c00-\u0c7f]+", lowered)
+    token_set = set(tokens)
     expanded = list(tokens)
     for triggers, english_terms in MULTILINGUAL_CONCEPT_MAP:
-        if any(trigger in lowered for trigger in triggers):
+        if any(
+            (trigger in token_set) if trigger.isascii() else (trigger in lowered)
+            for trigger in triggers
+        ):
             expanded.extend(english_terms)
     return expanded
 

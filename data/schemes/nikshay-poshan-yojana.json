@@ -1,0 +1,31 @@
+{
+  "id": "nikshay-poshan-yojana",
+  "name": "Nikshay Poshan Yojana",
+  "name_te": "నిక్షయ్ పోషణ్ యోజన",
+  "name_hi": "निक्षय पोषण योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "Nikshay Poshan Yojana (Health & Medical Care). Refer to the official portal (https://nikshay.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "TB notification / Nikshay treatment ID record",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nikshay.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nikshay.in/",
+  "deadlines": "Ongoing year-round (2026-27 active TB treatment)",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "swachh-bharat-mission-gramin",
+  "name": "Swachh Bharat Mission – Gramin",
+  "name_te": "స్వచ్ఛ భారత్ మిషన్ – గ్రామీణ",
+  "name_hi": "स्वच्छ भारत मिशन – ग्रामीण",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "Swachh Bharat Mission – Gramin (Housing & Infrastructure). Refer to the official portal (https://swachhbharatmission.ddws.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Rural address proof",
+    "Gram Panchayat household sanitation application",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://swachhbharatmission.ddws.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://swachhbharatmission.ddws.gov.in/",
+  "deadlines": "Ongoing year-round (SBM-G Phase II)",
+  "last_verified": "2026-12-16"
+}

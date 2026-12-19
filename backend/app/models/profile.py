@@ -12,8 +12,10 @@ class CitizenProfile(Base):
     __tablename__ = "citizen_profiles"
 
     session_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    name: Mapped[str | None] = mapped_column(String(80), nullable=True)
     occupation: Mapped[str | None] = mapped_column(String(64), nullable=True)
     age: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    mobile_number: Mapped[str | None] = mapped_column(String(20), nullable=True)
     gender: Mapped[str | None] = mapped_column(String(32), nullable=True)
     social_category: Mapped[str | None] = mapped_column(String(32), nullable=True)
     income_band: Mapped[str | None] = mapped_column(String(32), nullable=True)

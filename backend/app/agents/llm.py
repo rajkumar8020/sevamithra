@@ -91,6 +91,7 @@ class LLMClient:
                 term in lowered
                 for term in (
                     "farmer", "crop", "farm", "agriculture", "seed",
+                    "kisan", "fasal", "irrigation", "livestock", "fisheries",
                     "రైతు", "పంట", "వ్యవసాయ", "విత్తన",
                     "किसान", "फसल", "कृषि", "खेती", "बीज",
                 )
@@ -99,7 +100,8 @@ class LLMClient:
             elif any(
                 term in lowered
                 for term in (
-                    "student", "scholarship", "college", "study", "merit", "tuition",
+                    "student", "scholarship", "college", "study",
+                    "merit", "tuition", "fellowship", "matric",
                     "విద్యార్థి", "స్కాలర్", "కళాశాల", "ఉపకార",
                     "छात्र", "छात्रवृत्ति", "कॉलेज", "शिक्षा",
                 )
@@ -108,16 +110,60 @@ class LLMClient:
             elif any(
                 term in lowered
                 for term in (
-                    "woman", "women", "maternity", "pregnant", "nutrition", "shg",
-                    "మహిళ", "స్త్రీ", "గర్భిణి", "పోషణ", "మాతృ",
-                    "महिला", "गर्भवती", "मातृत्व", "पोषण",
+                    "skill", "employment", "job", "apprenticeship", "internship",
+                    "career", "vishwakarma", "mgnrega", "kaushal", "livelihood",
+                    "ఉద్యోగ", "నైపుణ్య", "ఉపాధి",
+                    "रोजगार", "कौशल", "नौकरी", "प्रशिक्षण",
+                )
+            ):
+                category = "employment"
+            elif any(
+                term in lowered
+                for term in (
+                    "woman", "women", "maternity", "pregnant", "shg",
+                    "girl", "ujjwala", "sukanya", "anganwadi", "lakhpati",
+                    "మహిళ", "స్త్రీ", "గర్భిణి", "మాతృ",
+                    "महिला", "गर्भवती", "मातृत्व",
                 )
             ):
                 category = "women"
             elif any(
                 term in lowered
                 for term in (
-                    "senior", "pension", "elderly", "old age",
+                    "health", "hospital", "medical", "ayushman", "medicine",
+                    "dialysis", "telemedicine", "janani", "poshan", "nutrition",
+                    "ఆరోగ్య", "ఆసుపత్రి", "వైద్య", "పోషణ",
+                    "स्वास्थ्य", "अस्पताल", "चिकित्सा", "पोषण",
+                )
+            ):
+                category = "health"
+            elif any(
+                term in lowered
+                for term in (
+                    "housing", "awas", "sanitation", "swachh", "jal jeevan",
+                    "drinking water", "solar", "electricity", "bijli",
+                    "saubhagya", "sadak",
+                    "ఇల్లు", "గృహ", "నీరు", "విద్యుత్",
+                    "आवास", "घर", "पानी", "बिजली", "सोलर", "स्वच्छ",
+                )
+            ):
+                category = "housing"
+            elif any(
+                term in lowered
+                for term in (
+                    "loan", "mudra", "startup", "stand-up", "enterprise",
+                    "business", "jan dhan", "svanidhi", "suraksha bima",
+                    "jeevan jyoti",
+                    "వ్యాపార", "రుణ", "బ్యాంక్",
+                    "व्यापार", "ऋण", "बैंक", "उद्यम",
+                )
+            ):
+                category = "finance"
+            elif any(
+                term in lowered
+                for term in (
+                    "senior", "pension", "elderly", "old age", "widow",
+                    "disability", "annapurna", "ration", "food security",
                     "వృద్ధ", "సీనియర్", "పెన్షన్", "పింఛన్",
                     "वरिष्ठ", "वृद्ध", "पेंशन", "बुजुर्ग",
                 )

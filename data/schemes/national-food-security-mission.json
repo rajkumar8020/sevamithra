@@ -1,0 +1,38 @@
+{
+  "id": "national-food-security-mission",
+  "name": "National Food Security Mission",
+  "name_te": "జాతీయ ఆహార భద్రతా మిషన్",
+  "name_hi": "राष्ट्रीय खाद्य सुरक्षा मिशन",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "National Food Security Mission (Agriculture & Farmer Support). Refer to the official portal (https://nfsm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land ownership / cultivation record",
+    "Seed / input subsidy application",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nfsm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nfsm.gov.in/",
+  "deadlines": "Seasonal Kharif/Rabi windows via state portals",
+  "last_verified": "2026-12-16"
+}

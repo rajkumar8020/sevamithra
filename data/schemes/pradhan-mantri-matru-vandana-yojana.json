@@ -1,0 +1,38 @@
+{
+  "id": "pradhan-mantri-matru-vandana-yojana",
+  "name": "Pradhan Mantri Matru Vandana Yojana",
+  "name_te": "ప్రధానమంత్రి మాతృ వందన యోజన",
+  "name_hi": "प्रधानमंत्री मातृ वंदना योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "women",
+  "benefit": "Pradhan Mantri Matru Vandana Yojana (Women & Child Welfare). Refer to the official portal (https://pmmvy.wcd.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "gender",
+      "op": "equals",
+      "value": "female",
+      "label": "Applicant is a woman or girl child"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Maternal & Child Protection (MCP) card",
+    "Pregnancy / childbirth hospital record",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmmvy.wcd.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmmvy.wcd.gov.in/",
+  "deadlines": "Open year-round (rolling pregnancy registration)",
+  "last_verified": "2026-12-16"
+}

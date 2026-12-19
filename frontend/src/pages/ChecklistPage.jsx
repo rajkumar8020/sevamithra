@@ -1,16 +1,25 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
-import { fetchMultiChecklist, fetchSchemes } from '../api/client';
+import {
+  downloadMultiChecklistPdf,
+  fetchMultiChecklist,
+  fetchSchemes,
+  getChecklistPdfUrl,
+} from '../api/client';
 import Button from '../components/Button';
 import Icon from '../components/Icon';
 import Notice from '../components/Notice';
 import { useAppContext } from '../hooks/useAppContext';
 import { getOrCreateSessionId } from '../utils/session';
+import {
+  getLocalizedRequiredBy,
+  getLocalizedSchemeName,
+} from '../utils/schemeI18n';
 import styles from './ChecklistPage.module.css';
 
 export default function ChecklistPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
   const { lastChatResult } = useAppContext();
 
@@ -32,6 +41,7 @@ export default function ChecklistPage() {
   const [checklist, setChecklist] = useState(null);
   const [checkedDocs, setCheckedDocs] = useState({});
   const [loading, setLoading] = useState(true);
+  const [downloading, setDownloading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
@@ -107,31 +117,33 @@ export default function ChecklistPage() {
     ? visibleChecklist.items.filter((item) => checkedDocs[item.document]).length
     : 0;
 
-  function handleDownload() {
-    if (!visibleChecklist) return;
-    const lines = [
-      'SevaMitra AI - Personalised Document Checklist (Advisory Only)',
-      t('checklist.totalCount', { count: visibleChecklist.total_documents }),
-      '',
-    ];
-    visibleChecklist.items.forEach((item, index) => {
-      const mark = checkedDocs[item.document] ? '[x]' : '[ ]';
-      lines.push(`${index + 1}. ${mark} ${item.document}`);
-      lines.push(`    ${t('checklist.requiredFor')} ${item.required_by.join(', ')}`);
-      if (item.note) {
-        lines.push(`    Note: ${item.note}`);
-      }
-    });
-
-    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'sevamitra-document-checklist.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+  async function handleDownload() {
+    if (!visibleChecklist || downloading) return;
+    setDownloading(true);
+    setErrorMsg('');
+    try {
+      const checkedList = visibleChecklist.items
+        .filter((item) => checkedDocs[item.document])
+        .map((item) => item.document);
+      const blob = await downloadMultiChecklistPdf({
+        schemeIds: selectedIds,
+        sessionId: getOrCreateSessionId(),
+        language: i18n.language || 'en',
+        checkedDocs: checkedList,
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'sevamitra-document-checklist.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch {
+      setErrorMsg(t('checklist.error'));
+    } finally {
+      setDownloading(false);
+    }
   }
 
   return (
@@ -170,7 +182,7 @@ export default function ChecklistPage() {
                   .filter((scheme) => {
                     const q = filterText.trim().toLowerCase();
                     if (!q) return true;
-                    return `${scheme.name} ${scheme.category}`
+                    return `${scheme.name} ${scheme.name_te || ''} ${scheme.name_hi || ''} ${scheme.category}`
                       .toLowerCase()
                       .includes(q);
                   })
@@ -181,7 +193,7 @@ export default function ChecklistPage() {
                         checked={selectedIds.includes(scheme.id)}
                         onChange={() => toggleScheme(scheme.id)}
                       />
-                      <span>{scheme.name}</span>
+                      <span>{getLocalizedSchemeName(scheme, i18n.language)}</span>
                     </label>
                   ))}
               </div>
@@ -228,7 +240,11 @@ export default function ChecklistPage() {
                     </label>
                     <p className={styles.docMeta}>
                       {t('checklist.requiredFor')}{' '}
-                      {item.required_by.join(', ')}
+                      {getLocalizedRequiredBy(
+                        item,
+                        i18n.language,
+                        Object.fromEntries(allSchemes.map((s) => [s.id, s]))
+                      ).join(', ')}
                     </p>
                     {item.note && <p className={styles.docNote}>{item.note}</p>}
                   </li>
@@ -250,10 +266,29 @@ export default function ChecklistPage() {
                   })}
                 </p>
                 {visibleChecklist.items.length > 0 && (
-                  <Button variant="primary" onClick={handleDownload}>
-                    <Icon name="download" size={20} />
-                    <span>{t('checklist.downloadButton')}</span>
-                  </Button>
+                  <>
+                    <Button variant="primary" onClick={handleDownload} disabled={downloading}>
+                      <Icon name="download" size={20} />
+                      <span>{t('checklist.downloadButton')}</span>
+                    </Button>
+
+                    <Button
+                      variant="secondary"
+                      href={getChecklistPdfUrl({
+                        schemeIds: selectedIds,
+                        language: i18n.language || 'en',
+                        checkedDocs: visibleChecklist.items
+                          .filter((item) => checkedDocs[item.document])
+                          .map((item) => item.document),
+                        inline: true,
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon name="document" size={20} />
+                      <span>{t('checklist.viewButton', 'View Checklist')}</span>
+                    </Button>
+                  </>
                 )}
               </>
             )}

@@ -14,7 +14,16 @@ EligibilityOperator = Literal[
 ]
 
 SchemeLevel = Literal["state", "central"]
-SchemeCategory = Literal["agriculture", "education", "women", "senior_citizens"]
+SchemeCategory = Literal[
+    "agriculture",
+    "education",
+    "employment",
+    "women",
+    "health",
+    "housing",
+    "finance",
+    "senior_citizens",
+]
 
 
 class EligibilityRule(BaseModel):
@@ -51,12 +60,18 @@ class Scheme(BaseModel):
 
     id: str = Field(..., min_length=1, pattern=r"^[a-z0-9-]+$")
     name: str = Field(..., min_length=1)
+    name_te: str | None = None
+    name_hi: str | None = None
     is_sample: bool = True
     level: SchemeLevel
     category: SchemeCategory
+    department: str | None = None
+    objective: str | None = None
     benefit: str = Field(..., min_length=1)
     eligibility: list[EligibilityRule] = Field(default_factory=list)
     documents: list[str] = Field(default_factory=list)
     steps: list[str] = Field(default_factory=list)
+    deadlines: str | None = None
+    helpline: str | None = None
     source_url: HttpUrl
     last_verified: date

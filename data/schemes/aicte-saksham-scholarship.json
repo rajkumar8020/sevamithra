@@ -1,0 +1,40 @@
+{
+  "id": "aicte-saksham-scholarship",
+  "name": "AICTE Saksham Scholarship",
+  "name_te": "ఏఐసీటీఈ సక్షమ్ స్కాలర్‌షిప్",
+  "name_hi": "एआईसीटीई सक्षम छात्रवृत्ति",
+  "is_sample": false,
+  "level": "central",
+  "category": "education",
+  "benefit": "AICTE Saksham Scholarship (Education & Scholarship). Refer to the official portal (https://www.aicte-india.org/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "student",
+      "label": "You are a student"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 10,
+      "label": "You meet minimum school/college age criteria"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "AICTE technical course admission letter",
+    "Disability certificate",
+    "Previous academic marksheet",
+    "Family income certificate",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.aicte-india.org/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.aicte-india.org/",
+  "deadlines": "2026-12-31 (2026-27 NSP cycle)",
+  "last_verified": "2026-12-16"
+}

@@ -24,10 +24,14 @@ import PasswordField from '../components/ui/PasswordField';
 import PasswordStrength from '../components/ui/PasswordStrength';
 import { evaluatePassword } from '../components/ui/passwordPolicy';
 import { useAppContext } from '../hooks/useAppContext';
+import {
+  getLocalizedDeadline,
+  getLocalizedSchemeName,
+} from '../utils/schemeI18n';
 import styles from './AdminPage.module.css';
 
 export default function AdminPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { adminToken: token, loginAdmin, logoutAdmin } = useAppContext();
 
   const [view, setView] = useState(() => {
@@ -898,7 +902,7 @@ export default function AdminPage() {
           {schemes.map((scheme) => (
             <div key={scheme.id} className={styles.rowCard}>
               <div className={styles.rowTop}>
-                <strong>{scheme.name}</strong>
+                <strong>{getLocalizedSchemeName(scheme, i18n.language)}</strong>
                 <Button
                   variant="warmDanger"
                   onClick={() => handleDeleteScheme(scheme.id)}
@@ -908,6 +912,9 @@ export default function AdminPage() {
               </div>
               <span className={styles.meta}>
                 {scheme.id} | {scheme.category} | {scheme.last_verified}
+                {scheme.deadlines
+                  ? ` | ${t('scheme.lastDateLabel')} ${getLocalizedDeadline(scheme.deadlines, t)}`
+                  : ''}
               </span>
             </div>
           ))}

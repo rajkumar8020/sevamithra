@@ -15,7 +15,7 @@ def test_load_four_sample_permissions() -> None:
 def test_find_applicable_permissions_for_farmer_with_crop_damage() -> None:
     """Farmer with crop damage matches both crop damage note and land record extract."""
     scheme_map = load_scheme_map()
-    schemes = [scheme_map["sample-farmer-crop-loss-relief"]]
+    schemes = [scheme_map["pradhan-mantri-fasal-bima-yojana"]]
     profile = {
         "occupation": "farmer",
         "state": "Telangana",
@@ -32,7 +32,7 @@ def test_find_applicable_permissions_for_farmer_with_crop_damage() -> None:
 def test_find_applicable_permissions_excludes_unmet_rules() -> None:
     """If crop_damaged is False, crop damage inspection note is excluded."""
     scheme_map = load_scheme_map()
-    schemes = [scheme_map["sample-farmer-crop-loss-relief"]]
+    schemes = [scheme_map["pradhan-mantri-fasal-bima-yojana"]]
     matched = find_applicable_permissions(
         schemes,
         profile={"occupation": "farmer", "state": "Telangana", "crop_damaged": False},

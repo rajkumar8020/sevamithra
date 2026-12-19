@@ -1,0 +1,33 @@
+{
+  "id": "indira-gandhi-national-old-age-pension-scheme",
+  "name": "Indira Gandhi National Old Age Pension Scheme",
+  "name_te": "ఇందిరా గాంధీ జాతీయ వృద్ధాప్య పింఛన్ పథకం",
+  "name_hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "Indira Gandhi National Old Age Pension Scheme (Senior Citizens & Social Security). Refer to the official portal (https://nsap.nic.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 60,
+      "label": "You are 60 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Age proof (60+ years)",
+    "BPL / income certificate",
+    "Address proof",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nsap.nic.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nsap.nic.in/",
+  "deadlines": "2031-03-31 (Open year-round under NSAP)",
+  "last_verified": "2026-12-16"
+}

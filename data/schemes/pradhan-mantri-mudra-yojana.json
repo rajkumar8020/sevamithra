@@ -1,0 +1,33 @@
+{
+  "id": "pradhan-mantri-mudra-yojana",
+  "name": "Pradhan Mantri MUDRA Yojana",
+  "name_te": "ప్రధానమంత్రి ముద్రా యోజన",
+  "name_hi": "प्रधानमंत्री मुद्रा योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "Pradhan Mantri MUDRA Yojana (Finance, Enterprise & Insurance). Refer to the official portal (https://www.mudra.org.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Business / micro-enterprise plan & quotation",
+    "Passport-size photographs",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.mudra.org.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.mudra.org.in/",
+  "deadlines": "2031-03-31 (Open year-round CGFMU cycle)",
+  "last_verified": "2026-12-16"
+}

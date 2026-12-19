@@ -68,10 +68,10 @@ def test_discovery_node_ranks_farmer_crop_loss(tmp_path: Path) -> None:
     ranked = result["ranked_schemes"]
     assert len(ranked) >= 1
     top = ranked[0]
-    assert top["id"] == "sample-farmer-crop-loss-relief"
-    assert top["is_sample"] is True
-    assert top["source_url"].startswith("https://example.gov.in/")
-    assert top["last_verified"] == "2026-12-01"
+    assert top["id"] == "pradhan-mantri-fasal-bima-yojana"
+    assert top["is_sample"] is False
+    assert top["source_url"] == "https://pmfby.gov.in/"
+    assert top["last_verified"] == "2026-12-16"
 
 
 def test_explanation_node_handles_empty_results() -> None:
@@ -117,13 +117,13 @@ def test_eligibility_and_document_nodes() -> None:
                 "crop_damaged": True,
             },
             "ranked_schemes": [
-                {"id": "sample-farmer-crop-loss-relief"},
-                {"id": "sample-farmer-input-support"},
+                {"id": "pradhan-mantri-fasal-bima-yojana"},
+                {"id": "pm-kisan-samman-nidhi"},
             ],
         }
     )
     assert (
-        elig["eligibility_results"]["sample-farmer-crop-loss-relief"]["overall_status"]
+        elig["eligibility_results"]["pradhan-mantri-fasal-bima-yojana"]["overall_status"]
         == "Likely eligible"
     )
     assert elig["ranked_schemes"][0]["eligibility_status"] == "Likely eligible"
@@ -148,7 +148,7 @@ def test_rules_and_process_nodes() -> None:
                 "state": "Telangana",
                 "crop_damaged": True,
             },
-            "ranked_schemes": [{"id": "sample-farmer-crop-loss-relief"}],
+            "ranked_schemes": [{"id": "pradhan-mantri-fasal-bima-yojana"}],
         }
     )
     assert len(rules_out["applicable_permissions"]) >= 1
@@ -159,8 +159,8 @@ def test_rules_and_process_nodes() -> None:
     process_out = run_process_node(
         {
             "language": "en",
-            "ranked_schemes": [{"id": "sample-farmer-crop-loss-relief"}],
+            "ranked_schemes": [{"id": "pradhan-mantri-fasal-bima-yojana"}],
         }
     )
     assert len(process_out["process_steps"]) >= 3
-    assert "SAMPLE Farmer Crop Loss Relief Scheme" in process_out["process_steps"][0]
+    assert "Pradhan Mantri Fasal Bima Yojana" in process_out["process_steps"][0]

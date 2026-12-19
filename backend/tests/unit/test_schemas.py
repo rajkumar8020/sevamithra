@@ -8,18 +8,27 @@ from app.schemas.scheme import EligibilityRule, Scheme
 from app.services.scheme_loader import load_schemes
 
 
-def test_load_eight_sample_schemes() -> None:
-    """All 8 SAMPLE schemes in data/schemes/ must validate and follow sample rules."""
+def test_load_hundred_schemes() -> None:
+    """All 100 schemes in data/schemes/ must validate across all 8 categories."""
     schemes = load_schemes()
-    assert len(schemes) == 108
+    assert len(schemes) == 100
 
     categories = {scheme.category for scheme in schemes}
-    assert {"agriculture", "education", "women", "senior_citizens"} <= categories
+    assert categories == {
+        "agriculture",
+        "education",
+        "employment",
+        "women",
+        "health",
+        "housing",
+        "finance",
+        "senior_citizens",
+    }
 
     for scheme in schemes:
-        assert scheme.is_sample is True
-        assert scheme.name.startswith("SAMPLE ")
-        assert str(scheme.source_url).startswith("https://example.gov.in/")
+        assert scheme.is_sample is False
+        assert not scheme.name.startswith("SAMPLE ")
+        assert str(scheme.source_url).startswith("https://")
         assert len(scheme.documents) >= 1
         assert len(scheme.steps) >= 1
 

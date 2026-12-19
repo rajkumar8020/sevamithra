@@ -1,11 +1,16 @@
-export default function Icon({ name, size = 20, className = '' }) {
+export default function Icon({
+  name,
+  size = 20,
+  strokeWidth = 2,
+  className = '',
+}) {
   const shared = {
     width: size,
     height: size,
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
-    strokeWidth: 2,
+    strokeWidth,
     strokeLinecap: 'round',
     strokeLinejoin: 'round',
     'aria-hidden': 'true',
@@ -47,6 +52,17 @@ export default function Icon({ name, size = 20, className = '' }) {
           <path d="M12 8h.01" />
         </svg>
       );
+    case 'bot':
+      return (
+        <svg {...shared}>
+          <path d="M12 8V4H8" />
+          <rect width="16" height="12" x="4" y="8" rx="2" />
+          <path d="M2 14h2" />
+          <path d="M20 14h2" />
+          <path d="M15 13v2" />
+          <path d="M9 13v2" />
+        </svg>
+      );
     case 'check':
       return (
         <svg {...shared}>
@@ -86,32 +102,59 @@ export default function Icon({ name, size = 20, className = '' }) {
     case 'farmer':
       return (
         <svg {...shared}>
-          <path d="M12 21V9" />
-          <path d="M12 13c-4 0-6-3-6-6 3.5 0 6 2 6 6Z" />
-          <path d="M12 11c4 0 6-3 6-6-3.5 0-6 2-6 6Z" />
-          <path d="M5 21h14" />
+          <path d="M7 20h10" />
+          <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+          <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+          <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
         </svg>
       );
     case 'student':
       return (
         <svg {...shared}>
-          <path d="m2 10 10-5 10 5-10 5-10-5Z" />
-          <path d="M6 12v5c3 2 9 2 12 0v-5" />
+          <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
           <path d="M22 10v6" />
+          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
         </svg>
       );
     case 'women':
       return (
         <svg {...shared}>
-          <circle cx="12" cy="8" r="4" />
-          <path d="M6 21v-1a6 6 0 0 1 12 0v1" />
-          <path d="M12 15v6" />
+          <circle cx="12" cy="7" r="4" />
+          <path d="M5.5 21a6.5 6.5 0 0 1 13 0" />
         </svg>
       );
     case 'senior':
       return (
         <svg {...shared}>
-          <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" />
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+      );
+    case 'briefcase':
+      return (
+        <svg {...shared}>
+          <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          <rect width="20" height="14" x="2" y="6" rx="2" />
+        </svg>
+      );
+    case 'heartPulse':
+      return (
+        <svg {...shared}>
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          <path d="M7 11.5h2.5l1.5-2.5 2 5 1.5-2.5H17" />
+        </svg>
+      );
+    case 'building':
+      return (
+        <svg {...shared}>
+          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+          <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+      );
+    case 'wallet':
+      return (
+        <svg {...shared}>
+          <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+          <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
         </svg>
       );
     case 'shield':

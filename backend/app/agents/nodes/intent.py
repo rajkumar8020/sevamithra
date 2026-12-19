@@ -10,13 +10,67 @@ def fallback_intent(user_message: str, preferred_language: str | None = None) ->
     )
     lowered = user_message.lower()
     category = "general"
-    if any(word in lowered for word in ("farmer", "crop", "farm", "agriculture")):
+    if any(
+        w in lowered
+        for w in (
+            "farmer", "crop", "farm", "agriculture",
+            "kisan", "fasal", "irrigation", "livestock", "fisheries",
+        )
+    ):
         category = "agriculture"
-    elif any(word in lowered for word in ("student", "scholarship", "college")):
+    elif any(
+        w in lowered
+        for w in ("student", "scholarship", "college", "fellowship", "matric")
+    ):
         category = "education"
-    elif any(word in lowered for word in ("woman", "women", "maternity")):
+    elif any(
+        w in lowered
+        for w in (
+            "skill", "employment", "job", "apprenticeship", "internship",
+            "career", "vishwakarma", "mgnrega", "kaushal", "livelihood",
+        )
+    ):
+        category = "employment"
+    elif any(
+        w in lowered
+        for w in (
+            "woman", "women", "maternity", "pregnant", "girl",
+            "ujjwala", "sukanya", "anganwadi", "lakhpati",
+        )
+    ):
         category = "women"
-    elif any(word in lowered for word in ("senior", "pension", "elderly")):
+    elif any(
+        w in lowered
+        for w in (
+            "health", "hospital", "medical", "ayushman", "medicine",
+            "dialysis", "telemedicine", "janani", "nutrition", "poshan",
+        )
+    ):
+        category = "health"
+    elif any(
+        w in lowered
+        for w in (
+            "housing", "awas", "sanitation", "swachh", "water", "jal jeevan",
+            "solar", "electricity", "bijli", "saubhagya", "road", "sadak",
+            "amrut", "smart city",
+        )
+    ):
+        category = "housing"
+    elif any(
+        w in lowered
+        for w in (
+            "loan", "mudra", "startup", "stand-up", "enterprise", "business",
+            "bank", "jan dhan", "insurance", "bima", "svanidhi",
+        )
+    ):
+        category = "finance"
+    elif any(
+        w in lowered
+        for w in (
+            "senior", "pension", "elderly", "old age", "widow",
+            "disability", "annapurna", "ration", "anna",
+        )
+    ):
         category = "senior_citizens"
     return IntentOutput(
         need=user_message.strip()[:200] or "scheme discovery",

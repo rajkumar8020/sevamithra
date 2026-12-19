@@ -9,7 +9,11 @@ from app.agents.state import AgentState, ProfileExtractionOutput
 REQUIRED_FIELDS_BY_CATEGORY: dict[str, list[str]] = {
     "agriculture": ["occupation", "age", "state"],
     "education": ["occupation", "age", "state", "income_band"],
+    "employment": ["age", "state"],
     "women": ["gender", "age", "state"],
+    "health": ["age", "state"],
+    "housing": ["age", "state"],
+    "finance": ["age", "state"],
     "senior_citizens": ["age", "state", "income_band"],
     "general": ["age", "state"],
 }

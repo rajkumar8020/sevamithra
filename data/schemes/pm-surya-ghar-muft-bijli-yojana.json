@@ -1,0 +1,32 @@
+{
+  "id": "pm-surya-ghar-muft-bijli-yojana",
+  "name": "PM Surya Ghar Muft Bijli Yojana",
+  "name_te": "పీఎం సూర్య ఘర్ ముఫ్త్ బిజిలీ యోజన",
+  "name_hi": "पीएम सूर्य घर मुफ्त बिजली योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "PM Surya Ghar Muft Bijli Yojana (Housing & Infrastructure). Refer to the official portal (https://pmsuryaghar.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Latest electricity consumer bill",
+    "Rooftop / house ownership proof",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmsuryaghar.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmsuryaghar.gov.in/",
+  "deadlines": "2027-03-31 (Scheme tenure; dynamic portal windows)",
+  "last_verified": "2026-12-16"
+}

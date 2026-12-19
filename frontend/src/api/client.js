@@ -79,6 +79,27 @@ export async function fetchMultiChecklist({ schemeIds, sessionId }) {
   return response.data;
 }
 
+export async function downloadMultiChecklistPdf({ schemeIds, sessionId, language, checkedDocs }) {
+  const params = { format: 'pdf' };
+  if (schemeIds && schemeIds.length > 0) {
+    params.scheme_ids = schemeIds.join(',');
+  }
+  if (sessionId) {
+    params.session_id = sessionId;
+  }
+  if (language) {
+    params.language = language;
+  }
+  if (checkedDocs && checkedDocs.length > 0) {
+    params.checked = checkedDocs.join('||');
+  }
+  const response = await apiClient.get('/api/checklist', {
+    params,
+    responseType: 'blob',
+  });
+  return response.data;
+}
+
 export async function createActionPlan({ sessionId, schemeIds, language, need }) {
   const response = await apiClient.post('/api/plans', {
     session_id: sessionId,
@@ -91,6 +112,49 @@ export async function createActionPlan({ sessionId, schemeIds, language, need })
 
 export function getActionPlanPdfUrl(planId) {
   return `${API_BASE_URL}/api/plans/${planId}/pdf`;
+}
+
+export function getChecklistPdfUrl({ schemeIds, language, checkedDocs, inline = false }) {
+  const params = new URLSearchParams();
+  if (schemeIds && schemeIds.length > 0) {
+    params.set('scheme_ids', schemeIds.join(','));
+  }
+  params.set('format', 'pdf');
+  params.set('language', language || 'en');
+  if (checkedDocs && checkedDocs.length > 0) {
+    params.set('checked', checkedDocs.join('||'));
+  }
+  if (inline) {
+    params.set('inline', 'true');
+  }
+  return `${API_BASE_URL}/api/checklist?${params.toString()}`;
+}
+
+export async function sendChecklistSms({ mobile, schemeIds, language, checkedDocs }) {
+  const response = await apiClient.post('/api/sms/checklist', {
+    mobile,
+    scheme_ids: schemeIds,
+    language: language || 'en',
+    checked: checkedDocs || [],
+  });
+  return response.data;
+}
+
+export async function sendPlanSms({ mobile, planId, language }) {
+  const response = await apiClient.post('/api/sms/plan', {
+    mobile,
+    plan_id: planId,
+    language: language || 'en',
+  });
+  return response.data;
+}
+
+export async function askHelpAssistant({ message, language }) {
+  const response = await apiClient.post('/api/assistant', {
+    message,
+    language: language || 'en',
+  });
+  return response.data;
 }
 
 export async function submitFeedback(payload) {

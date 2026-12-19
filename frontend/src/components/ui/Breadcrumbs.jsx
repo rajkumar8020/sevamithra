@@ -5,7 +5,8 @@ import styles from './Breadcrumbs.module.css';
 
 const ROUTE_LABEL = {
   '/onboarding': { key: 'nav.onboarding', fallback: 'Profile' },
-  '/results': { key: 'nav.results', fallback: 'Results' },
+  '/search': { key: 'nav.search', fallback: 'Search' },
+  '/results': { key: 'nav.search', fallback: 'Search' },
   '/checklist': { key: 'nav.checklist', fallback: 'Checklist' },
   '/action-plan': { key: 'nav.actionPlan', fallback: 'Action Plan' },
   '/feedback': { key: 'nav.feedback', fallback: 'Feedback' },
@@ -23,7 +24,7 @@ export default function Breadcrumbs() {
   const crumbs = [{ to: '/', label: t('nav.home', 'Home') }];
 
   if (pathname.startsWith('/schemes/')) {
-    crumbs.push({ to: '/results', label: t('nav.results', 'Results') });
+    crumbs.push({ to: '/search', label: t('nav.search', 'Search') });
     crumbs.push({ label: t('ui.schemeDetailCrumb', 'Scheme') });
   } else if (ROUTE_LABEL[pathname]) {
     const item = ROUTE_LABEL[pathname];

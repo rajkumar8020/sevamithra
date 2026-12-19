@@ -1,0 +1,31 @@
+{
+  "id": "amrut-2-0",
+  "name": "AMRUT 2.0",
+  "name_te": "అమృత్ 2.0",
+  "name_hi": "अमृत 2.0",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "AMRUT 2.0 (Housing & Infrastructure). Refer to the official portal (https://amrut.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Municipal property / water connection record",
+    "Local urban body application"
+  ],
+  "steps": [
+    "Visit the official portal (https://amrut.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://amrut.gov.in/",
+  "deadlines": "2027-03-31 (FY 2026-27 project cycle)",
+  "last_verified": "2026-12-16"
+}

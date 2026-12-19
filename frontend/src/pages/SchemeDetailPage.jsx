@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { checkSchemeEligibility, fetchSchemeById } from '../api/client';
 import Button from '../components/Button';
 import EligibilityChip from '../components/EligibilityChip';
@@ -8,11 +8,17 @@ import FormField from '../components/FormField';
 import Icon from '../components/Icon';
 import Notice from '../components/Notice';
 import { getOrCreateSessionId } from '../utils/session';
+import {
+  getLocalizedDeadline,
+  getLocalizedSchemeName,
+} from '../utils/schemeI18n';
 import styles from './SchemeDetailPage.module.css';
 
 export default function SchemeDetailPage() {
   const { id } = useParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [scheme, setScheme] = useState(null);
   const [evaluation, setEvaluation] = useState(null);
@@ -25,15 +31,17 @@ export default function SchemeDetailPage() {
     let active = true;
     const sessionId = getOrCreateSessionId();
 
-    Promise.all([
-      fetchSchemeById(id),
-      checkSchemeEligibility(id, { sessionId }),
-    ])
-      .then(([schemeData, evalData]) => {
+    fetchSchemeById(id)
+      .then(async (schemeData) => {
         if (!active) return;
         setScheme(schemeData);
-        setEvaluation(evalData);
         setErrorMsg('');
+        try {
+          const evalData = await checkSchemeEligibility(id, { sessionId });
+          if (active) setEvaluation(evalData);
+        } catch {
+          if (active) setEvaluation(null);
+        }
       })
       .catch(() => {
         if (!active) return;
@@ -92,13 +100,23 @@ export default function SchemeDetailPage() {
     );
   }
 
+  function handleBack() {
+    if (location.state?.from) {
+      navigate(location.state.from);
+    } else if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/search');
+    }
+  }
+
   const levelKey =
     scheme.level === 'central' ? 'scheme.level.central' : 'scheme.level.state';
 
   return (
     <div className={styles.container}>
       <div>
-        <Button variant="tertiary" to="/results">
+        <Button variant="tertiary" onClick={handleBack}>
           {t('schemeDetail.backToResults')}
         </Button>
       </div>
@@ -107,25 +125,53 @@ export default function SchemeDetailPage() {
         <div className={styles.mainCol}>
           <section className={styles.card}>
             <div className={styles.topRow}>
-              <h1 className={styles.title}>{scheme.name}</h1>
+              <h1 className={styles.title}>
+                {getLocalizedSchemeName(scheme, i18n.language)}
+              </h1>
               <div className={styles.badges}>
                 {scheme.is_sample && (
                   <span className={styles.sampleBadge}>
                     {t('app.sampleBadge')}
                   </span>
                 )}
+                {scheme.category && (
+                  <span className={styles.levelBadge}>
+                    {t(`scheme.category.${scheme.category}`, scheme.category)}
+                  </span>
+                )}
                 <span className={styles.levelBadge}>{t(levelKey)}</span>
               </div>
             </div>
 
-            <h2 className={styles.subHeading}>
-              <Icon name="book" size={22} />
-              <span>{t('schemeDetail.benefitTitle')}</span>
-            </h2>
-            <p style={{ margin: 0 }}>{scheme.benefit}</p>
+            {scheme.department && (
+              <p style={{ margin: 0 }}>
+                <strong>{t('schemeDetail.departmentLabel', 'Department / Ministry:')}</strong>{' '}
+                {scheme.department}
+              </p>
+            )}
+
+            {scheme.objective && (
+              <>
+                <h2 className={styles.subHeading}>
+                  <Icon name="info" size={22} />
+                  <span>{t('schemeDetail.objectiveTitle', 'Objective')}</span>
+                </h2>
+                <p style={{ margin: 0 }}>{scheme.objective}</p>
+              </>
+            )}
+
+            {scheme.benefit && (
+              <>
+                <h2 className={styles.subHeading}>
+                  <Icon name="book" size={22} />
+                  <span>{t('schemeDetail.benefitTitle')}</span>
+                </h2>
+                <p style={{ margin: 0 }}>{scheme.benefit}</p>
+              </>
+            )}
           </section>
 
-          {evaluation && (
+          {evaluation && evaluation.criteria?.length > 0 && (
             <section className={styles.card} aria-labelledby="elig-heading">
               <h2 id="elig-heading" className={styles.sectionTitle}>
                 <Icon name="shield" size={24} />
@@ -277,27 +323,54 @@ export default function SchemeDetailPage() {
             </section>
           )}
 
-          <section className={styles.card}>
-            <h2 className={styles.subHeading}>
-              <Icon name="document" size={22} />
-              <span>{t('schemeDetail.documentsTitle')}</span>
-            </h2>
-            <ul className={styles.listItems}>
-              {scheme.documents.map((doc) => (
-                <li key={doc}>{doc}</li>
-              ))}
-            </ul>
+          {(scheme.documents?.length > 0 ||
+            scheme.steps?.length > 0 ||
+            scheme.deadlines ||
+            scheme.helpline) && (
+            <section className={styles.card}>
+              {scheme.documents?.length > 0 && (
+                <>
+                  <h2 className={styles.subHeading}>
+                    <Icon name="document" size={22} />
+                    <span>{t('schemeDetail.documentsTitle')}</span>
+                  </h2>
+                  <ul className={styles.listItems}>
+                    {scheme.documents.map((doc) => (
+                      <li key={doc}>{doc}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
 
-            <h2 className={styles.subHeading}>
-              <Icon name="check" size={22} />
-              <span>{t('schemeDetail.stepsTitle')}</span>
-            </h2>
-            <ol className={styles.listItems}>
-              {scheme.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          </section>
+              {scheme.steps?.length > 0 && (
+                <>
+                  <h2 className={styles.subHeading}>
+                    <Icon name="check" size={22} />
+                    <span>{t('schemeDetail.stepsTitle')}</span>
+                  </h2>
+                  <ol className={styles.listItems}>
+                    {scheme.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                </>
+              )}
+
+              {scheme.deadlines && (
+                <p style={{ margin: 0 }}>
+                  <strong>{t('schemeDetail.deadlinesLabel', 'Deadlines:')}</strong>{' '}
+                  {getLocalizedDeadline(scheme.deadlines, t)}
+                </p>
+              )}
+
+              {scheme.helpline && (
+                <p style={{ margin: 0 }}>
+                  <strong>{t('schemeDetail.helplineLabel', 'Helpline:')}</strong>{' '}
+                  {scheme.helpline}
+                </p>
+              )}
+            </section>
+          )}
         </div>
 
         <aside className={styles.stickyCol}>
@@ -332,6 +405,12 @@ export default function SchemeDetailPage() {
                 <strong>{t('scheme.verifiedLabel')}</strong>{' '}
                 {scheme.last_verified}
               </span>
+              {scheme.deadlines && (
+                <span>
+                  <strong>{t('scheme.lastDateLabel')}</strong>{' '}
+                  {getLocalizedDeadline(scheme.deadlines, t)}
+                </span>
+              )}
             </div>
 
             <Button

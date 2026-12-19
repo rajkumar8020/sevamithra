@@ -1,0 +1,31 @@
+{
+  "id": "national-health-mission",
+  "name": "National Health Mission",
+  "name_te": "జాతీయ ఆరోగ్య మిషన్",
+  "name_hi": "राष्ट्रीय स्वास्थ्य मिशन",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "National Health Mission (Health & Medical Care). Refer to the official portal (https://nhm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Clinical referral / health card record",
+    "Address proof"
+  ],
+  "steps": [
+    "Visit the official portal (https://nhm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nhm.gov.in/",
+  "deadlines": "Ongoing year-round (continuous health delivery)",
+  "last_verified": "2026-12-16"
+}

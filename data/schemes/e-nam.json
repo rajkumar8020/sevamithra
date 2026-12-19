@@ -1,0 +1,38 @@
+{
+  "id": "e-nam",
+  "name": "e-NAM",
+  "name_te": "ఈ-నామ్ (జాతీయ వ్యవసాయ మార్కెట్)",
+  "name_hi": "ई-नाम (राष्ट्रीय कृषि बाजार)",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "e-NAM (Agriculture & Farmer Support). Refer to the official portal (https://www.enam.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Mandi / farmer trade registration details",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.enam.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.enam.gov.in/",
+  "deadlines": "Open 365 days a year (continuous portal registration)",
+  "last_verified": "2026-12-16"
+}

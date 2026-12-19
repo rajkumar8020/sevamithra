@@ -1,0 +1,33 @@
+{
+  "id": "pm-awas-yojana-urban",
+  "name": "PM Awas Yojana – Urban",
+  "name_te": "పీఎం ఆవాస్ యోజన – పట్టణ",
+  "name_hi": "पीएम आवास योजना – शहरी",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "PM Awas Yojana – Urban (Housing & Infrastructure). Refer to the official portal (https://pmay-urban.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Urban address proof",
+    "Household income certificate",
+    "Property / no-pucca-house declaration",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmay-urban.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmay-urban.gov.in/",
+  "deadlines": "PMAY-U 2026-09-30; PMAY-U 2.0 open continuously",
+  "last_verified": "2026-12-16"
+}

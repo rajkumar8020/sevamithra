@@ -1,14 +1,14 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 import { useAppContext } from '../hooks/useAppContext';
 import Icon from './Icon';
-import TextSizeControl from './ui/TextSizeControl';
 import { ScrollProgressBar } from './ui/ScrollUtilities';
 import styles from './Header.module.css';
 
 const PUBLIC_NAV_ITEMS = [
   { to: '/', labelKey: 'nav.home', icon: 'home', end: true },
-  { to: '/results', labelKey: 'nav.results', icon: 'list' },
+  { to: '/search', labelKey: 'nav.search', icon: 'search' },
   { to: '/checklist', labelKey: 'nav.checklist', icon: 'checklist' },
   { to: '/action-plan', labelKey: 'nav.actionPlan', icon: 'route' },
   { to: '/feedback', labelKey: 'nav.feedback', icon: 'message' },
@@ -24,6 +24,20 @@ export default function Header() {
   const { t } = useTranslation();
   const { language, changeLanguage, adminToken, adminUsername, logoutAdmin } =
     useAppContext();
+  const [profileName, setProfileName] = useState(
+    () => localStorage.getItem('sevamitra_profile_name') || ''
+  );
+
+  useEffect(() => {
+    function syncProfileName() {
+      setProfileName(localStorage.getItem('sevamitra_profile_name') || '');
+    }
+
+    window.addEventListener('profile-updated', syncProfileName);
+    return () => {
+      window.removeEventListener('profile-updated', syncProfileName);
+    };
+  }, []);
 
   const isSignedIn = Boolean(adminToken);
   const navItems = isSignedIn
@@ -45,8 +59,6 @@ export default function Header() {
         </NavLink>
 
         <div className={styles.controls}>
-          <TextSizeControl />
-
           <div
             role="group"
             aria-label={t('language.label')}
@@ -108,7 +120,7 @@ export default function Header() {
                 }
               >
                 <Icon name="user" size={20} />
-                <span>{t('nav.onboarding')}</span>
+                <span>{profileName || t('nav.onboarding')}</span>
                 <Icon name="chevronRight" size={18} />
               </NavLink>
 

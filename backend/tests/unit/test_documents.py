@@ -6,8 +6,8 @@ def test_build_document_checklist_deduplicates_across_schemes() -> None:
     """Shared documents across multiple schemes are de-duplicated with scheme citations."""
     schemes_map = load_scheme_map()
     farmer_schemes = [
-        schemes_map["sample-farmer-crop-loss-relief"],
-        schemes_map["sample-farmer-input-support"],
+        schemes_map["pradhan-mantri-fasal-bima-yojana"],
+        schemes_map["pm-kisan-samman-nidhi"],
     ]
 
     checklist = build_document_checklist(
@@ -22,11 +22,6 @@ def test_build_document_checklist_deduplicates_across_schemes() -> None:
 
     identity = next(item for item in checklist.items if item.document == "Identity proof")
     assert len(identity.scheme_ids) == 2
-
-    crop_doc = next(
-        item for item in checklist.items if "crop damage" in item.document.lower()
-    )
-    assert crop_doc.note is not None
 
     text = format_checklist_text(checklist)
     assert "SevaMitra AI" in text

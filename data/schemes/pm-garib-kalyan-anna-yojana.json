@@ -1,0 +1,30 @@
+{
+  "id": "pm-garib-kalyan-anna-yojana",
+  "name": "PM Garib Kalyan Anna Yojana",
+  "name_te": "పీఎం గరీబ్ కళ్యాణ్ అన్న యోజన",
+  "name_hi": "पीएम गरीब कल्याण अन्न योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "PM Garib Kalyan Anna Yojana (Senior Citizens & Social Security). Refer to the official portal (https://dfpd.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Check age/category norms on official portal"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Existing NFSA / AAY / PHH ration card"
+  ],
+  "steps": [
+    "Visit the official portal (https://dfpd.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://dfpd.gov.in/",
+  "deadlines": "2028-12-31 (Extended through Dec 2028)",
+  "last_verified": "2026-12-16"
+}

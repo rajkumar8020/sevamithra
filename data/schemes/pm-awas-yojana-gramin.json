@@ -1,0 +1,33 @@
+{
+  "id": "pm-awas-yojana-gramin",
+  "name": "PM Awas Yojana – Gramin",
+  "name_te": "పీఎం ఆవాస్ యోజన – గ్రామీణ",
+  "name_hi": "पीएम आवास योजना – ग्रामीण",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "PM Awas Yojana – Gramin (Housing & Infrastructure). Refer to the official portal (https://pmayg.nic.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Rural address proof",
+    "Land / housing site document",
+    "BPL / SECC household record",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmayg.nic.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmayg.nic.in/",
+  "deadlines": "Open rolling rural housing verification",
+  "last_verified": "2026-12-16"
+}

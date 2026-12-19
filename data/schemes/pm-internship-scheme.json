@@ -1,0 +1,32 @@
+{
+  "id": "pm-internship-scheme",
+  "name": "PM Internship Scheme",
+  "name_te": "పీఎం ఇంటర్న్‌షిప్ పథకం",
+  "name_hi": "पीएम इंटर्नशिप योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "employment",
+  "benefit": "PM Internship Scheme (Employment & Skill Development). Refer to the official portal (https://pminternship.mca.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Educational / degree / diploma certificates",
+    "Resume / skill profile",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pminternship.mca.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pminternship.mca.gov.in/",
+  "deadlines": "2026-12-31 (Rolling Round III company windows)",
+  "last_verified": "2026-12-16"
+}

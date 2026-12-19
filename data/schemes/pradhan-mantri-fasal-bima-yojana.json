@@ -1,0 +1,38 @@
+{
+  "id": "pradhan-mantri-fasal-bima-yojana",
+  "name": "Pradhan Mantri Fasal Bima Yojana",
+  "name_te": "ప్రధానమంత్రి ఫసల్ బీమా యోజన",
+  "name_hi": "प्रधानमंत्री फसल बीमा योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "Pradhan Mantri Fasal Bima Yojana (Agriculture & Farmer Support). Refer to the official portal (https://pmfby.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land ownership / cultivation record",
+    "Crop sowing / insurance declaration",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmfby.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmfby.gov.in/",
+  "deadlines": "Rabi: Dec 31 (select states Jan 15) | Kharif: Jul 31",
+  "last_verified": "2026-12-16"
+}

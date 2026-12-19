@@ -1,0 +1,32 @@
+{
+  "id": "day-nulm",
+  "name": "DAY-NULM",
+  "name_te": "డే-ఎన్‌యూఎల్‌ఎం",
+  "name_hi": "डे-एनयूएलएम",
+  "is_sample": false,
+  "level": "central",
+  "category": "employment",
+  "benefit": "DAY-NULM (Employment & Skill Development). Refer to the official portal (https://nulm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Urban address proof",
+    "Self-Help Group (SHG) or urban livelihood profile",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nulm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nulm.gov.in/",
+  "deadlines": "Open year-round (continuous ULB enrollment)",
+  "last_verified": "2026-12-16"
+}

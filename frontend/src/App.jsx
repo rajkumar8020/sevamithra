@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import Layout from './components/Layout';
 import { AppProvider } from './context/AppContext';
 import ActionPlanPage from './pages/ActionPlanPage';
@@ -11,13 +11,19 @@ import OnboardingPage from './pages/OnboardingPage';
 import ResultsPage from './pages/ResultsPage';
 import SchemeDetailPage from './pages/SchemeDetailPage';
 
+function ResultsRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={`/search${search}`} replace />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="onboarding" element={<OnboardingPage />} />
-        <Route path="results" element={<ResultsPage />} />
+        <Route path="search" element={<ResultsPage />} />
+        <Route path="results" element={<ResultsRedirect />} />
         <Route path="schemes/:id" element={<SchemeDetailPage />} />
         <Route path="checklist" element={<ChecklistPage />} />
         <Route path="action-plan" element={<ActionPlanPage />} />

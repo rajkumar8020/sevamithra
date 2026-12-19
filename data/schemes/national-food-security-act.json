@@ -1,0 +1,31 @@
+{
+  "id": "national-food-security-act",
+  "name": "National Food Security Act",
+  "name_te": "జాతీయ ఆహార భద్రతా చట్టం",
+  "name_hi": "राष्ट्रीय खाद्य सुरक्षा अधिनियम",
+  "is_sample": false,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "National Food Security Act (Senior Citizens & Social Security). Refer to the official portal (https://nfsa.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Check age/category norms on official portal"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Family household income / priority ration card details"
+  ],
+  "steps": [
+    "Visit the official portal (https://nfsa.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nfsa.gov.in/",
+  "deadlines": "Open year-round (state PDS ration card enrollment)",
+  "last_verified": "2026-12-16"
+}

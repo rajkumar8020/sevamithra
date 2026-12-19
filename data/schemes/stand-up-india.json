@@ -1,0 +1,33 @@
+{
+  "id": "stand-up-india",
+  "name": "Stand-Up India",
+  "name_te": "స్టాండ్-అప్ ఇండియా",
+  "name_hi": "स्टैंड-अप इंडिया",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "Stand-Up India (Finance, Enterprise & Insurance). Refer to the official portal (https://www.standupmitra.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Social category (SC/ST) or woman entrepreneur proof",
+    "Greenfield project report",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.standupmitra.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.standupmitra.in/",
+  "deadlines": "Open year-round (continuous bank processing)",
+  "last_verified": "2026-12-16"
+}

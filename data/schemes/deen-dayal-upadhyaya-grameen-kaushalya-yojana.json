@@ -1,0 +1,33 @@
+{
+  "id": "deen-dayal-upadhyaya-grameen-kaushalya-yojana",
+  "name": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana",
+  "name_te": "దీన్ దయాళ్ ఉపాధ్యాయ గ్రామీణ కౌశల్య యోజన",
+  "name_hi": "दीन दयाल उपाध्याय ग्रामीण कौशल्या योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "employment",
+  "benefit": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana (Employment & Skill Development). Refer to the official portal (https://ddugky.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Rural household / BPL / MGNREGA job card proof",
+    "Age proof",
+    "Educational qualification proof",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://ddugky.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://ddugky.gov.in/",
+  "deadlines": "2027-12-31 (Rolling training batch intakes)",
+  "last_verified": "2026-12-16"
+}

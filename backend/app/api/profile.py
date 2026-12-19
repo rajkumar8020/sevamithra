@@ -28,8 +28,10 @@ def profile_model_to_dict(record: CitizenProfile | None) -> dict:
     if record is None:
         return {}
     raw = {
+        "name": record.name,
         "occupation": record.occupation,
         "age": record.age,
+        "mobile_number": record.mobile_number,
         "gender": record.gender,
         "social_category": record.social_category,
         "income_band": record.income_band,

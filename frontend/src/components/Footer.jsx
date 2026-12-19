@@ -1,12 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { useHealth } from '../hooks/useHealth';
 import Icon from './Icon';
 import styles from './Footer.module.css';
 
 export default function Footer() {
   const { t } = useTranslation();
-  const { status, data } = useHealth();
 
   return (
     <footer className={styles.footer}>
@@ -22,7 +20,7 @@ export default function Footer() {
 
           <div className={styles.linkCols}>
             <div>
-              <p className={styles.colHeading}>{t('nav.results')}</p>
+              <p className={styles.colHeading}>{t('nav.search')}</p>
               <ul className={styles.linkList}>
                 <li>
                   <Link to="/" className={styles.link}>
@@ -30,8 +28,8 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/results" className={styles.link}>
-                    {t('nav.results')}
+                  <Link to="/search" className={styles.link}>
+                    {t('nav.search')}
                   </Link>
                 </li>
                 <li>
@@ -63,30 +61,6 @@ export default function Footer() {
               </ul>
             </div>
           </div>
-        </div>
-
-        <div className={styles.bottomBar}>
-          <p className={styles.copyright}>
-            © 2026 {t('app.name')} · {t('app.advisoryLink')}
-          </p>
-
-          <span className={styles.statusPill} aria-live="polite">
-            <span
-              aria-hidden="true"
-              className={
-                status === 'error' ? styles.dotError : styles.dotConnected
-              }
-            />
-            <span>
-              {status === 'loading' && t('health.loading')}
-              {status === 'connected' &&
-                t('health.connected', {
-                  provider: data?.llm_provider ?? 'mock',
-                  version: data?.version ?? '0.1.0',
-                })}
-              {status === 'error' && t('health.error')}
-            </span>
-          </span>
         </div>
       </div>
     </footer>

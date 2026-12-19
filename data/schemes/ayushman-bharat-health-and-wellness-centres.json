@@ -1,0 +1,30 @@
+{
+  "id": "ayushman-bharat-health-and-wellness-centres",
+  "name": "Ayushman Bharat Health and Wellness Centres",
+  "name_te": "ఆయుష్మాన్ భారత్ ఆరోగ్య మరియు సంక్షేమ కేంద్రాలు",
+  "name_hi": "आयुष्मान भारत स्वास्थ्य एवं कल्याण केंद्र",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "Ayushman Bharat Health and Wellness Centres (Health & Medical Care). Refer to the official portal (https://ab-hwc.nhp.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Previous outpatient / clinical prescription (if any)"
+  ],
+  "steps": [
+    "Visit the official portal (https://ab-hwc.nhp.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://ab-hwc.nhp.gov.in/",
+  "deadlines": "Ongoing year-round (continuous public health service)",
+  "last_verified": "2026-12-16"
+}

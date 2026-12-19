@@ -1,0 +1,40 @@
+{
+  "id": "sample-farmer-support-scheme",
+  "name": "SAMPLE Farmer Support Scheme",
+  "name_te": "నమూనా రైతు సహాయ పథకం",
+  "name_hi": "नमूना किसान सहायता योजना",
+  "is_sample": true,
+  "level": "central",
+  "category": "agriculture",
+  "department": null,
+  "objective": null,
+  "benefit": "Financial assistance of Rs. 5,000 per year for eligible small farmers.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land ownership / cultivation record",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://example.gov.in/sample-scheme) to review guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "deadlines": "Open year-round",
+  "helpline": null,
+  "source_url": "https://example.gov.in/sample-scheme",
+  "last_verified": "2026-12-18"
+}

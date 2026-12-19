@@ -1,0 +1,30 @@
+{
+  "id": "smart-cities-mission",
+  "name": "Smart Cities Mission",
+  "name_te": "స్మార్ట్ సిటీస్ మిషన్",
+  "name_hi": "स्मार्ट सिटीज मिशन",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "Smart Cities Mission (Housing & Infrastructure). Refer to the official portal (https://smartcities.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Municipal / ward citizen service application (if applicable)"
+  ],
+  "steps": [
+    "Visit the official portal (https://smartcities.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://smartcities.gov.in/",
+  "deadlines": "2025-03-31 (Mission works closed; O&M through 2026)",
+  "last_verified": "2026-12-16"
+}

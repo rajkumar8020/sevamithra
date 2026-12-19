@@ -1,0 +1,41 @@
+{
+  "id": "sample-farmer-irrigation-support",
+  "name": "SAMPLE Farmer Micro-Irrigation Support Scheme",
+  "name_te": "నమూనా రైతు సూక్ష్మ నీటిపారుదల సహాయ పథకం",
+  "name_hi": "नमूना किसान सूक्ष्म सिंचाई सहायता योजना",
+  "is_sample": true,
+  "level": "state",
+  "category": "agriculture",
+  "department": "SAMPLE Department of Agriculture & Horticulture",
+  "objective": "Provide advisory financial assistance for drip and sprinkler irrigation equipment for eligible farmers.",
+  "benefit": "SAMPLE subsidy support up to official scheme limits for installing micro-irrigation systems. Replace with verified benefit text.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land ownership / cultivation record",
+    "Irrigation equipment quotation",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://example.gov.in/sample-irrigation) to review verified guidelines",
+    "Prepare land and irrigation supporting documents",
+    "Submit your application at the designated local agricultural office or official portal"
+  ],
+  "deadlines": "Check official portal for seasonal application windows",
+  "helpline": "1800-000-0000 (SAMPLE placeholder)",
+  "source_url": "https://example.gov.in/sample-irrigation",
+  "last_verified": "2026-12-17"
+}

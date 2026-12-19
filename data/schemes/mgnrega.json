@@ -1,0 +1,33 @@
+{
+  "id": "mgnrega",
+  "name": "MGNREGA",
+  "name_te": "ఎంజీఎన్‌ఆర్‌ఈజీఏ (ఉపాధి హామీ పథకం)",
+  "name_hi": "मनरेगा (महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी योजना)",
+  "is_sample": false,
+  "level": "central",
+  "category": "employment",
+  "benefit": "MGNREGA (Employment & Skill Development). Refer to the official portal (https://nrega.nic.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Rural household job card application",
+    "Passport-size photographs",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nrega.nic.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nrega.nic.in/",
+  "deadlines": "Open year-round (replaced by VB-G RAM G Jul 2026)",
+  "last_verified": "2026-12-16"
+}

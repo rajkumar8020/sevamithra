@@ -1,0 +1,33 @@
+{
+  "id": "indira-gandhi-national-disability-pension-scheme",
+  "name": "Indira Gandhi National Disability Pension Scheme",
+  "name_te": "ఇందిరా గాంధీ జాతీయ దివ్యాంగ పింఛన్ పథకం",
+  "name_hi": "इंदिरा गांधी राष्ट्रीय दिव्यांग पेंशन योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "Indira Gandhi National Disability Pension Scheme (Senior Citizens & Social Security). Refer to the official portal (https://nsap.nic.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Check age/category norms on official portal"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Age proof",
+    "Disability certificate",
+    "BPL / income certificate",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nsap.nic.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nsap.nic.in/",
+  "deadlines": "2031-03-31 (Open year-round under NSAP)",
+  "last_verified": "2026-12-16"
+}

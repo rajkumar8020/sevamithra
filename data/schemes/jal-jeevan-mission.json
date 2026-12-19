@@ -1,0 +1,31 @@
+{
+  "id": "jal-jeevan-mission",
+  "name": "Jal Jeevan Mission",
+  "name_te": "జల్ జీవన్ మిషన్",
+  "name_hi": "जल जीवन मिशन",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "Jal Jeevan Mission (Housing & Infrastructure). Refer to the official portal (https://jaljeevanmission.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Household tap water connection request"
+  ],
+  "steps": [
+    "Visit the official portal (https://jaljeevanmission.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://jaljeevanmission.gov.in/",
+  "deadlines": "2028-12-31 (JJM 2.0 Panchayat/state delivery)",
+  "last_verified": "2026-12-16"
+}

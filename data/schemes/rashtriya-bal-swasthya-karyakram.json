@@ -1,0 +1,30 @@
+{
+  "id": "rashtriya-bal-swasthya-karyakram",
+  "name": "Rashtriya Bal Swasthya Karyakram",
+  "name_te": "రాష్ట్రీయ బాల్ స్వాస్థ్య కార్యక్రమం",
+  "name_hi": "राष्ट्रीय बाल स्वास्थ्य कार्यक्रम",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "Rashtriya Bal Swasthya Karyakram (Health & Medical Care). Refer to the official portal (https://nhm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Child school / Anganwadi health screening card",
+    "Parent / guardian identity proof"
+  ],
+  "steps": [
+    "Visit the official portal (https://nhm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nhm.gov.in/",
+  "deadlines": "Ongoing year-round (continuous NHM screening)",
+  "last_verified": "2026-12-16"
+}

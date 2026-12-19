@@ -1,0 +1,32 @@
+{
+  "id": "pradhan-mantri-suraksha-bima-yojana",
+  "name": "Pradhan Mantri Suraksha Bima Yojana",
+  "name_te": "ప్రధానమంత్రి సురక్షా బీమా యోజన",
+  "name_hi": "प्रधानमंत्री सुरक्षा बीमा योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "Pradhan Mantri Suraksha Bima Yojana (Finance, Enterprise & Insurance). Refer to the official portal (https://jansuraksha.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Age proof",
+    "Savings bank passbook & consent form",
+    "Nominee details"
+  ],
+  "steps": [
+    "Visit the official portal (https://jansuraksha.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://jansuraksha.gov.in/",
+  "deadlines": "Annual renewal cycle (enroll anytime via bank)",
+  "last_verified": "2026-12-16"
+}

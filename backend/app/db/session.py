@@ -45,6 +45,17 @@ def _ensure_admin_columns(engine) -> None:
         )
 
 
+def _ensure_profile_columns(engine) -> None:
+    """Safely add mobile_number column if an older citizen_profiles table exists."""
+    inspector = inspect(engine)
+    if "citizen_profiles" not in inspector.get_table_names():
+        return
+    cols = {col["name"] for col in inspector.get_columns("citizen_profiles")}
+    if "mobile_number" not in cols:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE citizen_profiles ADD COLUMN mobile_number VARCHAR(20)"))
+
+
 def init_db(database_url: str | None = None) -> None:
     """Create database tables if they do not yet exist."""
     from app.models import admin, feedback, plan, profile  # noqa: F401
@@ -52,6 +63,7 @@ def init_db(database_url: str | None = None) -> None:
     engine = get_engine(database_url)
     Base.metadata.create_all(bind=engine)
     _ensure_admin_columns(engine)
+    _ensure_profile_columns(engine)
 
 
 def get_session_factory(database_url: str | None = None) -> sessionmaker[Session]:

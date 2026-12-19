@@ -1,0 +1,38 @@
+{
+  "id": "rashtriya-gokul-mission",
+  "name": "Rashtriya Gokul Mission",
+  "name_te": "రాష్ట్రీయ గోకుల్ మిషన్",
+  "name_hi": "राष्ट्रीय गोकुल मिशन",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "Rashtriya Gokul Mission (Agriculture & Farmer Support). Refer to the official portal (https://dahd.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Dairy / cattle ownership details",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://dahd.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://dahd.gov.in/",
+  "deadlines": "Ongoing (periodic state animal husbandry calls)",
+  "last_verified": "2026-12-16"
+}

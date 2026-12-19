@@ -37,12 +37,12 @@
   background: var(--gradient-teal-hover);
   border-color: var(--teal-dark);
   color: var(--surface);
-  transform: translateY(-2px);
+  transform: perspective(600px) translateY(-2px) translateZ(6px);
   box-shadow: var(--shadow-md);
 }
 
 .primary:active:not(:disabled) {
-  transform: translateY(0);
+  transform: perspective(600px) translateY(1px) scale(0.98);
   box-shadow: var(--shadow-sm);
 }
 
@@ -55,7 +55,8 @@
 .secondary:hover:not(:disabled) {
   background-color: var(--teal-tint);
   color: var(--teal-dark);
-  transform: translateY(-1px);
+  transform: perspective(600px) translateY(-2px) translateZ(4px);
+  box-shadow: var(--shadow-sm);
 }
 
 .tertiary {

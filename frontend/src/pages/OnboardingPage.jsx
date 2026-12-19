@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate, useSearchParams } from 'react-router';
 import { deleteProfile, fetchProfile, saveProfile } from '../api/client';
 import Button from '../components/Button';
 import FormField from '../components/FormField';
 import Icon from '../components/Icon';
 import Notice from '../components/Notice';
+import { normalizeIndianMobile } from '../utils/profile';
 import { getOrCreateSessionId } from '../utils/session';
 import styles from './OnboardingPage.module.css';
 
 const EMPTY_FORM = {
+  name: '',
   occupation: '',
   age: '',
+  mobile_number: '',
   gender: '',
   social_category: '',
   income_band: '',
@@ -23,6 +27,13 @@ const EMPTY_FORM = {
 
 export default function OnboardingPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const rawReturnTo = searchParams.get('returnTo') || '';
+  const safeReturnTo =
+    rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//')
+      ? rawReturnTo
+      : '';
   const [form, setForm] = useState(EMPTY_FORM);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -38,8 +49,10 @@ export default function OnboardingPage() {
       .then((data) => {
         if (!active) return;
         setForm({
+          name: data.name ?? '',
           occupation: data.occupation ?? '',
           age: data.age ?? '',
+          mobile_number: data.mobile_number ?? '',
           gender: data.gender ?? '',
           social_category: data.social_category ?? '',
           income_band: data.income_band ?? '',
@@ -76,11 +89,32 @@ export default function OnboardingPage() {
       return;
     }
 
+    const cleanedMobile = form.mobile_number.trim()
+      ? normalizeIndianMobile(form.mobile_number)
+      : null;
+
+    if (form.mobile_number.trim() && !cleanedMobile) {
+      setErrorMsg(
+        t('onboarding.invalidMobileError', 'Enter a valid 10-digit mobile number starting with 6-9.')
+      );
+      return;
+    }
+
+    if (
+      safeReturnTo &&
+      (!form.occupation.trim() || form.age === '' || !cleanedMobile || !form.state.trim())
+    ) {
+      setErrorMsg(t('onboarding.requiredFieldsError'));
+      return;
+    }
+
     setSaving(true);
     try {
       const payload = {
+        name: form.name.trim() || null,
         occupation: form.occupation.trim() || null,
         age: form.age === '' ? null : Number(form.age),
+        mobile_number: cleanedMobile,
         gender: form.gender || null,
         social_category: form.social_category || null,
         income_band: form.income_band || null,
@@ -91,6 +125,16 @@ export default function OnboardingPage() {
         consent_given: form.consent_given,
       };
       await saveProfile(getOrCreateSessionId(), payload);
+      if (payload.name && payload.occupation && payload.age !== null && payload.mobile_number && payload.state && payload.consent_given) {
+        localStorage.setItem('sevamitra_profile_name', payload.name);
+      } else {
+        localStorage.removeItem('sevamitra_profile_name');
+      }
+      window.dispatchEvent(new Event('profile-updated'));
+      if (safeReturnTo) {
+        navigate(safeReturnTo);
+        return;
+      }
       setStatusMsg(t('onboarding.saveSuccess'));
     } catch {
       setErrorMsg(t('onboarding.error'));
@@ -106,6 +150,8 @@ export default function OnboardingPage() {
     try {
       await deleteProfile(getOrCreateSessionId());
       setForm(EMPTY_FORM);
+      localStorage.removeItem('sevamitra_profile_name');
+      window.dispatchEvent(new Event('profile-updated'));
       setStatusMsg(t('onboarding.deleteSuccess'));
     } catch {
       setErrorMsg(t('onboarding.error'));
@@ -129,6 +175,12 @@ export default function OnboardingPage() {
         <Notice variant="warm" icon="shield" role="note">
           {t('onboarding.privacyNote')}
         </Notice>
+
+        {safeReturnTo && (
+          <Notice variant="warm" icon="info" role="status">
+            {t('onboarding.redirectNotice')}
+          </Notice>
+        )}
 
         <ol
           aria-label={t('onboarding.progress.label')}
@@ -181,6 +233,15 @@ export default function OnboardingPage() {
 
             <div className={styles.grid}>
               <FormField
+                id="profile-name"
+                label={t('onboarding.fields.name', 'Full Name')}
+                type="text"
+                placeholder={t('onboarding.fields.namePlaceholder', 'Enter your name')}
+                value={form.name}
+                onChange={(e) => updateField('name', e.target.value)}
+              />
+
+              <FormField
                 id="profile-occupation"
                 label={t('onboarding.fields.occupation')}
                 type="text"
@@ -197,6 +258,17 @@ export default function OnboardingPage() {
                 max="120"
                 value={form.age}
                 onChange={(e) => updateField('age', e.target.value)}
+              />
+
+              <FormField
+                id="profile-mobile"
+                label={t('onboarding.fields.mobileNumber', 'Mobile Number')}
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                placeholder={t('onboarding.fields.mobilePlaceholder', '10-digit mobile number (e.g. 9876543210)')}
+                value={form.mobile_number}
+                onChange={(e) => updateField('mobile_number', e.target.value)}
               />
 
               <FormField

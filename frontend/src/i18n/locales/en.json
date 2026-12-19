@@ -22,7 +22,8 @@
   "nav": {
     "home": "Home",
     "onboarding": "Profile",
-    "results": "Results",
+    "search": "Search",
+    "results": "Search",
     "checklist": "Checklist",
     "actionPlan": "Action Plan",
     "feedback": "Feedback",
@@ -35,6 +36,9 @@
     "error": "Unable to reach backend API. Please verify the server is running."
   },
   "home": {
+    "heroBrandTitle": "SevaMitra",
+    "heroTagline": "Empowering Citizens, Simplifying Access, Transforming Lives",
+    "heroImageAlt": "Illustration of Indian citizens including a farmer, student, woman, and senior citizen exploring government schemes at a community service kiosk",
     "heroTitle": "Find government schemes in plain language",
     "heroSubtitle": "Describe your situation in English, Telugu, or Hindi to receive a personalised, source-backed action plan.",
     "searchLabel": "Describe your need",
@@ -46,7 +50,7 @@
     "chatError": "Could not fetch scheme recommendations. Please check your connection and try again.",
     "advisoryReplyTitle": "Advisory Answer",
     "resultsTitle": "Ranked Matching Schemes",
-    "noResults": "No matching schemes were found in our knowledge base for this query.",
+    "noResults": "No matching schemes found. Try rephrasing or browse by category.",
     "openFullResults": "View all results & filters",
     "openChecklist": "Open document checklist",
     "quickChipsLabel": "Try an example:",
@@ -60,13 +64,21 @@
       "farmers": "Farmers",
       "students": "Students",
       "women": "Women",
-      "seniorCitizens": "Senior Citizens"
+      "seniorCitizens": "Senior Citizens",
+      "employment": "Employment & Skills",
+      "health": "Health & Healthcare",
+      "housing": "Housing & Infrastructure",
+      "finance": "Finance & Enterprise"
     },
     "categoryDescriptions": {
-      "farmers": "Crop loss relief, input support, and seasonal grants.",
-      "students": "Post-matric tuition stipends and merit scholarships.",
-      "women": "Self-help enterprise loans and maternal nutrition support.",
-      "seniorCitizens": "Monthly old-age social security pensions."
+      "farmers": "Crop insurance, irrigation, seed, and farmer support.",
+      "students": "Scholarships, fellowships, and student education aid.",
+      "women": "Women welfare, maternal care, and livelihood support.",
+      "seniorCitizens": "Old-age, widow, disability pensions, and food security.",
+      "employment": "Skill training, internships, rural & urban livelihoods.",
+      "health": "Medical coverage, medicines, and maternal healthcare.",
+      "housing": "Housing, clean water, sanitation, and solar power.",
+      "finance": "Business loans, startup support, banking, and insurance."
     },
     "howItWorksTitle": "How SevaMitra Helps",
     "steps": {
@@ -90,7 +102,11 @@
       "farmers": "I am a farmer and my crop failed",
       "students": "I am a student looking for a scholarship",
       "women": "I am a woman seeking self-help enterprise support",
-      "seniorCitizens": "I am a senior citizen looking for pension support"
+      "seniorCitizens": "I am a senior citizen looking for pension support",
+      "employment": "I am looking for skill training and employment support",
+      "health": "I need health insurance and medical treatment support",
+      "housing": "I need housing and solar electricity scheme support",
+      "finance": "I need a small business loan or startup finance scheme"
     }
   },
   "scheme": {
@@ -102,13 +118,19 @@
       "all": "All Categories",
       "agriculture": "Agriculture / Farmers",
       "education": "Education / Students",
+      "employment": "Employment & Skills",
       "women": "Women",
-      "senior_citizens": "Senior Citizens"
+      "health": "Health & Healthcare",
+      "housing": "Housing & Infrastructure",
+      "finance": "Finance & Enterprise",
+      "senior_citizens": "Senior Citizens & Pensions"
     },
     "score": "Relevance: {{score}}%",
     "reasonLabel": "Why it matched:",
     "sourceLabel": "Official source:",
     "verifiedLabel": "Last verified:",
+    "lastDateLabel": "Last date to apply:",
+    "checkOfficialPortal": "Check official portal",
     "viewDetails": "View details & eligibility",
     "eligibilityBadge": {
       "likely": "✓ Likely eligible",
@@ -133,6 +155,8 @@
       "districtPlaceholder": "e.g., Warangal",
       "mandal": "Mandal / Block",
       "mandalPlaceholder": "e.g., Hanamkonda",
+      "mobileNumber": "Mobile Number",
+      "mobilePlaceholder": "10-digit mobile number (e.g., 9876543210)",
       "cropDamaged": "Experienced crop damage in the current season"
     },
     "options": {
@@ -160,6 +184,9 @@
     },
     "consentLabel": "I consent to saving these non-sensitive profile details for this session so scheme eligibility can be checked.",
     "consentRequired": "Please tick the consent box before saving your profile.",
+    "invalidMobileError": "Enter a valid 10-digit mobile number starting with 6-9.",
+    "requiredFieldsError": "Please enter your occupation, age, mobile number, and state, and tick consent before continuing to your action plan.",
+    "redirectNotice": "Complete your profile below and save to return automatically and generate your action plan.",
     "saveButton": "Save Profile",
     "savingButton": "Saving...",
     "deleteButton": "Delete Saved Profile",
@@ -180,19 +207,28 @@
     }
   },
   "results": {
-    "title": "Scheme Discovery Results",
-    "subtitle": "Browse ranked recommendations or filter all available schemes by category.",
+    "title": "Search Schemes",
+    "subtitle": "Describe your situation in plain language or filter available schemes by category.",
+    "searchLabel": "Search by keyword",
+    "searchPlaceholder": "Enter scheme name or keyword...",
+    "searchButton": "Search",
+    "clearSearch": "Browse all schemes",
     "filterLabel": "Filter by category",
+    "categoryLabel": "Category:",
     "loading": "Loading schemes...",
     "error": "Could not load schemes. Please try again.",
-    "empty": "No schemes matched the selected filter.",
+    "empty": "No schemes available in this category yet.",
     "matchedSection": "Latest Matched Schemes",
     "catalogSection": "Available Scheme Catalogue"
   },
   "schemeDetail": {
     "loading": "Loading scheme details...",
     "error": "Could not load scheme details.",
-    "backToResults": "Back to Results",
+    "backToResults": "Back",
+    "departmentLabel": "Department / Ministry:",
+    "objectiveTitle": "Objective",
+    "deadlinesLabel": "Deadlines:",
+    "helplineLabel": "Helpline:",
     "benefitTitle": "Scheme Benefit",
     "eligibilityTitle": "Deterministic Eligibility Checklist",
     "overallStatusLabel": "Overall Status:",
@@ -217,7 +253,8 @@
     "schemeSelectorTitle": "Included Schemes",
     "totalCount": "Total unique documents: {{count}}",
     "requiredFor": "Required for:",
-    "downloadButton": "Download Checklist (.txt)",
+    "downloadButton": "Download Checklist (.pdf)",
+    "viewButton": "View Checklist",
     "markReady": "Mark {{doc}} as ready",
     "readyProgress": "{{ready}} of {{total}} documents marked ready"
   },
@@ -238,7 +275,22 @@
       "steps": "4. Ordered Steps to Apply"
     },
     "noPermissions": "No extra local permissions matched for the selected schemes.",
-    "authorityLabel": "Issuing authority:"
+    "authorityLabel": "Issuing authority:",
+    "profileRequiredNotice": "Complete your citizen profile (occupation, age, mobile number, state, and consent) before generating a personalised action plan.",
+    "completeProfileButton": "Complete profile to generate plan"
+  },
+  "sms": {
+    "label": "Send PDF link to mobile via WhatsApp",
+    "placeholder": "10-digit mobile number (e.g. 9876543210)",
+    "privacyNote": "Used once to open WhatsApp with your PDF link — your number is not saved.",
+    "sendButton": "Send PDF via WhatsApp",
+    "sendingButton": "Preparing link...",
+    "invalidMobile": "Enter a valid 10-digit mobile number starting with 6-9.",
+    "sentSuccess": "WhatsApp link ready for {{mobile}}.",
+    "consoleNote": "WhatsApp opens directly with your PDF download link.",
+    "openLink": "Open PDF link",
+    "sendWhatsApp": "Open WhatsApp",
+    "error": "Could not prepare mobile link right now. Please download the PDF directly."
   },
   "feedback": {
     "title": "Feedback & Escalation",
@@ -376,5 +428,21 @@
       "title": "Admin Console",
       "description": "Admin Console"
     }
+  },
+  "chatbot": {
+    "title": "SevaMitra Help Assistant",
+    "openButton": "Ask SevaMitra Help",
+    "buttonShort": "Help Chat",
+    "greetingBubble": "How can I help you?",
+    "close": "Close help chat",
+    "welcome": "How can I help you? Ask me about schemes, eligibility, required documents, filling your profile, or applying.",
+    "inputLabel": "Ask a help question",
+    "placeholder": "Ask about applying or finding schemes...",
+    "send": "Send",
+    "qEligibility": "Why does eligibility show Unknown?",
+    "qSearch": "No scheme found while searching",
+    "qProfile": "How to fill Profile for Action Plan?",
+    "qApply": "How to apply & check deadlines?",
+    "errorFallback": "Unable to reach the help server right now. Check Search Schemes or complete your Profile for eligibility and Action Plan."
   }
 }

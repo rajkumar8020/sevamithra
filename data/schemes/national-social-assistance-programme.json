@@ -1,0 +1,33 @@
+{
+  "id": "national-social-assistance-programme",
+  "name": "National Social Assistance Programme",
+  "name_te": "జాతీయ సామాజిక సహాయ కార్యక్రమం",
+  "name_hi": "राष्ट्रीय सामाजिक सहायता कार्यक्रम",
+  "is_sample": false,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "National Social Assistance Programme (Senior Citizens & Social Security). Refer to the official portal (https://nsap.nic.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Check age/category norms on official portal"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Age proof",
+    "BPL / household income proof",
+    "Address proof",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nsap.nic.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nsap.nic.in/",
+  "deadlines": "2031-03-31 (16th FC 5-year continuation)",
+  "last_verified": "2026-12-16"
+}

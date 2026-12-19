@@ -1,0 +1,30 @@
+{
+  "id": "ayushman-bharat-digital-mission",
+  "name": "Ayushman Bharat Digital Mission",
+  "name_te": "ఆయుష్మాన్ భారత్ డిజిటల్ మిషన్",
+  "name_hi": "आयुष्मान भारत डिजिटल मिशन",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "Ayushman Bharat Digital Mission (Health & Medical Care). Refer to the official portal (https://abdm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Personal health records (for optional ABHA linking)"
+  ],
+  "steps": [
+    "Visit the official portal (https://abdm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://abdm.gov.in/",
+  "deadlines": "Open year-round (continuous ABHA registration)",
+  "last_verified": "2026-12-16"
+}

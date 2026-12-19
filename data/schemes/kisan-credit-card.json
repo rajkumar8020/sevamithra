@@ -1,0 +1,39 @@
+{
+  "id": "kisan-credit-card",
+  "name": "Kisan Credit Card",
+  "name_te": "కిసాన్ క్రెడిట్ కార్డ్",
+  "name_hi": "किसान क्रेडिट कार्ड",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "Kisan Credit Card (Agriculture & Farmer Support). Refer to the official portal (https://www.myscheme.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Land ownership / cultivation record",
+    "Passport-size photographs",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.myscheme.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.myscheme.gov.in/",
+  "deadlines": "Open year-round (apply anytime through banks)",
+  "last_verified": "2026-12-16"
+}

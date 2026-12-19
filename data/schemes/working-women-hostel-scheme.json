@@ -1,0 +1,38 @@
+{
+  "id": "working-women-hostel-scheme",
+  "name": "Working Women Hostel Scheme",
+  "name_te": "ఉద్యోగినుల వసతి గృహ పథకం",
+  "name_hi": "कामकाजी महिला छात्रावास योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "women",
+  "benefit": "Working Women Hostel Scheme (Women & Child Welfare). Refer to the official portal (https://wcd.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "gender",
+      "op": "equals",
+      "value": "female",
+      "label": "Applicant is a woman or girl child"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Employment / appointment letter",
+    "Salary / income proof"
+  ],
+  "steps": [
+    "Visit the official portal (https://wcd.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://wcd.gov.in/",
+  "deadlines": "Ongoing rolling applications (under Mission Shakti)",
+  "last_verified": "2026-12-16"
+}

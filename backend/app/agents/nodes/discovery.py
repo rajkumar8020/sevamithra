@@ -30,6 +30,8 @@ def run_discovery_node(
             RankedSchemeItem(
                 id=scheme.id,
                 name=scheme.name,
+                name_te=scheme.name_te,
+                name_hi=scheme.name_hi,
                 is_sample=scheme.is_sample,
                 level=scheme.level,
                 category=scheme.category,
@@ -38,6 +40,7 @@ def run_discovery_node(
                 reason=hit.reason,
                 source_url=str(scheme.source_url),
                 last_verified=scheme.last_verified.isoformat(),
+                deadlines=scheme.deadlines,
             )
         )
 

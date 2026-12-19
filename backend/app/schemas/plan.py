@@ -23,6 +23,8 @@ class PlanSchemeEntry(BaseModel):
 
     id: str
     name: str
+    name_te: str | None = None
+    name_hi: str | None = None
     is_sample: bool
     level: str
     category: str
@@ -30,6 +32,7 @@ class PlanSchemeEntry(BaseModel):
     steps: list[str] = Field(default_factory=list)
     source_url: str
     last_verified: str
+    deadlines: str | None = None
     eligibility: EligibilityEvaluation
 
 

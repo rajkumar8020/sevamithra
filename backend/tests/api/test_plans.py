@@ -33,7 +33,7 @@ def test_create_get_and_download_action_plan_pdf(
             "/api/plans",
             json={
                 "session_id": "plan-user",
-                "scheme_ids": ["sample-farmer-crop-loss-relief"],
+                "scheme_ids": ["pradhan-mantri-fasal-bima-yojana"],
                 "language": "te",
                 "need": "Crop loss support",
             },

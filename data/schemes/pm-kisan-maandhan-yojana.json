@@ -1,0 +1,38 @@
+{
+  "id": "pm-kisan-maandhan-yojana",
+  "name": "PM Kisan Maandhan Yojana",
+  "name_te": "పీఎం కిసాన్ మాన్‌ధన్ యోజన",
+  "name_hi": "पीएम किसान मानधन योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "PM Kisan Maandhan Yojana (Agriculture & Farmer Support). Refer to the official portal (https://maandhan.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Age proof",
+    "Land ownership / cultivation record",
+    "Savings bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://maandhan.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://maandhan.in/",
+  "deadlines": "Open year-round (no closing date; apply via CSC)",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "paramparagat-krishi-vikas-yojana",
+  "name": "Paramparagat Krishi Vikas Yojana",
+  "name_te": "పరంపరాగత కృషి వికాస్ యోజన",
+  "name_hi": "परंपरागत कृषि विकास योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "Paramparagat Krishi Vikas Yojana (Agriculture & Farmer Support). Refer to the official portal (https://pgsindia-ncof.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land ownership / cultivation record",
+    "Organic farmer cluster declaration"
+  ],
+  "steps": [
+    "Visit the official portal (https://pgsindia-ncof.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pgsindia-ncof.gov.in/",
+  "deadlines": "Seasonal local cluster formation cycles",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "pm-krishi-sinchayee-yojana",
+  "name": "PM Krishi Sinchayee Yojana",
+  "name_te": "పీఎం కృషి సించాయి యోజన",
+  "name_hi": "पीएम कृषि सिंचाई योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "PM Krishi Sinchayee Yojana (Agriculture & Farmer Support). Refer to the official portal (https://pmksy.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land ownership / cultivation record",
+    "Irrigation / water source details",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmksy.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmksy.gov.in/",
+  "deadlines": "2027-03-31 (WDC-PMKSY 2.0; state windows)",
+  "last_verified": "2026-12-16"
+}

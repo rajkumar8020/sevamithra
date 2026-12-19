@@ -1,0 +1,32 @@
+{
+  "id": "atal-pension-yojana",
+  "name": "Atal Pension Yojana",
+  "name_te": "అటల్ పెన్షన్ యోజన",
+  "name_hi": "अटल पेंशन योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "Atal Pension Yojana (Senior Citizens & Social Security). Refer to the official portal (https://www.npscra.nsdl.co.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Check age/category norms on official portal"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Age proof",
+    "Savings bank passbook",
+    "Nominee details"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.npscra.nsdl.co.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.npscra.nsdl.co.in/",
+  "deadlines": "2031-03-31 (Open year-round through FY 2030-31)",
+  "last_verified": "2026-12-16"
+}

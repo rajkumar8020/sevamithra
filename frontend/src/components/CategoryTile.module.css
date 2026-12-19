@@ -1,8 +1,8 @@
 .tile {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  text-align: center;
   gap: var(--sp-1);
   padding: var(--sp-3);
   background-color: var(--surface);
@@ -11,35 +11,42 @@
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   color: var(--ink);
+  transform-style: preserve-3d;
   transition:
-    transform var(--transition-fast),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tile:hover {
-  transform: translateY(-4px);
+  transform: perspective(900px) translateY(-6px) rotateX(3deg) rotateY(-2deg) scale(1.01);
   border-color: var(--sand);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
 }
 
 .topRow {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   margin-bottom: var(--sp-1);
 }
 
 .iconCircle {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background-color: var(--peach);
-  color: var(--ink);
+  background-color: #f8c995;
+  color: #493a2c;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tile:hover .iconCircle {
+  transform: perspective(400px) translateZ(14px) rotateY(10deg) scale(1.08);
 }
 
 .arrow {

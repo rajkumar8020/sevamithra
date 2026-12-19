@@ -1,0 +1,32 @@
+{
+  "id": "janani-suraksha-yojana",
+  "name": "Janani Suraksha Yojana",
+  "name_te": "జనని సురక్ష యోజన",
+  "name_hi": "जननी सुरक्षा योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "Janani Suraksha Yojana (Health & Medical Care). Refer to the official portal (https://nhm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Maternal & Child Protection (MCP) card",
+    "Hospital / institutional delivery certificate",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nhm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nhm.gov.in/",
+  "deadlines": "Ongoing year-round (continuous NHM maternity scheme)",
+  "last_verified": "2026-12-16"
+}

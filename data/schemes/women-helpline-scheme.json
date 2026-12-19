@@ -1,0 +1,36 @@
+{
+  "id": "women-helpline-scheme",
+  "name": "Women Helpline Scheme",
+  "name_te": "మహిళా హెల్ప్‌లైన్ పథకం",
+  "name_hi": "महिला हेल्पलाइन योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "women",
+  "benefit": "Women Helpline Scheme (Women & Child Welfare). Refer to the official portal (https://wcd.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "gender",
+      "op": "equals",
+      "value": "female",
+      "label": "Applicant is a woman or girl child"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Caller / grievance details",
+    "Identity proof (if follow-up requested)"
+  ],
+  "steps": [
+    "Visit the official portal (https://wcd.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://wcd.gov.in/",
+  "deadlines": "2031-03-31 (24x7 helpline 181 under Mission Shakti)",
+  "last_verified": "2026-12-16"
+}

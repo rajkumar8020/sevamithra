@@ -40,10 +40,10 @@ def test_post_chat_farmer_query_returns_ranked_sample_scheme(
     assert len(payload["document_checklist"]) >= 1
 
     top = payload["schemes"][0]
-    assert top["id"] == "sample-farmer-crop-loss-relief"
-    assert top["is_sample"] is True
-    assert top["source_url"].startswith("https://example.gov.in/")
-    assert top["last_verified"] == "2026-12-01"
+    assert top["id"] == "pradhan-mantri-fasal-bima-yojana"
+    assert top["is_sample"] is False
+    assert top["source_url"] == "https://pmfby.gov.in/"
+    assert top["last_verified"] == "2026-12-16"
     assert top["score"] > 0
 
 

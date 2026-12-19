@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import {
   createActionPlan,
+  fetchProfile,
   fetchSchemes,
   getActionPlanPdfUrl,
 } from '../api/client';
@@ -11,14 +12,22 @@ import EligibilityChip from '../components/EligibilityChip';
 import Icon from '../components/Icon';
 import Notice from '../components/Notice';
 import { useAppContext } from '../hooks/useAppContext';
+import { isProfileComplete } from '../utils/profile';
 import { getOrCreateSessionId } from '../utils/session';
+import {
+  getLocalizedDeadline,
+  getLocalizedRequiredBy,
+  getLocalizedSchemeName,
+} from '../utils/schemeI18n';
 import styles from './ActionPlanPage.module.css';
 
 export default function ActionPlanPage() {
   const { t, i18n } = useTranslation();
-  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { lastChatResult } = useAppContext();
   const querySchemeIds = searchParams.get('schemes');
+  const autoGenerate = searchParams.get('autoGenerate') === '1';
 
   const [schemes, setSchemes] = useState([]);
   const [filterText, setFilterText] = useState('');
@@ -35,11 +44,29 @@ export default function ActionPlanPage() {
   });
   const [plan, setPlan] = useState(null);
   const [loadingSchemes, setLoadingSchemes] = useState(true);
+  const [profileState, setProfileState] = useState('checking');
   const [generating, setGenerating] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const autoTriggeredRef = useRef(false);
+
+  const buildOnboardingUrl = useCallback(
+    (ids) => {
+      const targetIds = ids && ids.length > 0 ? ids : selectedIds;
+      const params = new URLSearchParams();
+      if (targetIds.length > 0) {
+        params.set('schemes', targetIds.join(','));
+      }
+      params.set('autoGenerate', '1');
+      const returnTarget = `/action-plan?${params.toString()}`;
+      return `/onboarding?returnTo=${encodeURIComponent(returnTarget)}`;
+    },
+    [selectedIds]
+  );
 
   useEffect(() => {
     let active = true;
+    const sessionId = getOrCreateSessionId();
+
     fetchSchemes()
       .then((list) => {
         if (!active) return;
@@ -55,10 +82,71 @@ export default function ActionPlanPage() {
         if (active) setLoadingSchemes(false);
       });
 
+    fetchProfile(sessionId)
+      .then((data) => {
+        if (!active) return;
+        setProfileState(isProfileComplete(data) ? 'complete' : 'incomplete');
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (err?.response?.status === 404) {
+          setProfileState('incomplete');
+        } else {
+          setProfileState('unavailable');
+        }
+      });
+
     return () => {
       active = false;
     };
   }, [t]);
+
+  const chatNeed = lastChatResult?.need || null;
+
+  const generateNow = useCallback(
+    async (idsToUse) => {
+      setGenerating(true);
+      setErrorMsg('');
+      try {
+        const created = await createActionPlan({
+          sessionId: getOrCreateSessionId(),
+          schemeIds: idsToUse,
+          language: i18n.language,
+          need: chatNeed,
+        });
+        setPlan(created);
+      } catch {
+        setErrorMsg(t('actionPlan.error'));
+      } finally {
+        setGenerating(false);
+      }
+    },
+    [chatNeed, i18n.language, t]
+  );
+
+  useEffect(() => {
+    if (
+      autoGenerate &&
+      !loadingSchemes &&
+      profileState === 'complete' &&
+      selectedIds.length > 0 &&
+      !autoTriggeredRef.current
+    ) {
+      autoTriggeredRef.current = true;
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('autoGenerate');
+      setSearchParams(nextParams, { replace: true });
+      generateNow(selectedIds);
+    }
+  }, [
+    autoGenerate,
+    generateNow,
+    loadingSchemes,
+    profileState,
+    searchParams,
+    selectedIds,
+    setSearchParams,
+  ]);
 
   function toggleScheme(schemeId) {
     setSelectedIds((prev) =>
@@ -74,21 +162,30 @@ export default function ActionPlanPage() {
       return;
     }
 
-    setGenerating(true);
-    setErrorMsg('');
-    try {
-      const created = await createActionPlan({
-        sessionId: getOrCreateSessionId(),
-        schemeIds: selectedIds,
-        language: i18n.language,
-        need: lastChatResult?.need || null,
-      });
-      setPlan(created);
-    } catch {
-      setErrorMsg(t('actionPlan.error'));
-    } finally {
-      setGenerating(false);
+    if (profileState === 'incomplete') {
+      navigate(buildOnboardingUrl(selectedIds));
+      return;
     }
+
+    if (profileState === 'checking') {
+      try {
+        const data = await fetchProfile(getOrCreateSessionId());
+        if (!isProfileComplete(data)) {
+          setProfileState('incomplete');
+          navigate(buildOnboardingUrl(selectedIds));
+          return;
+        }
+        setProfileState('complete');
+      } catch (err) {
+        if (err?.response?.status === 404) {
+          setProfileState('incomplete');
+          navigate(buildOnboardingUrl(selectedIds));
+          return;
+        }
+      }
+    }
+
+    await generateNow(selectedIds);
   }
 
   return (
@@ -97,6 +194,17 @@ export default function ActionPlanPage() {
         <h1 className={styles.title}>{t('actionPlan.title')}</h1>
         <p className={styles.subtitle}>{t('actionPlan.subtitle')}</p>
       </section>
+
+      {profileState === 'incomplete' && (
+        <Notice variant="warm" icon="info" role="status">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+            <span>{t('actionPlan.profileRequiredNotice')}</span>
+            <Button variant="secondary" to={buildOnboardingUrl(selectedIds)}>
+              {t('actionPlan.completeProfileButton')}
+            </Button>
+          </div>
+        </Notice>
+      )}
 
       <div className={styles.layoutGrid}>
         <div className={styles.mainCol}>
@@ -130,7 +238,7 @@ export default function ActionPlanPage() {
                     .filter((scheme) => {
                       const q = filterText.trim().toLowerCase();
                       if (!q) return true;
-                      return `${scheme.name} ${scheme.category}`
+                      return `${scheme.name} ${scheme.name_te || ''} ${scheme.name_hi || ''} ${scheme.category}`
                         .toLowerCase()
                         .includes(q);
                     })
@@ -141,7 +249,7 @@ export default function ActionPlanPage() {
                           checked={selectedIds.includes(scheme.id)}
                           onChange={() => toggleScheme(scheme.id)}
                         />
-                        <span>{scheme.name}</span>
+                        <span>{getLocalizedSchemeName(scheme, i18n.language)}</span>
                       </label>
                     ))}
                 </div>
@@ -165,7 +273,7 @@ export default function ActionPlanPage() {
                 {plan.schemes.map((scheme) => (
                   <article key={scheme.id} className={styles.itemCard}>
                     <div className={styles.badgeRow}>
-                      <strong>{scheme.name}</strong>
+                      <strong>{getLocalizedSchemeName(scheme, i18n.language)}</strong>
                       {scheme.is_sample && (
                         <span className={styles.sampleBadge}>
                           {t('app.sampleBadge')}
@@ -189,6 +297,13 @@ export default function ActionPlanPage() {
                         <Icon name="external" size={16} />
                       </a>{' '}
                       | {t('scheme.verifiedLabel')} {scheme.last_verified}
+                      {scheme.deadlines && (
+                        <>
+                          {' '}
+                          | {t('scheme.lastDateLabel')}{' '}
+                          {getLocalizedDeadline(scheme.deadlines, t)}
+                        </>
+                      )}
                     </small>
                   </article>
                 ))}
@@ -203,7 +318,14 @@ export default function ActionPlanPage() {
                   {plan.documents.map((doc) => (
                     <li key={doc.document}>
                       <strong>{doc.document}</strong> —{' '}
-                      {doc.required_by.join(', ')}
+                      {getLocalizedRequiredBy(
+                        doc,
+                        i18n.language,
+                        Object.fromEntries([
+                          ...schemes.map((s) => [s.id, s]),
+                          ...(plan?.schemes || []).map((s) => [s.id, s]),
+                        ])
+                      ).join(', ')}
                     </li>
                   ))}
                 </ul>
@@ -289,6 +411,18 @@ export default function ActionPlanPage() {
                 <span>{t('actionPlan.downloadPdfButton')}</span>
               </Button>
             )}
+
+            <Button
+              variant="secondary"
+              to={
+                selectedIds.length > 0
+                  ? `/checklist?schemes=${encodeURIComponent(selectedIds.join(','))}`
+                  : '/checklist'
+              }
+            >
+              <Icon name="checklist" size={20} />
+              <span>{t('checklist.viewButton', 'View Checklist')}</span>
+            </Button>
           </section>
         </aside>
       </div>

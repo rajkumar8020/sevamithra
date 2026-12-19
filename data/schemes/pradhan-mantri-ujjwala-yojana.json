@@ -1,0 +1,39 @@
+{
+  "id": "pradhan-mantri-ujjwala-yojana",
+  "name": "Pradhan Mantri Ujjwala Yojana",
+  "name_te": "ప్రధానమంత్రి ఉజ్వల యోజన",
+  "name_hi": "प्रधानमंत्री उज्ज्वला योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "women",
+  "benefit": "Pradhan Mantri Ujjwala Yojana (Women & Child Welfare). Refer to the official portal (https://www.pmuy.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "gender",
+      "op": "equals",
+      "value": "female",
+      "label": "Applicant is a woman or girl child"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "BPL / eligible household ration card",
+    "Passport-size photographs",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.pmuy.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.pmuy.gov.in/",
+  "deadlines": "Open year-round (no closing date)",
+  "last_verified": "2026-12-16"
+}

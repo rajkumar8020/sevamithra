@@ -1,0 +1,31 @@
+{
+  "id": "pm-national-dialysis-programme",
+  "name": "PM National Dialysis Programme",
+  "name_te": "పీఎం జాతీయ డయాలసిస్ కార్యక్రమం",
+  "name_hi": "पीएम राष्ट्रीय डायलिसिस कार्यक्रम",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "PM National Dialysis Programme (Health & Medical Care). Refer to the official portal (https://nhm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Nephrology / hospital renal diagnosis & referral",
+    "BPL / income card (if applicable)"
+  ],
+  "steps": [
+    "Visit the official portal (https://nhm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nhm.gov.in/",
+  "deadlines": "Ongoing year-round (continuous hospital service)",
+  "last_verified": "2026-12-16"
+}

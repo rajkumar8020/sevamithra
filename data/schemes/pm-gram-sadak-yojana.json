@@ -1,0 +1,29 @@
+{
+  "id": "pm-gram-sadak-yojana",
+  "name": "PM Gram Sadak Yojana",
+  "name_te": "పీఎం గ్రామ సడక్ యోజన",
+  "name_hi": "पीएम ग्राम सड़क योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "PM Gram Sadak Yojana (Housing & Infrastructure). Refer to the official portal (https://pmgsy.nic.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Gram Panchayat / block road connectivity proposal details"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmgsy.nic.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmgsy.nic.in/",
+  "deadlines": "Ongoing through FY 2026-27 rural road cycles",
+  "last_verified": "2026-12-16"
+}

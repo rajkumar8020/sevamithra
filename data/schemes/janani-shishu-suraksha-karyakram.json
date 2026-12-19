@@ -1,0 +1,31 @@
+{
+  "id": "janani-shishu-suraksha-karyakram",
+  "name": "Janani Shishu Suraksha Karyakram",
+  "name_te": "జనని శిశు సురక్ష కార్యక్రమం",
+  "name_hi": "जननी शिशु सुरक्षा कार्यक्रम",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "Janani Shishu Suraksha Karyakram (Health & Medical Care). Refer to the official portal (https://nhm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Maternal & Child Protection (MCP) card",
+    "Antenatal / newborn hospital admission record",
+    "Parent identity proof"
+  ],
+  "steps": [
+    "Visit the official portal (https://nhm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nhm.gov.in/",
+  "deadlines": "Ongoing year-round (continuous NHM delivery)",
+  "last_verified": "2026-12-16"
+}

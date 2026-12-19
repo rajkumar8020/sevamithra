@@ -1,0 +1,37 @@
+{
+  "id": "soil-health-card-scheme",
+  "name": "Soil Health Card Scheme",
+  "name_te": "భూసార ఆరోగ్య కార్డు పథకం",
+  "name_hi": "मृदा स्वास्थ्य कार्ड योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "agriculture",
+  "benefit": "Soil Health Card Scheme (Agriculture & Farmer Support). Refer to the official portal (https://soilhealth.dac.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "farmer",
+      "label": "You are a farmer"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Land survey / farm plot details",
+    "Soil sample test registration details"
+  ],
+  "steps": [
+    "Visit the official portal (https://soilhealth.dac.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://soilhealth.dac.gov.in/",
+  "deadlines": "Open year-round (no deadline; apply via KVK)",
+  "last_verified": "2026-12-16"
+}

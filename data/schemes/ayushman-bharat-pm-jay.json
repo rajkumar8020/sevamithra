@@ -1,0 +1,31 @@
+{
+  "id": "ayushman-bharat-pm-jay",
+  "name": "Ayushman Bharat PM-JAY",
+  "name_te": "ఆయుష్మాన్ భారత్ పీఎం-జేఏవై",
+  "name_hi": "आयुष्मान भारत पीएम-जेएवाई",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "Ayushman Bharat PM-JAY (Health & Medical Care). Refer to the official portal (https://pmjay.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Ration card / eligible family household record",
+    "Address proof"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmjay.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmjay.gov.in/",
+  "deadlines": "Open year-round (no fixed last date)",
+  "last_verified": "2026-12-16"
+}

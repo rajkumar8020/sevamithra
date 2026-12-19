@@ -1,0 +1,32 @@
+{
+  "id": "deendayal-antyodaya-yojana-nrlm",
+  "name": "Deendayal Antyodaya Yojana – NRLM",
+  "name_te": "దీన్‌దయాళ్ అంత్యోదయ యోజన – ఎన్‌ఆర్‌ఎల్‌ఎం",
+  "name_hi": "दीनदयाल अंत्योदय योजना – एनआरएलएम",
+  "is_sample": false,
+  "level": "central",
+  "category": "employment",
+  "benefit": "Deendayal Antyodaya Yojana – NRLM (Employment & Skill Development). Refer to the official portal (https://aajeevika.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Rural address proof",
+    "Women Self-Help Group (SHG) membership record",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://aajeevika.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://aajeevika.gov.in/",
+  "deadlines": "Open year-round (continuous SHG enrollment)",
+  "last_verified": "2026-12-16"
+}

@@ -30,12 +30,12 @@ def test_minimal_graph_with_sqlite_checkpointer(tmp_path: Path, monkeypatch) -> 
     assert result["language"] == "en"
     assert len(result["ranked_schemes"]) >= 1
     top = result["ranked_schemes"][0]
-    assert top["id"] == "sample-farmer-crop-loss-relief"
+    assert top["id"] == "pradhan-mantri-fasal-bima-yojana"
     assert top["eligibility_status"] == "Likely eligible"
     assert len(result["document_checklist"]) >= 1
     assert len(result["applicable_permissions"]) >= 1
     assert len(result["process_steps"]) >= 1
-    assert "SAMPLE Farmer Crop Loss Relief Scheme" in result["reply"]
+    assert "Pradhan Mantri Fasal Bima Yojana" in result["reply"]
 
 
 def test_graph_interrupt_and_resume_for_missing_profile(
@@ -72,5 +72,5 @@ def test_graph_interrupt_and_resume_for_missing_profile(
         get_settings.cache_clear()
 
     assert resumed["interrupted"] is False
-    assert resumed["ranked_schemes"][0]["id"] == "sample-farmer-crop-loss-relief"
+    assert resumed["ranked_schemes"][0]["id"] == "pradhan-mantri-fasal-bima-yojana"
     assert resumed["ranked_schemes"][0]["eligibility_status"] == "Likely eligible"

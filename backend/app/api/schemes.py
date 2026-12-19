@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, status
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -17,6 +17,7 @@ from app.services.documents import (
     format_checklist_text,
 )
 from app.services.eligibility import EligibilityEvaluation, evaluate_scheme_eligibility
+from app.services.pdf_export import render_checklist_pdf
 from app.services.scheme_loader import load_scheme_map, load_schemes
 
 router = APIRouter(prefix="/api", tags=["schemes"])
@@ -91,7 +92,9 @@ def get_scheme_checklist(
     scheme_id: str,
     db: Annotated[Session, Depends(get_db)],
     session_id: Annotated[str | None, Query(max_length=64)] = None,
-    format: Annotated[Literal["json", "txt"], Query()] = "json",
+    format: Annotated[Literal["json", "txt", "pdf"], Query()] = "json",
+    language: Annotated[Literal["en", "te", "hi"], Query()] = "en",
+    inline: Annotated[bool, Query()] = False,
 ):
     """Return a personalised document checklist for a single scheme."""
     scheme = load_scheme_map().get(scheme_id)
@@ -103,6 +106,16 @@ def get_scheme_checklist(
 
     profile_dict = _load_merged_profile(db, session_id)
     checklist = build_document_checklist([scheme], profile=profile_dict)
+    if format == "pdf":
+        pdf_bytes = render_checklist_pdf(checklist, language=language)
+        disp = "inline" if inline else "attachment"
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'{disp}; filename="{scheme_id}-checklist.pdf"'
+            },
+        )
     if format == "txt":
         return PlainTextResponse(
             content=format_checklist_text(checklist),
@@ -118,7 +131,10 @@ def get_multi_scheme_checklist(
     db: Annotated[Session, Depends(get_db)],
     scheme_ids: Annotated[str | None, Query()] = None,
     session_id: Annotated[str | None, Query(max_length=64)] = None,
-    format: Annotated[Literal["json", "txt"], Query()] = "json",
+    format: Annotated[Literal["json", "txt", "pdf"], Query()] = "json",
+    language: Annotated[Literal["en", "te", "hi"], Query()] = "en",
+    checked: Annotated[str | None, Query()] = None,
+    inline: Annotated[bool, Query()] = False,
 ):
     """Return a de-duplicated personalised checklist across multiple scheme IDs."""
     scheme_map = load_scheme_map()
@@ -133,6 +149,23 @@ def get_multi_scheme_checklist(
 
     profile_dict = _load_merged_profile(db, session_id)
     checklist = build_document_checklist(selected, profile=profile_dict)
+    if format == "pdf":
+        checked_set = (
+            {item.strip() for item in checked.split("||") if item.strip()}
+            if checked
+            else set()
+        )
+        pdf_bytes = render_checklist_pdf(
+            checklist, language=language, checked_docs=checked_set
+        )
+        disp = "inline" if inline else "attachment"
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'{disp}; filename="sevamitra-document-checklist.pdf"'
+            },
+        )
     if format == "txt":
         return PlainTextResponse(
             content=format_checklist_text(checklist),

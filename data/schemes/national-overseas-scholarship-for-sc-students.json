@@ -1,0 +1,39 @@
+{
+  "id": "national-overseas-scholarship-for-sc-students",
+  "name": "National Overseas Scholarship for SC Students",
+  "name_te": "ఎస్సీ విద్యార్థుల కోసం జాతీయ విదేశీ స్కాలర్‌షిప్",
+  "name_hi": "अनुसूचित जाति के छात्रों के लिए राष्ट्रीय प्रवासी छात्रवृत्ति",
+  "is_sample": false,
+  "level": "central",
+  "category": "education",
+  "benefit": "National Overseas Scholarship for SC Students (Education & Scholarship). Refer to the official portal (https://nosmsje.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "student",
+      "label": "You are a student"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 10,
+      "label": "You meet minimum school/college age criteria"
+    }
+  ],
+  "documents": [
+    "Passport & identity proof",
+    "SC caste certificate",
+    "Overseas university unconditional offer letter",
+    "Family income certificate",
+    "Previous degree transcripts"
+  ],
+  "steps": [
+    "Visit the official portal (https://nosmsje.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nosmsje.gov.in/",
+  "deadlines": "2026-12-02 (Round 2 closed; next Apr-Jun 2027)",
+  "last_verified": "2026-12-16"
+}

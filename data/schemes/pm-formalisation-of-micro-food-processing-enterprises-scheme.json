@@ -1,0 +1,33 @@
+{
+  "id": "pm-formalisation-of-micro-food-processing-enterprises-scheme",
+  "name": "PM Formalisation of Micro Food Processing Enterprises Scheme",
+  "name_te": "పీఎం సూక్ష్మ ఆహార శుద్ధి పరిశ్రమల పథకం",
+  "name_hi": "पीएम सूक्ष्म खाद्य प्रसंस्करण उद्यम योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "PM Formalisation of Micro Food Processing Enterprises Scheme (Finance, Enterprise & Insurance). Refer to the official portal (https://pmfme.mofpi.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Food processing project report",
+    "Udyam / FSSAI registration (if applicable)",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmfme.mofpi.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmfme.mofpi.gov.in/",
+  "deadlines": "2027-03-31 (Extended interim window)",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "national-small-industries-corporation-schemes",
+  "name": "National Small Industries Corporation Schemes",
+  "name_te": "జాతీయ చిన్న పరిశ్రమల సంస్థ పథకాలు",
+  "name_hi": "राष्ट्रीय लघु उद्योग निगम योजनाएँ",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "National Small Industries Corporation Schemes (Finance, Enterprise & Insurance). Refer to the official portal (https://www.nsic.co.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Business identity proof",
+    "Udyam / MSME registration certificate",
+    "Financial statements & project profile"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.nsic.co.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.nsic.co.in/",
+  "deadlines": "Open year-round (rolling MSME applications)",
+  "last_verified": "2026-12-16"
+}

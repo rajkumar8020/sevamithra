@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.services.sms_sender import normalize_indian_mobile
+
 IncomeBand = Literal["below_1l", "1l_to_2_5l", "2_5l_to_8l", "above_8l"]
 SocialCategory = Literal["general", "obc", "bc", "sc", "st", "ews", "other"]
 GenderOption = Literal["female", "male", "other"]
@@ -17,8 +19,10 @@ class CitizenProfileData(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    name: str | None = Field(default=None, max_length=80)
     occupation: str | None = Field(default=None, max_length=64)
     age: int | None = Field(default=None, ge=0, le=120)
+    mobile_number: str | None = Field(default=None, max_length=20)
     gender: GenderOption | None = None
     social_category: SocialCategory | None = None
     income_band: IncomeBand | None = None
@@ -27,7 +31,7 @@ class CitizenProfileData(BaseModel):
     mandal: str | None = Field(default=None, max_length=64)
     crop_damaged: bool | None = None
 
-    @field_validator("occupation", "state", "district", "mandal")
+    @field_validator("name", "occupation", "state", "district", "mandal")
     @classmethod
     def reject_government_id_numbers(cls, value: str | None) -> str | None:
         """Reject accidental Aadhaar or PAN-shaped strings in text fields."""
@@ -37,6 +41,14 @@ class CitizenProfileData(BaseModel):
         if _AADHAAR_LIKE.search(cleaned) or _PAN_LIKE.search(cleaned):
             raise ValueError("Do not enter Aadhaar, PAN, or government ID numbers.")
         return cleaned or None
+
+    @field_validator("mobile_number")
+    @classmethod
+    def validate_mobile_number(cls, value: str | None) -> str | None:
+        """Normalize optional 10-digit Indian contact mobile number."""
+        if value is None or not value.strip():
+            return None
+        return normalize_indian_mobile(value)
 
 
 class CitizenProfileUpsert(CitizenProfileData):

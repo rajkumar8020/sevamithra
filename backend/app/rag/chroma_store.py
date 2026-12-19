@@ -1,3 +1,4 @@
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from app.rag.embeddings import BaseEmbedder, extract_multilingual_tokens, get_em
 from app.schemas.scheme import Scheme
 
 COLLECTION_NAME = "sevamitra_schemes"
+_CHROMA_CLIENT_LOCK = threading.Lock()
 
 
 @dataclass(frozen=True)
@@ -102,25 +104,35 @@ class SchemeVectorStore:
 
         if target_dir == ":memory:":
             self.client = chromadb.EphemeralClient()
+            self.collection = self.client.get_or_create_collection(
+                name=COLLECTION_NAME,
+                metadata={"hnsw:space": "cosine"},
+            )
         else:
             Path(target_dir).mkdir(parents=True, exist_ok=True)
-            self.client = chromadb.PersistentClient(path=target_dir)
-
-        self.collection = self.client.get_or_create_collection(
-            name=COLLECTION_NAME,
-            metadata={"hnsw:space": "cosine"},
-        )
+            with _CHROMA_CLIENT_LOCK:
+                self.client = chromadb.PersistentClient(path=target_dir)
+                self.collection = self.client.get_or_create_collection(
+                    name=COLLECTION_NAME,
+                    metadata={"hnsw:space": "cosine"},
+                )
 
     def count(self) -> int:
         """Return number of indexed scheme vectors."""
         return self.collection.count()
 
     def upsert_schemes(self, schemes: list[Scheme]) -> int:
-        """Upsert validated Scheme records into Chroma."""
+        """Upsert validated Scheme records into Chroma and prune removed IDs."""
         if not schemes:
             return 0
 
         ids = [scheme.id for scheme in schemes]
+        current_id_set = set(ids)
+        existing = self.collection.get(include=[])
+        stale_ids = [sid for sid in existing.get("ids", []) if sid not in current_id_set]
+        if stale_ids:
+            self.collection.delete(ids=stale_ids)
+
         passages = [build_scheme_passage(scheme) for scheme in schemes]
         embeddings = self.embedder.embed_passages(passages)
         metadatas = [
@@ -220,6 +232,12 @@ class SchemeVectorStore:
                 ),
                 4,
             )
+
+            # Drop results below a clear relevance floor or multi-term queries with zero name match.
+            if combined < 0.30 or (
+                len(query_tokens) >= 2 and name_hits == 0 and combined < 0.40
+            ):
+                continue
 
             reason_parts = []
             if phrase_match:

@@ -1,0 +1,30 @@
+{
+  "id": "national-aids-control-programme",
+  "name": "National AIDS Control Programme",
+  "name_te": "జాతీయ ఎయిడ్స్ నియంత్రణ కార్యక్రమం",
+  "name_hi": "राष्ट्रीय एड्स नियंत्रण कार्यक्रम",
+  "is_sample": false,
+  "level": "central",
+  "category": "health",
+  "benefit": "National AIDS Control Programme (Health & Medical Care). Refer to the official portal (https://naco.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 1,
+      "label": "Eligible citizen under scheme guidelines"
+    }
+  ],
+  "documents": [
+    "Clinical / diagnostic referral record",
+    "Confidential patient registration details"
+  ],
+  "steps": [
+    "Visit the official portal (https://naco.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://naco.gov.in/",
+  "deadlines": "Ongoing year-round (continuous clinical services)",
+  "last_verified": "2026-12-16"
+}

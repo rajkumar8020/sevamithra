@@ -1,0 +1,37 @@
+{
+  "id": "saksham-anganwadi-and-poshan-2-0",
+  "name": "Saksham Anganwadi and POSHAN 2.0",
+  "name_te": "సక్షమ్ అంగన్‌వాడీ మరియు పోషణ్ 2.0",
+  "name_hi": "सक्षम आंगनवाड़ी एवं पोषण 2.0",
+  "is_sample": false,
+  "level": "central",
+  "category": "women",
+  "benefit": "Saksham Anganwadi and POSHAN 2.0 (Women & Child Welfare). Refer to the official portal (https://wcd.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "gender",
+      "op": "equals",
+      "value": "female",
+      "label": "Applicant is a woman or girl child"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Anganwadi center registration / MCP card"
+  ],
+  "steps": [
+    "Visit the official portal (https://wcd.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://wcd.gov.in/",
+  "deadlines": "2031-03-31 (Ongoing under 16th FC cycle)",
+  "last_verified": "2026-12-16"
+}

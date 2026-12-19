@@ -1,0 +1,37 @@
+{
+  "id": "study-in-india-programme",
+  "name": "Study in India Programme",
+  "name_te": "స్టడీ ఇన్ ఇండియా కార్యక్రమం",
+  "name_hi": "स्टडी इन इंडिया कार्यक्रम",
+  "is_sample": false,
+  "level": "central",
+  "category": "education",
+  "benefit": "Study in India Programme (Education & Scholarship). Refer to the official portal (https://studyinindia.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "occupation",
+      "op": "equals",
+      "value": "student",
+      "label": "You are a student"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 10,
+      "label": "You meet minimum school/college age criteria"
+    }
+  ],
+  "documents": [
+    "Passport / identity proof",
+    "Academic transcripts & qualifying exam score",
+    "Institution application / offer record"
+  ],
+  "steps": [
+    "Visit the official portal (https://studyinindia.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://studyinindia.gov.in/",
+  "deadlines": "Rolling admission intakes (2026-27 academic session)",
+  "last_verified": "2026-12-16"
+}

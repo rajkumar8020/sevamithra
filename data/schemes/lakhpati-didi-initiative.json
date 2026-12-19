@@ -1,0 +1,39 @@
+{
+  "id": "lakhpati-didi-initiative",
+  "name": "Lakhpati Didi Initiative",
+  "name_te": "లఖ్‌పతి దీదీ కార్యక్రమం",
+  "name_hi": "लखपति दीदी पहल",
+  "is_sample": false,
+  "level": "central",
+  "category": "women",
+  "benefit": "Lakhpati Didi Initiative (Women & Child Welfare). Refer to the official portal (https://nrlm.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "gender",
+      "op": "equals",
+      "value": "female",
+      "label": "Applicant is a woman or girl child"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Women Self-Help Group (SHG) membership record",
+    "Livelihood enterprise plan",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://nrlm.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nrlm.gov.in/",
+  "deadlines": "Ongoing year-round (under DAY-NRLM)",
+  "last_verified": "2026-12-16"
+}

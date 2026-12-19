@@ -1,0 +1,32 @@
+{
+  "id": "annapurna-scheme",
+  "name": "Annapurna Scheme",
+  "name_te": "అన్నపూర్ణ పథకం",
+  "name_hi": "अन्नपूर्णा योजना",
+  "is_sample": false,
+  "level": "central",
+  "category": "senior_citizens",
+  "benefit": "Annapurna Scheme (Senior Citizens & Social Security). Refer to the official portal (https://nsap.nic.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "Check age/category norms on official portal"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Age proof",
+    "Senior citizen non-pension / BPL eligibility record",
+    "Address proof"
+  ],
+  "steps": [
+    "Visit the official portal (https://nsap.nic.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://nsap.nic.in/",
+  "deadlines": "2031-03-31 (Open year-round under NSAP)",
+  "last_verified": "2026-12-16"
+}

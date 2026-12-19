@@ -1,0 +1,32 @@
+{
+  "id": "pm-svanidhi",
+  "name": "PM SVANidhi",
+  "name_te": "పీఎం స్వనిధి",
+  "name_hi": "पीएम स्वनिधि",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "PM SVANidhi (Finance, Enterprise & Insurance). Refer to the official portal (https://pmsvanidhi.mohua.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Street vendor certificate / Letter of Recommendation (LoR)",
+    "Vending zone / address proof",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://pmsvanidhi.mohua.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://pmsvanidhi.mohua.gov.in/",
+  "deadlines": "2030-03-31 (Open continuously until Mar 2030)",
+  "last_verified": "2026-12-16"
+}

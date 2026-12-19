@@ -6,10 +6,7 @@ export default function CategoryTile({ icon, title, description, onClick }) {
     <button type="button" className={styles.tile} onClick={onClick}>
       <span className={styles.topRow}>
         <span className={styles.iconCircle}>
-          <Icon name={icon} size={26} />
-        </span>
-        <span className={styles.arrow}>
-          <Icon name="arrowRight" size={20} />
+          <Icon name={icon} size={22} strokeWidth={1.75} />
         </span>
       </span>
       <span className={styles.title}>{title}</span>

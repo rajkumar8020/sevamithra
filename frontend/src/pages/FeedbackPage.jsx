@@ -5,10 +5,11 @@ import Button from '../components/Button';
 import FormField from '../components/FormField';
 import Notice from '../components/Notice';
 import { getOrCreateSessionId } from '../utils/session';
+import { getLocalizedSchemeName } from '../utils/schemeI18n';
 import styles from './FeedbackPage.module.css';
 
 export default function FeedbackPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [schemes, setSchemes] = useState([]);
   const [category, setCategory] = useState('general');
   const [schemeId, setSchemeId] = useState('');
@@ -96,7 +97,7 @@ export default function FeedbackPage() {
             <option value="">{t('feedback.schemeNone')}</option>
             {schemes.map((scheme) => (
               <option key={scheme.id} value={scheme.id}>
-                {scheme.name}
+                {getLocalizedSchemeName(scheme, i18n.language)}
               </option>
             ))}
           </FormField>

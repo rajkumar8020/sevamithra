@@ -1,0 +1,33 @@
+{
+  "id": "prime-minister-s-employment-generation-programme",
+  "name": "Prime Minister's Employment Generation Programme",
+  "name_te": "ప్రధానమంత్రి ఉపాధి కల్పన కార్యక్రమం",
+  "name_hi": "प्रधानमंत्री रोजगार सृजन कार्यक्रम",
+  "is_sample": false,
+  "level": "central",
+  "category": "finance",
+  "benefit": "Prime Minister's Employment Generation Programme (Finance, Enterprise & Insurance). Refer to the official portal (https://www.kviconline.gov.in/pmegpeportal/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Address proof",
+    "Educational qualification proof",
+    "Project cost & viability report",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://www.kviconline.gov.in/pmegpeportal/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://www.kviconline.gov.in/pmegpeportal/",
+  "deadlines": "Ongoing batch processing (no fixed annual cutoff)",
+  "last_verified": "2026-12-16"
+}

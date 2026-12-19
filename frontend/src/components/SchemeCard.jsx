@@ -1,11 +1,18 @@
 import { useTranslation } from 'react-i18next';
+import { Link, useLocation } from 'react-router';
 import Button from './Button';
 import EligibilityChip from './EligibilityChip';
 import Icon from './Icon';
+import {
+  getLocalizedDeadline,
+  getLocalizedSchemeName,
+} from '../utils/schemeI18n';
 import styles from './SchemeCard.module.css';
 
 export default function SchemeCard({ scheme }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const location = useLocation();
+  const fromPath = `${location.pathname}${location.search}`;
   const hasScore = typeof scheme.score === 'number';
   const scorePercent = Math.max(0, Math.min(100, Math.round((scheme.score || 0) * 100)));
   const levelKey =
@@ -14,7 +21,15 @@ export default function SchemeCard({ scheme }) {
   return (
     <article className={styles.card}>
       <div className={styles.header}>
-        <h3 className={styles.title}>{scheme.name}</h3>
+        <h3 className={styles.title}>
+          <Link
+            to={`/schemes/${scheme.id}`}
+            state={{ from: fromPath }}
+            style={{ color: 'inherit', textDecoration: 'none' }}
+          >
+            {getLocalizedSchemeName(scheme, i18n.language)}
+          </Link>
+        </h3>
         <div className={styles.badges}>
           {scheme.is_sample && (
             <span className={styles.sampleBadge}>{t('app.sampleBadge')}</span>
@@ -73,9 +88,19 @@ export default function SchemeCard({ scheme }) {
             <strong>{t('scheme.verifiedLabel')}</strong>
             <span>{scheme.last_verified}</span>
           </span>
+          {scheme.deadlines && (
+            <span className={styles.metaChip}>
+              <strong>{t('scheme.lastDateLabel')}</strong>
+              <span>{getLocalizedDeadline(scheme.deadlines, t)}</span>
+            </span>
+          )}
         </div>
 
-        <Button variant="primary" to={`/schemes/${scheme.id}`}>
+        <Button
+          variant="primary"
+          to={`/schemes/${scheme.id}`}
+          state={{ from: fromPath }}
+        >
           {t('scheme.viewDetails')}
         </Button>
       </div>

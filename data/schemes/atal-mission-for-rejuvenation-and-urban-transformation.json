@@ -1,0 +1,31 @@
+{
+  "id": "atal-mission-for-rejuvenation-and-urban-transformation",
+  "name": "Atal Mission for Rejuvenation and Urban Transformation",
+  "name_te": "అటల్ పట్టణ పునరుజ్జీవన మరియు పరివర్తన మిషన్",
+  "name_hi": "अटल कायाकल्प और शहरी परिवर्तन मिशन",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "Atal Mission for Rejuvenation and Urban Transformation (Housing & Infrastructure). Refer to the official portal (https://amrut.gov.in/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Municipal property / water connection record",
+    "Local urban body application"
+  ],
+  "steps": [
+    "Visit the official portal (https://amrut.gov.in/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://amrut.gov.in/",
+  "deadlines": "2027-03-31 (FY 2026-27 project cycle)",
+  "last_verified": "2026-12-16"
+}

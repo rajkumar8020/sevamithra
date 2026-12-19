@@ -1,0 +1,32 @@
+{
+  "id": "swachh-bharat-mission-urban",
+  "name": "Swachh Bharat Mission – Urban",
+  "name_te": "స్వచ్ఛ భారత్ మిషన్ – పట్టణ",
+  "name_hi": "स्वच्छ भारत मिशन – शहरी",
+  "is_sample": false,
+  "level": "central",
+  "category": "housing",
+  "benefit": "Swachh Bharat Mission – Urban (Housing & Infrastructure). Refer to the official portal (https://sbmurban.org/) for verified benefit details and eligibility norms.",
+  "eligibility": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "label": "You are 18 years or older"
+    }
+  ],
+  "documents": [
+    "Identity proof",
+    "Urban address proof",
+    "Municipal household toilet application",
+    "Bank passbook"
+  ],
+  "steps": [
+    "Visit the official portal (https://sbmurban.org/) to review current guidelines",
+    "Prepare the required supporting documents",
+    "Submit your application through the official portal or designated centre"
+  ],
+  "source_url": "https://sbmurban.org/",
+  "deadlines": "Ongoing year-round (SBM-U Phase 2.0)",
+  "last_verified": "2026-12-16"
+}
